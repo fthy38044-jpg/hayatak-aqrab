@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حياتك أقرب" />
-  <title>حياتك أقرب | Hayatak Aqrab - الإصدار الشامل v10.2</title>
+  <title>حياتك أقرب | Hayatak Aqrab - الإصدار السريع والتوصيل v10.3</title>
   <meta name="description" content="حياتك أقرب (Hayatak Aqrab) - دليلك الذكي للوصول لأقرب البقالات والمستشفيات والأطباء والصنايعية والخدمات الحكومية والبنوك والمواصلات حولك لحظياً." />
   <meta name="keywords" content="حياتك اقرب, حياتك أقرب, hayatak-aqrab, hayatak aqrab, دليل خدمات, بقالة, مستشفيات, صنايعية, سجل مدني, بنوك, محطات قطار, مواقف, ببا, مصر" />
   <meta name="robots" content="index, follow" />
@@ -528,6 +528,7 @@
       color: var(--primary-dark);
       margin-bottom: 6px;
       padding: 0 4px;
+      gap: 6px;
     }
 
     @keyframes pulseOnline {
@@ -558,11 +559,11 @@
       position: relative;
     }
     .card.vip { border: 2px solid #f59e0b; background: linear-gradient(to bottom, #fffbeb, #ffffff); }
-    .card.unregistered-osm { border: 1.5px dashed #64748b; background: #f8fafc; }
+    .card.unregistered-osm { border: 1.5px solid #cbd5e1; background: #ffffff; }
     .osm-tag { background: #e0f2fe; color: #0369a1; font-size: 0.7rem; font-weight: 800; padding: 2px 9px; border-radius: 10px; }
     .card-top-badges { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
     .vip-ribbon { background: #f59e0b; color: #0f172a; font-size: 0.7rem; font-weight: 800; padding: 2px 10px; border-radius: 10px; display: inline-block; }
-    .distance-badge { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 10px; }
+    .distance-badge { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; font-size: 0.74rem; font-weight: 800; padding: 2px 9px; border-radius: 10px; }
     .fav-heart-btn {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -579,8 +580,8 @@
     .fav-heart-btn.saved { background: #ffe4e6; border-color: #fda4af; }
     .card-top { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
     .avatar {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 16px;
       background: #e2e8f0;
       display: flex;
@@ -600,8 +601,28 @@
     .status { padding: 4px 10px; border-radius: 12px; font-size: 0.76rem; font-weight: 800; white-space: nowrap; }
     .status.open { background: var(--open-bg); color: var(--open-text); }
     .status.closed { background: var(--closed-bg); color: var(--closed-text); }
+    .status.unknown { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .card-details { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
-    .map-link-pill { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 800; text-decoration: none; cursor: pointer; }
+    .map-link-pill { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 5px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 800; text-decoration: none; cursor: pointer; }
+    .directions-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+      margin-bottom: 8px;
+    }
     .offer-banner-card {
       background: #fef3c7;
       border: 1px solid #f59e0b;
@@ -612,7 +633,7 @@
       font-weight: 800;
       margin-bottom: 8px;
     }
-    .items-preview { background: #f8fafc; border-radius: 10px; padding: 8px 10px; font-size: 0.8rem; margin-bottom: 12px; border: 1px dashed #cbd5e1; }
+    .items-preview { background: #f8fafc; border-radius: 10px; padding: 8px 10px; font-size: 0.8rem; margin-bottom: 10px; border: 1px dashed #cbd5e1; }
     .actions { display: grid; grid-template-columns: 0.9fr 1fr 1fr 0.9fr 0.55fr; gap: 5px; }
     .btn { text-align: center; padding: 9px 3px; border-radius: 11px; text-decoration: none; font-size: 0.75rem; font-weight: 700; border: none; cursor: pointer; font-family: inherit; }
     .btn-profile { background: #f1f5f9; color: var(--text); border: 1px solid #cbd5e1; }
@@ -737,7 +758,7 @@
       </div>
       <div class="search-box">
         <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="ابحث عن بقاله، عيش، لحمه، سجل مدني، بنك، قطر، بنزينه..." oninput="onSearchInputChanged()">
+        <input type="text" id="searchInput" placeholder="ابحث عن صيدليه، دكتور، بقاله، عيش، سجل مدني، بنك، قطر، بنزينه..." oninput="onSearchInputChanged()">
         <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()">✕</button>
       </div>
     </header>
@@ -752,7 +773,7 @@
 
     <div class="deals-bar" id="dealsBarContainer">
       <span>🔥</span>
-      <span id="dealText">عرض اليوم: أهلاً بك في حياتك أقرب — اكتشف أقرب المحلات والخدمات حولك في محيط 35 كم!</span>
+      <span id="dealText">عرض اليوم: أهلاً بك في حياتك أقرب — اختر أي قسم ليظهر لك الأقرب بالمسافة والطريق!</span>
     </div>
 
     <button class="sos-btn" onclick="openSosModal()">🚨 نداء طوارئ سريع (أحتاج خدمة حالاً)</button>
@@ -774,7 +795,7 @@
             <div class="main-sec-icon" style="background:#ccfbf1;">🛍️</div>
             <div>
               <div class="main-sec-title">الخدمات التجارية واليومية</div>
-              <div class="main-sec-sub">بقالة، جزارة، مخابز، أطباء، سباكة وكهرباء، أدوات منزلية، صنايعية...</div>
+              <div class="main-sec-sub">بقالة، جزارة، مخابز، أطباء وصيدليات، سباكة وكهرباء، صنايعية، مهندسين...</div>
             </div>
           </div>
           <span id="arrowCommercial" style="font-size:1.1rem; font-weight:800; color:#0f766e;">▼</span>
@@ -804,17 +825,18 @@
       <button onclick="resetCategoryFilter()" style="background:#ef4444; color:white; border:none; padding:4px 10px; border-radius:8px; font-family:inherit; font-size:0.75rem; font-weight:800; cursor:pointer;">✕ عرض الكل</button>
     </div>
 
+    <!-- Results List (Rendered RIGHT BELOW the selected category for instant visibility!) -->
+    <div class="container" id="placesContainer">
+      <p style="text-align:center; color:var(--muted); padding:20px;">⏳ جاري تحميل أقرب المحلات والخدمات حولك...</p>
+    </div>
+
     <!-- In-App Interactive Map -->
     <div class="inapp-map-card" id="inAppMapCard">
       <div class="map-status-strip">
         <span id="mapStatusText">📍 خريطة الأماكن القريبة في محيط 35 كم</span>
-        <button onclick="detectAndLoadNearbyWorld()" style="background:#e0f2fe; color:#0369a1; border:none; padding:3px 8px; border-radius:8px; font-family:inherit; font-size:0.72rem; font-weight:800; cursor:pointer;">🔄 تحديث موقعي</button>
+        <button onclick="detectAndLoadNearbyWorld()" style="background:#e0f2fe; color:#0369a1; border:none; padding:4px 9px; border-radius:8px; font-family:inherit; font-size:0.72rem; font-weight:800; cursor:pointer;">🔄 تحديث موقعي</button>
       </div>
       <div id="inAppLeafletMap"></div>
-    </div>
-
-    <div class="container" id="placesContainer">
-      <p style="text-align:center; color:var(--muted); padding:20px;">⏳ جاري تحميل المحلات والأماكن القريبة منك في محيط 35 كم...</p>
     </div>
   </div>
 
@@ -826,15 +848,15 @@
         <div style="font-size:3rem; margin-bottom:8px;">🏪</div>
         <h3 style="color:var(--primary-dark);">ليس لديك نشاط تجاري أو خدمة مسجلة بعد</h3>
         <p style="font-size:0.84rem; color:var(--muted); margin:8px 0 16px;">
-          أنت مسجل حالياً كمشتري عادي. إذا كنت صاحب محل، عيادة، صيدلية، مطعم، أو صنايعي، سجّل نشاطك الآن ليظهر للعملاء القريبين منك!
+          أنت مسجل حالياً كمشتري عادي. إذا كنت صاحب محل، عيادة، صيدلية، مطعم، مهندس، أو صنايعي، سجّل نشاطك الآن ليظهر للعملاء القريبين منك!
         </p>
         <div class="form-box" style="text-align:right;">
-          <label>اسم المحل / العيادة / الخدمة:</label>
-          <input type="text" id="newBizName" placeholder="مثال: جزارة الأمانة أو صيدلية الشفاء">
+          <label>اسم المحل / العيادة / المهنة:</label>
+          <input type="text" id="newBizName" placeholder="مثال: صيدلية الشفاء أو م. أحمد للمقاولات">
           <label>القسم والتخصص:</label>
           <select id="newBizCategory"></select>
           <label>وصف الخدمة / التخصص الدقيق:</label>
-          <input type="text" id="newBizSpec" placeholder="مثال: لحوم بلدي طازجة يومياً وتوصيل للمنازل">
+          <input type="text" id="newBizSpec" placeholder="مثال: توصيل أدوية 24 ساعة أو صيانة سباكة وكهرباء">
           <label>العنوان / المنطقة:</label>
           <input type="text" id="newBizArea" placeholder="مثال: ببا - شارع المحطة">
           <button type="button" class="gps-capture-btn" id="newBizGpsBtn" onclick="captureGpsForNewBiz()">📍 التقاط موقع نشاطي من الـ GPS فوراً</button>
@@ -1042,33 +1064,34 @@
     const googleProvider = new GoogleAuthProvider();
 
     // ==========================================
-    // 1. CATEGORIES & SUB-CATEGORIES DEFINITION
+    // 1. CATEGORIES & SUB-CATEGORIES DEFINITION (FAST & LIGHTWEIGHT QUERIES)
     // ==========================================
     const COMMERCIAL_SUBCATS = [
-      { id: "🛒 بقالة وسوبر ماركت", label: "🛒 بقالة وسوبر ماركت", icon: "🛒", osmQuery: 'node["shop"~"supermarket|convenience|grocery"](around:{R},{LAT},{LNG});way["shop"~"supermarket|convenience"](around:{R},{LAT},{LNG});', keywords: ["بقاله", "سوبر ماركت", "ماركت", "جبنه", "سكر", "زيت", "مواد غذائيه", "تموين"] },
-      { id: "🥩 جزارة ولحوم ودواجن", label: "🥩 جزارة ولحوم ودواجن", icon: "🥩", osmQuery: 'node["shop"~"butcher|poultry|meat"](around:{R},{LAT},{LNG});way["shop"~"butcher|poultry"](around:{R},{LAT},{LNG});', keywords: ["جزاره", "لحمه", "لحوم", "فراخ", "دواجن", "كفته", "كبده", "جزار"] },
-      { id: "🥖 مخابز وعيش وحلويات", label: "🥖 مخابز وعيش وحلويات", icon: "🥖", osmQuery: 'node["shop"~"bakery|pastry|confectionery"](around:{R},{LAT},{LNG});way["shop"~"bakery"](around:{R},{LAT},{LNG});', keywords: ["مخبز", "مخابز", "عيش", "فرن", "فينو", "بلدي", "حلويات", "تورته", "جاتوه"] },
-      { id: "🩺 أطباء وصيدليات", label: "🩺 أطباء وصيدليات", icon: "🩺", osmQuery: 'node["amenity"~"hospital|clinic|pharmacy|doctors"](around:{R},{LAT},{LNG});way["amenity"~"hospital|clinic|pharmacy"](around:{R},{LAT},{LNG});', keywords: ["دكتور", "طبيب", "عياده", "مستشفي", "صيدليه", "علاج", "دواء", "طوارئ", "كشف"] },
-      { id: "💡 أدوات سباكة وكهرباء", label: "💡 أدوات سباكة وكهرباء", icon: "💡", osmQuery: 'node["shop"~"hardware|electrical|doityourself|plumbing"](around:{R},{LAT},{LNG});way["shop"~"hardware|electrical"](around:{R},{LAT},{LNG});', keywords: ["سباكه", "كهرباء", "ادوات كهربائيه", "مواسير", "حنفيه", "سلك", "لمبه", "حدايد وبويات", "مفاتيح"] },
-      { id: "🏠 أدوات منزلية", label: "🏠 أدوات منزلية", icon: "🏠", osmQuery: 'node["shop"~"houseware|kitchenware|furniture|curtain|appliance"](around:{R},{LAT},{LNG});way["shop"~"houseware|furniture"](around:{R},{LAT},{LNG});', keywords: ["ادوات منزليه", "حلل", "اطباق", "مطبخ", "مفروشات", "اجهزه منزليه", "منزليه"] },
-      { id: "🔧 صنايعية وفنيين", label: "🔧 صنايعية وفنيين", icon: "🔧", osmQuery: 'node["craft"~".*"](around:{R},{LAT},{LNG});', keywords: ["صنايعي", "سباك", "كهربائي", "نجار", "نقاش", "تكييف", "تصليح", "صيانه", "فني"] },
-      { id: "🍔 مطاعم وكافيهات", label: "🍔 مطاعم وكافيهات", icon: "🍔", osmQuery: 'node["amenity"~"restaurant|cafe|fast_food"](around:{R},{LAT},{LNG});way["amenity"~"restaurant|cafe|fast_food"](around:{R},{LAT},{LNG});', keywords: ["مطعم", "كافيه", "اكل", "سندوتشات", "كشري", "بيتزا", "شاورما", "فول وطعميه", "قهوه"] },
-      { id: "📱 موبايلات وكمبيوتر", label: "📱 موبايلات وكمبيوتر", icon: "📱", osmQuery: 'node["shop"~"mobile_phone|computer|electronics"](around:{R},{LAT},{LNG});', keywords: ["موبايل", "موبايلات", "تليفون", "كمبيوتر", "لابتوب", "شاحن", "جراب", "صيانه موبايل"] },
-      { id: "🚗 خدمات السيارات", label: "🚗 خدمات السيارات", icon: "🚗", osmQuery: 'node["shop"~"car_repair|car_parts|tyres"](around:{R},{LAT},{LNG});node["amenity"="car_wash"](around:{R},{LAT},{LNG});', keywords: ["سيارات", "ميكانيكي", "قطع غيار", "كاوتش", "غسيل سيارات", "عربيه", "ورشه"] }
+      { id: "🛒 بقالة وسوبر ماركت", label: "🛒 بقالة وسوبر ماركت", icon: "🛒", osmTagFilter: '["shop"~"supermarket|convenience|grocery"]', keywords: ["بقاله", "سوبر ماركت", "ماركت", "جبنه", "سكر", "زيت", "مواد غذائيه", "تموين"] },
+      { id: "🥩 جزارة ولحوم ودواجن", label: "🥩 جزارة ولحوم ودواجن", icon: "🥩", osmTagFilter: '["shop"~"butcher|poultry|meat"]', keywords: ["جزاره", "لحمه", "لحوم", "فراخ", "دواجن", "كفته", "كبده", "جزار"] },
+      { id: "🥖 مخابز وعيش وحلويات", label: "🥖 مخابز وعيش وحلويات", icon: "🥖", osmTagFilter: '["shop"~"bakery|pastry|confectionery"]', keywords: ["مخبز", "مخابز", "عيش", "فرن", "فينو", "بلدي", "حلويات", "تورته", "جاتوه"] },
+      { id: "🩺 أطباء وصيدليات", label: "🩺 أطباء وصيدليات", icon: "🩺", osmTagFilter: '["amenity"~"pharmacy|hospital|clinic|doctors"]', keywords: ["صيدليه", "صيدليات", "دكتور", "طبيب", "عياده", "مستشفي", "علاج", "دواء", "طوارئ", "كشف"] },
+      { id: "💡 أدوات سباكة وكهرباء", label: "💡 أدوات سباكة وكهرباء", icon: "💡", osmTagFilter: '["shop"~"hardware|electrical|doityourself|plumbing"]', keywords: ["سباكه", "كهرباء", "ادوات كهربائيه", "مواسير", "حنفيه", "سلك", "لمبه", "حدايد وبويات", "مفاتيح"] },
+      { id: "🏠 أدوات منزلية", label: "🏠 أدوات منزلية", icon: "🏠", osmTagFilter: '["shop"~"houseware|kitchenware|furniture|appliance"]', keywords: ["ادوات منزليه", "حلل", "اطباق", "مطبخ", "مفروشات", "اجهزه منزليه", "منزليه"] },
+      { id: "🔧 صنايعية وفنيين", label: "🔧 صنايعية وفنيين", icon: "🔧", osmTagFilter: '["craft"]', keywords: ["صنايعي", "سباك", "كهربائي", "نجار", "نقاش", "تكييف", "تصليح", "صيانه", "فني"] },
+      { id: "🏗️ مهندسين ومقاولات", label: "🏗️ مهندسين ومقاولات", icon: "🏗️", osmTagFilter: '["office"~"architect|engineer|construction"]', keywords: ["مهندس", "مهندسين", "مقاولات", "مكتب هندسي", "معماري", "مدني", "بناء", "تشطيب"] },
+      { id: "🍔 مطاعم وكافيهات", label: "🍔 مطاعم وكافيهات", icon: "🍔", osmTagFilter: '["amenity"~"restaurant|cafe|fast_food"]', keywords: ["مطعم", "كافيه", "اكل", "سندوتشات", "كشري", "بيتزا", "شاورما", "فول وطعميه", "قهوه"] },
+      { id: "📱 موبايلات وكمبيوتر", label: "📱 موبايلات وكمبيوتر", icon: "📱", osmTagFilter: '["shop"~"mobile_phone|computer|electronics"]', keywords: ["موبايل", "موبايلات", "تليفون", "كمبيوتر", "لابتوب", "شاحن", "جراب", "صيانه موبايل"] },
+      { id: "🚗 خدمات السيارات", label: "🚗 خدمات السيارات", icon: "🚗", osmTagFilter: '["shop"~"car_repair|car_parts|tyres"]', keywords: ["سيارات", "ميكانيكي", "قطع غيار", "كاوتش", "غسيل سيارات", "عربيه", "ورشه"] }
     ];
 
     const GOV_TRANSIT_SUBCATS = [
-      { id: "🪪 السجل المدني", label: "🪪 السجل المدني", icon: "🪪", osmQuery: 'node["office"="government"](around:{R},{LAT},{LNG});node["amenity"~"townhall|public_building"](around:{R},{LAT},{LNG});way["amenity"~"townhall|public_building"](around:{R},{LAT},{LNG});', osmFilterName: ["سجل", "مدني", "احوال", "civil"], keywords: ["سجل مدني", "بطاقه", "شهاده ميلاد", "قيد عائلي", "احوال مدنيه"] },
-      { id: "📜 الشهر العقاري والتوثيق", label: "📜 الشهر العقاري والتوثيق", icon: "📜", osmQuery: 'node["office"~"government|notary|lawyer"](around:{R},{LAT},{LNG});way["office"~"government|notary"](around:{R},{LAT},{LNG});', osmFilterName: ["شهر", "عقاري", "توثيق", "notary"], keywords: ["شهر عقاري", "توكيل", "توثيق", "عقد"] },
-      { id: "🏢 مجلس المدينة والوحدة المحلية", label: "🏢 مجلس المدينة والوحدة المحلية", icon: "🏢", osmQuery: 'node["amenity"~"townhall|courthouse|public_building"](around:{R},{LAT},{LNG});way["amenity"~"townhall|courthouse"](around:{R},{LAT},{LNG});', keywords: ["مجلس مدينه", "وحده محليه", "حي", "محافظه", "محكمه", "حكومي"] },
-      { id: "🚓 أقسام الشرطة والمرور", label: "🚓 أقسام الشرطة والمرور", icon: "🚓", osmQuery: 'node["amenity"="police"](around:{R},{LAT},{LNG});way["amenity"="police"](around:{R},{LAT},{LNG});', keywords: ["شرطه", "قسم", "مرور", "رخصه", "مركز شرطه", "نجده"] },
-      { id: "⚡ شركات الكهرباء والمياه والغاز", label: "⚡ الكهرباء والمياه والغاز", icon: "⚡", osmQuery: 'node["office"~"energy_supplier|water_utility|telecommunication"](around:{R},{LAT},{LNG});', keywords: ["كهرباء", "مياه", "غاز", "شحن كارت", "فاتوره", "شركه"] },
-      { id: "🏦 البنوك وماكينات ATM", label: "🏦 البنوك وماكينات ATM", icon: "🏦", osmQuery: 'node["amenity"~"bank|atm"](around:{R},{LAT},{LNG});way["amenity"="bank"](around:{R},{LAT},{LNG});', keywords: ["بنك", "بنوك", "صراف", "atm", "فيزا", "سحب", "ايداع", "الاهلي", "بنك مصر"] },
-      { id: "📮 مكاتب البريد المصري", label: "📮 مكاتب البريد المصري", icon: "📮", osmQuery: 'node["amenity"="post_office"](around:{R},{LAT},{LNG});way["amenity"="post_office"](around:{R},{LAT},{LNG});', keywords: ["بريد", "مكتب بريد", "بوسطه", "حواله", "طرد"] },
-      { id: "💳 نقاط فوري والدفع الإلكتروني", label: "💳 نقاط فوري والدفع الإلكتروني", icon: "💳", osmQuery: 'node["shop"~"kiosk|mobile_phone|convenience"](around:{R},{LAT},{LNG});', keywords: ["فوري", "دفع", "شحن", "فودافون كاش", "امان", "مصاري", "تحويل"] },
-      { id: "🚆 محطات القطار والمترو", label: "🚆 محطات القطار والمترو", icon: "🚆", osmQuery: 'node["railway"~"station|halt|subway_entrance"](around:{R},{LAT},{LNG});way["railway"="station"](around:{R},{LAT},{LNG});', keywords: ["قطار", "قطر", "محطه", "مترو", "سكة حديد", "تذكره"] },
-      { id: "🚐 مواقف السيارات والميكروباص", label: "🚐 مواقف السيارات والميكروباص", icon: "🚐", osmQuery: 'node["amenity"~"bus_station|taxi"](around:{R},{LAT},{LNG});node["highway"="bus_stop"](around:{R},{LAT},{LNG});way["amenity"="bus_station"](around:{R},{LAT},{LNG});', keywords: ["موقف", "مواقف", "ميكروباص", "سرفيس", "اتوبيس", "عربيات", "تاكسي", "مواصلات"] },
-      { id: "⛽ محطات البنزين والوقود", label: "⛽ محطات البنزين والوقود", icon: "⛽", osmQuery: 'node["amenity"="fuel"](around:{R},{LAT},{LNG});way["amenity"="fuel"](around:{R},{LAT},{LNG});', keywords: ["بنزين", "بنزينه", "محطه بنزين", "وقود", "سولار", "غاز سيارات", "تفويل"] }
+      { id: "🪪 السجل المدني", label: "🪪 السجل المدني", icon: "🪪", osmTagFilter: '["office"="government"]', osmFilterName: ["سجل", "مدني", "احوال", "civil"], keywords: ["سجل مدني", "بطاقه", "شهاده ميلاد", "قيد عائلي", "احوال مدنيه"] },
+      { id: "📜 الشهر العقاري والتوثيق", label: "📜 الشهر العقاري والتوثيق", icon: "📜", osmTagFilter: '["office"~"government|notary|lawyer"]', osmFilterName: ["شهر", "عقاري", "توثيق", "notary"], keywords: ["شهر عقاري", "توكيل", "توثيق", "عقد"] },
+      { id: "🏢 مجلس المدينة والوحدة المحلية", label: "🏢 مجلس المدينة والوحدة المحلية", icon: "🏢", osmTagFilter: '["amenity"~"townhall|courthouse|public_building"]', keywords: ["مجلس مدينه", "وحده محليه", "حي", "محافظه", "محكمه", "حكومي"] },
+      { id: "🚓 أقسام الشرطة والمرور", label: "🚓 أقسام الشرطة والمرور", icon: "🚓", osmTagFilter: '["amenity"="police"]', keywords: ["شرطه", "قسم", "مرور", "رخصه", "مركز شرطه", "نجده"] },
+      { id: "⚡ شركات الكهرباء والمياه والغاز", label: "⚡ الكهرباء والمياه والغاز", icon: "⚡", osmTagFilter: '["office"~"energy_supplier|water_utility|telecommunication"]', keywords: ["كهرباء", "مياه", "غاز", "شحن كارت", "فاتوره", "شركه"] },
+      { id: "🏦 البنوك وماكينات ATM", label: "🏦 البنوك وماكينات ATM", icon: "🏦", osmTagFilter: '["amenity"~"bank|atm"]', keywords: ["بنك", "بنوك", "صراف", "atm", "فيزا", "سحب", "ايداع", "الاهلي", "بنك مصر"] },
+      { id: "📮 مكاتب البريد المصري", label: "📮 مكاتب البريد المصري", icon: "📮", osmTagFilter: '["amenity"="post_office"]', keywords: ["بريد", "مكتب بريد", "بوسطه", "حواله", "طرد"] },
+      { id: "💳 نقاط فوري والدفع الإلكتروني", label: "💳 نقاط فوري والدفع الإلكتروني", icon: "💳", osmTagFilter: '["shop"~"kiosk|mobile_phone"]', keywords: ["فوري", "دفع", "شحن", "فودافون كاش", "امان", "مصاري", "تحويل"] },
+      { id: "🚆 محطات القطار والمترو", label: "🚆 محطات القطار والمترو", icon: "🚆", osmTagFilter: '["railway"~"station|halt|subway_entrance"]', keywords: ["قطار", "قطر", "محطه", "مترو", "سكة حديد", "تذكره"] },
+      { id: "🚐 مواقف السيارات والميكروباص", label: "🚐 مواقف السيارات والميكروباص", icon: "🚐", osmTagFilter: '["amenity"~"bus_station|taxi"]', keywords: ["موقف", "مواقف", "ميكروباص", "سرفيس", "اتوبيس", "عربيات", "تاكسي", "مواصلات"] },
+      { id: "⛽ محطات البنزين والوقود", label: "⛽ محطات البنزين والوقود", icon: "⛽", osmTagFilter: '["amenity"="fuel"]', keywords: ["بنزين", "بنزينه", "محطه بنزين", "وقود", "سولار", "غاز سيارات", "تفويل"] }
     ];
 
     const ALL_SUBCATS = [...COMMERCIAL_SUBCATS, ...GOV_TRANSIT_SUBCATS];
@@ -1102,7 +1125,7 @@
     }
 
     // ==========================================
-    // 3. FUZZY SEARCH ENGINE (TYPO & COLLOQUIAL TOLERANT)
+    // 3. FUZZY SEARCH ENGINE
     // ==========================================
     function levenshteinDistance(a, b) {
       if (a.length === 0) return b.length;
@@ -1177,17 +1200,16 @@
     let leafletMap = null;
     let leafletMarkersLayer = null;
     let userMarker = null;
-    let lastOsmQueryCatId = "";
+    let routeLineLayer = null;
+    let isFetchingCategory = false;
 
     if (isOwnerDeviceVerified) document.getElementById("ownerQuickCrown").classList.add("unlocked");
 
-    // Populate Category Dropdown in Seller Registration
     const newBizCatSel = document.getElementById("newBizCategory");
     if (newBizCatSel) {
       newBizCatSel.innerHTML = ALL_SUBCATS.map(c => `<option value="${c.id}">${c.label}</option>`).join("");
     }
 
-    // Render Subcategories Grids
     function renderSubcategoryGrids() {
       document.getElementById("commercialSubcatsGrid").innerHTML = COMMERCIAL_SUBCATS.map(c =>
         `<button class="subcat-item ${selectedCategory === c.id ? 'selected' : ''}" onclick="selectCategory('${c.id}')">${c.label}</button>`
@@ -1199,11 +1221,7 @@
     renderSubcategoryGrids();
 
     window.toggleMainAccordion = (section) => {
-      if (openAccordion === section) {
-        openAccordion = null;
-      } else {
-        openAccordion = section;
-      }
+      openAccordion = openAccordion === section ? null : section;
       document.getElementById("commercialSubcatsGrid").style.display = openAccordion === "commercial" ? "grid" : "none";
       document.getElementById("govSubcatsGrid").style.display = openAccordion === "gov" ? "grid" : "none";
       document.getElementById("btnMainCommercial").classList.toggle("active-commercial", openAccordion === "commercial");
@@ -1212,28 +1230,176 @@
       document.getElementById("arrowGov").textContent = openAccordion === "gov" ? "▲" : "▼";
     };
 
+    // ==========================================
+    // 5. FAST MULTI-SERVER OVERPASS + NOMINATIM FALLBACK ENGINE
+    // ==========================================
+    const OVERPASS_ENDPOINTS = [
+      "https://overpass-api.de/api/interpreter",
+      "https://lz4.overpass-api.de/api/interpreter",
+      "https://overpass.kumi.systems/api/interpreter"
+    ];
+
+    async function queryOverpassFast(queryStr) {
+      for (const endpoint of OVERPASS_ENDPOINTS) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 7000);
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            body: "data=" + encodeURIComponent(queryStr),
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && Array.isArray(data.elements)) return data.elements;
+        } catch (e) {
+          clearTimeout(timer);
+        }
+      }
+      return null;
+    }
+
+    async function queryNominatimFallback(lat, lng, catObj) {
+      try {
+        const cleanKeyword = catObj.keywords && catObj.keywords[0] ? catObj.keywords[0] : catObj.label.replace(/^[^\s]+\s/, "");
+        const delta = 0.32; // ~35km bounding box
+        const viewbox = `${lng - delta},${lat + delta},${lng + delta},${lat - delta}`;
+        const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(cleanKeyword)}&viewbox=${viewbox}&bounded=1&limit=25&accept-language=ar`;
+        const res = await fetch(url);
+        const items = await res.json();
+        if (!Array.isArray(items)) return [];
+        return items.map((it, idx) => ({
+          id: `nom_${it.place_id || idx}`,
+          isUnregisteredOsm: true,
+          avatar: catObj.icon,
+          name: (it.display_name || "").split(",")[0] || cleanKeyword,
+          category: catObj.id,
+          specialty: `${catObj.label.replace(/^[^\s]+\s/, "")} (على الخريطة)`,
+          address: (it.display_name || "").split(",").slice(1, 3).join(" - ") || "موقع على الخريطة",
+          phone: "",
+          openState: "unknown",
+          lat: parseFloat(it.lat),
+          lng: parseFloat(it.lon)
+        }));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function parseOsmOpeningHours(oh) {
+      if (!oh) return "unknown";
+      const s = oh.toLowerCase().trim();
+      if (s === "24/7") return "open";
+      return "unknown";
+    }
+
+    function mapOsmElementToSubcat(el, forcedCatObj) {
+      const tags = el.tags || {};
+      const name = tags["name:ar"] || tags.name || tags["brand:ar"] || tags.brand || "";
+      if (!name) return null;
+      const elLat = el.lat || (el.center && el.center.lat);
+      const elLng = el.lon || (el.center && el.center.lon);
+      if (!elLat || !elLng) return null;
+
+      if (forcedCatObj && forcedCatObj.osmFilterName) {
+        const normName = normalizeArabicText(name);
+        const matchesKeyword = forcedCatObj.osmFilterName.some(k => normName.includes(normalizeArabicText(k)));
+        if (!matchesKeyword) return null;
+      }
+
+      const phone = tags.phone || tags["contact:phone"] || tags["contact:mobile"] || "";
+      const openState = parseOsmOpeningHours(tags.opening_hours);
+      const addrParts = [tags["addr:street"], tags["addr:district"], tags["addr:city"]].filter(Boolean);
+
+      return {
+        id: `osm_${el.id}`,
+        isUnregisteredOsm: true,
+        avatar: forcedCatObj.icon,
+        name,
+        category: forcedCatObj.id,
+        specialty: `${forcedCatObj.label.replace(/^[^\s]+\s/, "")} • موقع على الخريطة`,
+        address: addrParts.join(" - ") || "موقع مسجل على الخريطة",
+        phone,
+        openState,
+        lat: elLat,
+        lng: elLng
+      };
+    }
+
+    async function fetchPlacesForSubcategoryFast(lat, lng, catId) {
+      const catObj = ALL_SUBCATS.find(c => c.id === catId);
+      if (!catObj) return;
+
+      isFetchingCategory = true;
+      window.renderPlaces(); // Immediately renders registered places + loading banner
+
+      // 1) Fast 12km search first (responds in ~1 second!)
+      const fastQuery = `[out:json][timeout:6];(node${catObj.osmTagFilter}(around:12000,${lat},${lng});way${catObj.osmTagFilter}(around:12000,${lat},${lng}););out center 40;`;
+      let elements = await queryOverpassFast(fastQuery);
+
+      // 2) If fewer than 4 results nearby, expand to 35km
+      if (!elements || elements.length < 4) {
+        const wideQuery = `[out:json][timeout:7];(node${catObj.osmTagFilter}(around:35000,${lat},${lng});way${catObj.osmTagFilter}(around:35000,${lat},${lng}););out center 50;`;
+        const wideElements = await queryOverpassFast(wideQuery);
+        if (wideElements && wideElements.length > 0) elements = wideElements;
+      }
+
+      let mapped = [];
+      if (elements && elements.length > 0) {
+        mapped = elements.map(el => mapOsmElementToSubcat(el, catObj)).filter(Boolean);
+      }
+
+      // 3) Fallback to Nominatim if Overpass returned empty
+      if (mapped.length === 0) {
+        mapped = await queryNominatimFallback(lat, lng, catObj);
+      }
+
+      const registeredNames = window.places.map(p => normalizeArabicText(p.name));
+      const existingMap = new Map(window.osmUnregisteredPlaces.map(item => [item.id, item]));
+      for (const item of mapped) {
+        if (!registeredNames.includes(normalizeArabicText(item.name))) {
+          existingMap.set(item.id, item);
+        }
+      }
+      window.osmUnregisteredPlaces = Array.from(existingMap.values());
+      isFetchingCategory = false;
+      window.renderPlaces();
+    }
+
     window.selectCategory = async (catId) => {
       selectedCategory = catId;
       renderSubcategoryGrids();
+
+      // Close accordion so user immediately sees results right below!
+      openAccordion = null;
+      document.getElementById("commercialSubcatsGrid").style.display = "none";
+      document.getElementById("govSubcatsGrid").style.display = "none";
+      document.getElementById("btnMainCommercial").classList.remove("active-commercial");
+      document.getElementById("btnMainGov").classList.remove("active-gov");
+      document.getElementById("arrowCommercial").textContent = "▼";
+      document.getElementById("arrowGov").textContent = "▼";
+
       const banner = document.getElementById("activeFilterBanner");
       if (catId === "الكل") {
         banner.classList.remove("show");
+        window.renderPlaces();
+        return;
+      }
+
+      banner.classList.add("show");
+      document.getElementById("activeFilterBannerText").textContent = `القسم: ${catId}`;
+
+      // Ensure we have GPS before fetching
+      if (!userCurrentGps) {
+        getPhoneLocation(async (coords) => {
+          userCurrentGps = coords;
+          initLeafletMap(coords.lat, coords.lng);
+          await fetchPlacesForSubcategoryFast(coords.lat, coords.lng, catId);
+        });
       } else {
-        banner.classList.add("show");
-        document.getElementById("activeFilterBannerText").textContent = `القسم المحدد: ${catId}`;
+        await fetchPlacesForSubcategoryFast(userCurrentGps.lat, userCurrentGps.lng, catId);
       }
-      // Show map automatically when user selects a category
-      if (!showInAppMap) {
-        showInAppMap = true;
-        document.getElementById("inAppMapCard").style.display = "block";
-        document.getElementById("toggleMapBtn").classList.add("map-active");
-        if (leafletMap) setTimeout(() => leafletMap.invalidateSize(), 150);
-      }
-      // Fetch nearby places up to 35 km for this specific category from OpenStreetMap
-      if (userCurrentGps && catId !== "الكل") {
-        await fetchUnregisteredOsmPlacesForCategory(userCurrentGps.lat, userCurrentGps.lng, catId);
-      }
-      window.renderPlaces();
     };
 
     window.resetCategoryFilter = () => {
@@ -1241,27 +1407,27 @@
     };
 
     // ==========================================
-    // 5. IN-APP INTERACTIVE MAP (LEAFLET + OSM)
+    // 6. IN-APP INTERACTIVE MAP & DELIVERY-STYLE ROUTE PREVIEW
     // ==========================================
     function initLeafletMap(lat, lng) {
       if (typeof L === "undefined") return;
       if (!leafletMap) {
-        leafletMap = L.map("inAppLeafletMap").setView([lat, lng], 13);
+        leafletMap = L.map("inAppLeafletMap").setView([lat, lng], 14);
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution: "&copy; OpenStreetMap"
         }).addTo(leafletMap);
         leafletMarkersLayer = L.layerGroup().addTo(leafletMap);
       } else {
-        leafletMap.setView([lat, lng], 13);
+        leafletMap.setView([lat, lng], 14);
       }
       if (userMarker) leafletMap.removeLayer(userMarker);
       const userIcon = L.divIcon({
-        html: '<div style="background:#2563eb; color:white; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid white; box-shadow:0 2px 8px rgba(0,0,0,0.4); font-size:14px;">📍</div>',
+        html: '<div style="background:#2563eb; color:white; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid white; box-shadow:0 2px 8px rgba(0,0,0,0.4); font-size:15px;">📍</div>',
         className: "",
-        iconSize: [28, 28],
-        iconAnchor: [14, 14]
+        iconSize: [30, 30],
+        iconAnchor: [15, 15]
       });
-      userMarker = L.marker([lat, lng], { icon: userIcon }).addTo(leafletMap).bindPopup("<strong>أنت هنا (موقعك الحالي)</strong>");
+      userMarker = L.marker([lat, lng], { icon: userIcon }).addTo(leafletMap).bindPopup("<strong>موقعك الحالي</strong>");
     }
 
     function updateInAppMapMarkers(registeredList, osmList) {
@@ -1279,10 +1445,10 @@
           iconSize: [32, 26]
         });
         const distStr = p.distKm !== null ? `<br>${formatDistanceText(p.distKm)}` : "";
-        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+        const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=driving`;
         L.marker([p.lat, p.lng], { icon })
           .addTo(leafletMarkersLayer)
-          .bindPopup(`<div style="text-align:right; font-family:Cairo,sans-serif;"><strong>${p.name}</strong><br><span style="color:#0f766e; font-size:12px;">${p.specialty}</span>${distStr}<br><a href="${gmapUrl}" target="_blank" style="display:inline-block; margin-top:4px; color:#1d4ed8; font-weight:700;">🗺️ فتح الاتجاهات</a></div>`);
+          .bindPopup(`<div style="text-align:right; font-family:Cairo,sans-serif;"><strong>${p.name}</strong><br><span style="color:#0f766e; font-size:12px;">${p.specialty}</span>${distStr}<br><a href="${dirUrl}" target="_blank" style="display:inline-block; margin-top:5px; background:#0284c7; color:white; padding:4px 10px; border-radius:8px; text-decoration:none; font-weight:700;">🧭 الحصول على الاتجاهات</a></div>`);
       });
 
       osmList.slice(0, 35).forEach(o => {
@@ -1294,16 +1460,16 @@
           iconSize: [28, 24]
         });
         const distStr = o.distKm !== null ? `<br>${formatDistanceText(o.distKm)}` : "";
-        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lng}`;
+        const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}&travelmode=driving`;
         L.marker([o.lat, o.lng], { icon })
           .addTo(leafletMarkersLayer)
-          .bindPopup(`<div style="text-align:right; font-family:Cairo,sans-serif;"><strong>${o.name}</strong><br><span style="color:#64748b; font-size:11px;">${o.specialty}</span>${distStr}<br><a href="${gmapUrl}" target="_blank" style="display:inline-block; margin-top:4px; color:#1d4ed8; font-weight:700;">🗺️ فتح المسار على الخريطة</a></div>`);
+          .bindPopup(`<div style="text-align:right; font-family:Cairo,sans-serif;"><strong>${o.name}</strong>${distStr}<br><a href="${dirUrl}" target="_blank" style="display:inline-block; margin-top:5px; background:#0284c7; color:white; padding:4px 10px; border-radius:8px; text-decoration:none; font-weight:700;">🧭 الحصول على الاتجاهات</a></div>`);
       });
 
       const totalShown = registeredList.length + Math.min(osmList.length, 35);
-      document.getElementById("mapStatusText").textContent = `📍 معروض ${totalShown} مكان حولك في محيط 35 كم`;
+      document.getElementById("mapStatusText").textContent = `📍 معروض ${totalShown} مكان قريب منك`;
       if (bounds.length > 1) {
-        leafletMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
+        leafletMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
       }
     }
 
@@ -1319,24 +1485,55 @@
       }
     };
 
-    window.focusPlaceOnMap = (lat, lng, name) => {
+    // Draws the route line inside the app map AND offers 1-tap turn-by-turn navigation
+    window.showRouteAndNavigate = async (destLat, destLng, destName) => {
       if (!showInAppMap) {
         showInAppMap = true;
         document.getElementById("inAppMapCard").style.display = "block";
         document.getElementById("toggleMapBtn").classList.add("map-active");
       }
       document.getElementById("inAppMapCard").scrollIntoView({ behavior: "smooth", block: "center" });
+
       if (leafletMap) {
-        setTimeout(() => {
+        setTimeout(async () => {
           leafletMap.invalidateSize();
-          leafletMap.setView([lat, lng], 16);
-          L.popup().setLatLng([lat, lng]).setContent(`<div style="text-align:right; font-family:Cairo,sans-serif;"><strong>${name}</strong></div>`).openOn(leafletMap);
-        }, 200);
+          if (routeLineLayer) {
+            leafletMap.removeLayer(routeLineLayer);
+            routeLineLayer = null;
+          }
+          const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${destLat},${destLng}&travelmode=driving`;
+
+          if (userCurrentGps) {
+            try {
+              const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${userCurrentGps.lng},${userCurrentGps.lat};${destLng},${destLat}?overview=full&geometries=geojson`;
+              const r = await fetch(osrmUrl);
+              const d = await r.json();
+              if (d && d.routes && d.routes[0]) {
+                const coords = d.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+                const distKm = (d.routes[0].distance / 1000).toFixed(1);
+                const mins = Math.max(1, Math.round(d.routes[0].duration / 60));
+                routeLineLayer = L.polyline(coords, { color: "#2563eb", weight: 5, opacity: 0.9 }).addTo(leafletMap);
+                leafletMap.fitBounds(routeLineLayer.getBounds(), { padding: [35, 35] });
+                L.popup()
+                  .setLatLng([destLat, destLng])
+                  .setContent(`<div style="text-align:right; font-family:Cairo,sans-serif;"><strong>${destName}</strong><br>🚗 المسافة بالطريق: <strong>${distKm} كم</strong> (حوالي ${mins} دقيقة)<br><a href="${navUrl}" target="_blank" style="display:inline-block; margin-top:6px; background:#16a34a; color:white; padding:5px 12px; border-radius:8px; text-decoration:none; font-weight:800;">▶️ بدء التوجيه الصوتي GPS</a></div>`)
+                  .openOn(leafletMap);
+                return;
+              }
+            } catch (e) {}
+          }
+
+          leafletMap.setView([destLat, destLng], 16);
+          L.popup()
+            .setLatLng([destLat, destLng])
+            .setContent(`<div style="text-align:right; font-family:Cairo,sans-serif;"><strong>${destName}</strong><br><a href="${navUrl}" target="_blank" style="display:inline-block; margin-top:6px; background:#16a34a; color:white; padding:5px 12px; border-radius:8px; text-decoration:none; font-weight:800;">▶️ فتح الطريق على الخريطة</a></div>`)
+            .openOn(leafletMap);
+        }, 180);
       }
     };
 
     // ==========================================
-    // 6. GEOLOCATION & 35 KM OSM DISCOVERY ENGINE
+    // 7. GEOLOCATION HELPERS
     // ==========================================
     function calcDistanceKm(lat1, lon1, lat2, lon2) {
       if (!lat1 || !lon1 || !lat2 || !lon2) return null;
@@ -1365,7 +1562,7 @@
             else alert("يرجى تفعيل الموقع (Location) من إعدادات المتصفح والموبايل.");
           }).catch(() => alert("يرجى تفعيل الموقع (Location) من إعدادات المتصفح والموبايل."));
         },
-        { enableHighAccuracy: true, timeout: 7000, maximumAge: 30000 }
+        { enableHighAccuracy: true, timeout: 6000, maximumAge: 30000 }
       );
     }
 
@@ -1382,118 +1579,6 @@
       return `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
     }
 
-    function mapOsmElementToSubcat(el, forcedCatObj = null) {
-      const tags = el.tags || {};
-      const name = tags["name:ar"] || tags.name || tags["brand:ar"] || tags.brand || "";
-      if (!name) return null;
-      const elLat = el.lat || (el.center && el.center.lat);
-      const elLng = el.lon || (el.center && el.center.lon);
-      if (!elLat || !elLng) return null;
-
-      if (forcedCatObj) {
-        if (forcedCatObj.osmFilterName) {
-          const normName = normalizeArabicText(name);
-          const matchesKeyword = forcedCatObj.osmFilterName.some(k => normName.includes(normalizeArabicText(k)));
-          if (!matchesKeyword) return null;
-        }
-        return {
-          id: `osm_${el.id}`,
-          isUnregisteredOsm: true,
-          avatar: forcedCatObj.icon,
-          name,
-          category: forcedCatObj.id,
-          specialty: `${forcedCatObj.label.replace(/^[^\s]+\s/, "")} (مسجل على الخريطة العالمية)`,
-          address: tags["addr:street"] || tags["addr:city"] || "موقع مسجل على الخريطة العالمية",
-          lat: elLat,
-          lng: elLng
-        };
-      }
-
-      const shop = tags.shop || "";
-      const amenity = tags.amenity || "";
-      const railway = tags.railway || "";
-      const office = tags.office || "";
-      let matched = COMMERCIAL_SUBCATS[0];
-
-      if (["butcher", "poultry", "meat"].includes(shop)) matched = COMMERCIAL_SUBCATS[1];
-      else if (["bakery", "pastry", "confectionery"].includes(shop)) matched = COMMERCIAL_SUBCATS[2];
-      else if (["hospital", "clinic", "pharmacy", "doctors"].includes(amenity)) matched = COMMERCIAL_SUBCATS[3];
-      else if (["hardware", "electrical", "doityourself", "plumbing"].includes(shop)) matched = COMMERCIAL_SUBCATS[4];
-      else if (["houseware", "kitchenware", "furniture", "curtain", "appliance"].includes(shop)) matched = COMMERCIAL_SUBCATS[5];
-      else if (tags.craft) matched = COMMERCIAL_SUBCATS[6];
-      else if (["restaurant", "cafe", "fast_food"].includes(amenity)) matched = COMMERCIAL_SUBCATS[7];
-      else if (["mobile_phone", "computer", "electronics"].includes(shop)) matched = COMMERCIAL_SUBCATS[8];
-      else if (["car_repair", "car_parts", "tyres"].includes(shop) || amenity === "car_wash") matched = COMMERCIAL_SUBCATS[9];
-      else if (amenity === "police") matched = GOV_TRANSIT_SUBCATS[3];
-      else if (["bank", "atm"].includes(amenity)) matched = GOV_TRANSIT_SUBCATS[5];
-      else if (amenity === "post_office") matched = GOV_TRANSIT_SUBCATS[6];
-      else if (["station", "halt", "subway_entrance"].includes(railway)) matched = GOV_TRANSIT_SUBCATS[8];
-      else if (["bus_station", "taxi"].includes(amenity) || tags.highway === "bus_stop") matched = GOV_TRANSIT_SUBCATS[9];
-      else if (amenity === "fuel") matched = GOV_TRANSIT_SUBCATS[10];
-      else if (["townhall", "courthouse", "public_building"].includes(amenity) || office === "government") matched = GOV_TRANSIT_SUBCATS[2];
-
-      return {
-        id: `osm_${el.id}`,
-        isUnregisteredOsm: true,
-        avatar: matched.icon,
-        name,
-        category: matched.id,
-        specialty: `${matched.label.replace(/^[^\s]+\s/, "")} (على الخريطة العالمية)`,
-        address: tags["addr:street"] || tags["addr:city"] || "موقع مسجل على الخريطة العالمية",
-        lat: elLat,
-        lng: elLng
-      };
-    }
-
-    async function fetchUnregisteredOsmPlaces(lat, lng) {
-      try {
-        const radius = 35000; // 35 km
-        const query = `[out:json][timeout:15];(
-          node["shop"~"supermarket|convenience|grocery|butcher|bakery|hardware|electrical|houseware|mobile_phone|car_repair"](around:${radius},${lat},${lng});
-          node["amenity"~"hospital|clinic|pharmacy|doctors|restaurant|cafe|bank|atm|post_office|police|townhall|bus_station|fuel"](around:${radius},${lat},${lng});
-          node["railway"~"station|subway_entrance"](around:${radius},${lat},${lng});
-          way["amenity"~"hospital|clinic|bank|fuel|bus_station|townhall"](around:${radius},${lat},${lng});
-          way["railway"="station"](around:${radius},${lat},${lng});
-        );out center 80;`;
-        const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: "data=" + encodeURIComponent(query) });
-        const data = await res.json();
-        if (!data || !data.elements) return;
-        mergeOsmElements(data.elements, null);
-      } catch (e) {}
-    }
-
-    async function fetchUnregisteredOsmPlacesForCategory(lat, lng, catId) {
-      const catObj = ALL_SUBCATS.find(c => c.id === catId);
-      if (!catObj || !catObj.osmQuery) return;
-      document.getElementById("mapStatusText").textContent = `⏳ جاري البحث في محيط 35 كم عن: ${catObj.label}...`;
-      try {
-        const radius = 35000; // 35 km
-        const innerBody = catObj.osmQuery
-          .replace(/\{R\}/g, radius)
-          .replace(/\{LAT\}/g, lat)
-          .replace(/\{LNG\}/g, lng);
-        const query = `[out:json][timeout:15];(${innerBody});out center 60;`;
-        const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: "data=" + encodeURIComponent(query) });
-        const data = await res.json();
-        if (data && data.elements) {
-          mergeOsmElements(data.elements, catObj);
-        }
-      } catch (e) {}
-    }
-
-    function mergeOsmElements(elements, forcedCatObj) {
-      const mapped = elements.map(el => mapOsmElementToSubcat(el, forcedCatObj)).filter(Boolean);
-      const registeredNames = window.places.map(p => normalizeArabicText(p.name));
-      const existingMap = new Map(window.osmUnregisteredPlaces.map(item => [item.id, item]));
-      for (const item of mapped) {
-        if (!registeredNames.includes(normalizeArabicText(item.name))) {
-          existingMap.set(item.id, item);
-        }
-      }
-      window.osmUnregisteredPlaces = Array.from(existingMap.values());
-      window.renderPlaces();
-    }
-
     window.detectAndLoadNearbyWorld = () => {
       document.getElementById("currentRegionLabel").textContent = "جاري التحديد...";
       getPhoneLocation(async (coords) => {
@@ -1501,9 +1586,10 @@
         initLeafletMap(coords.lat, coords.lng);
         const placeName = await reverseGeocodeGlobal(coords.lat, coords.lng);
         document.getElementById("currentRegionLabel").textContent = placeName.split(" - ")[0] || placeName;
-        await fetchUnregisteredOsmPlaces(coords.lat, coords.lng);
         if (selectedCategory !== "الكل") {
-          await fetchUnregisteredOsmPlacesForCategory(coords.lat, coords.lng, selectedCategory);
+          await fetchPlacesForSubcategoryFast(coords.lat, coords.lng, selectedCategory);
+        } else {
+          await fetchPlacesForSubcategoryFast(coords.lat, coords.lng, "🩺 أطباء وصيدليات");
         }
         window.renderPlaces();
       });
@@ -1514,14 +1600,13 @@
       initLeafletMap(coords.lat, coords.lng);
       const placeName = await reverseGeocodeGlobal(coords.lat, coords.lng);
       document.getElementById("currentRegionLabel").textContent = placeName.split(" - ")[0] || placeName;
-      await fetchUnregisteredOsmPlaces(coords.lat, coords.lng);
       window.renderPlaces();
     });
 
     // ==========================================
-    // 7. NOTIFICATIONS & PRESENCE
+    // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار الشامل v10.2 جاهز", msg: "تم تفعيل الخريطة التفاعلية والبحث الذكي في محيط 35 كم.", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار السريع v10.3 جاهز", msg: "اضغط على أي قسم لعرض الأقرب فوراً بالمسافة والطريق!", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
@@ -1554,7 +1639,7 @@
     setInterval(sendPresenceHeartbeat, 30000);
 
     // ==========================================
-    // 8. BUYER REGISTRATION & PROFILE PHOTO EDITING
+    // 9. BUYER REGISTRATION & PROFILE PHOTO EDITING
     // ==========================================
     window.handleProfilePhotoUpload = (e) => {
       const file = e.target.files[0];
@@ -1685,7 +1770,7 @@
     }
 
     // ==========================================
-    // 9. PROVIDER REGISTRATION & FULL MANAGEMENT (ITEMS + OFFERS + MODERATION)
+    // 10. PROVIDER REGISTRATION & FULL MANAGEMENT
     // ==========================================
     window.captureGpsForNewBiz = () => {
       const btn = document.getElementById("newBizGpsBtn");
@@ -1867,7 +1952,7 @@
     };
 
     // ==========================================
-    // 10. FIREBASE REALTIME LISTENERS
+    // 11. FIREBASE REALTIME LISTENERS
     // ==========================================
     const defaultSeedPlaces = [
       { id: "place_1", avatar: "🛒", photo: "", name: "سوبر ماركت البركة", category: "🛒 بقالة وسوبر ماركت", specialty: "بقالة كاملة وتوصيل منزلي سريع", area: "ببا", address: "ببا - شارع المحطة", phone: "01001122334", ownerPhone: "admin_seed_1", isOpen: true, isVip: true, isBanned: false, dailyOffer: "خصم 15% على السلع الغذائية اليوم!", ratingScore: 4.9, ratingCount: 18, lat: 28.9231, lng: 30.9875, lastSeen: Date.now(), items: [{ name: "سكر أبيض 1 كجم", price: "35 ج" }, { name: "زيت طعام 800 مل", price: "62 ج" }], chats: [{ sender: "سوبر ماركت البركة", text: "أهلاً بيك في سوبر ماركت البركة، التوصيل في 10 دقايق!" }] },
@@ -1936,7 +2021,7 @@
     });
 
     // ==========================================
-    // 11. OWNER ADMIN CONTROLS (FULL MODERATION)
+    // 12. OWNER ADMIN CONTROLS
     // ==========================================
     window.renderAdminPanel = () => {
       document.getElementById("statActivePlaces").textContent = window.places.length;
@@ -2037,7 +2122,7 @@
     window.deleteActivePlace = async (placeId) => { if (confirm("هل أنت متأكد من حذف ملف هذا المحل نهائياً؟")) await deleteDoc(doc(db, "places", placeId)); };
 
     // ==========================================
-    // 12. SEARCH, RENDERING & UI HELPERS
+    // 13. SEARCH, DELIVERY-STYLE CARDS & UI HELPERS
     // ==========================================
     let searchDebounceTimer = null;
     window.onSearchInputChanged = () => {
@@ -2049,12 +2134,11 @@
       searchDebounceTimer = setTimeout(async () => {
         if (val.trim().length >= 3 && userCurrentGps) {
           const matchedSubcat = detectMatchingSubcategoryFromQuery(val.trim());
-          if (matchedSubcat && lastOsmQueryCatId !== matchedSubcat.id) {
-            lastOsmQueryCatId = matchedSubcat.id;
-            await fetchUnregisteredOsmPlacesForCategory(userCurrentGps.lat, userCurrentGps.lng, matchedSubcat.id);
+          if (matchedSubcat) {
+            await fetchPlacesForSubcategoryFast(userCurrentGps.lat, userCurrentGps.lng, matchedSubcat.id);
           }
         }
-      }, 600);
+      }, 650);
     };
 
     window.clearSearchInput = () => {
@@ -2140,31 +2224,108 @@
 
       updateInAppMapMarkers(filteredRegistered, filteredOsm);
 
+      const loadingStrip = isFetchingCategory
+        ? `<div style="background:#e0f2fe; color:#0369a1; border:1.5px solid #38bdf8; border-radius:14px; padding:12px; text-align:center; font-size:0.85rem; font-weight:800;">⏳ جاري جلب أقرب الأماكن من الخريطة حولك...</div>`
+        : "";
+
       if (filteredRegistered.length === 0 && filteredOsm.length === 0) {
-        document.getElementById("placesContainer").innerHTML = `<p style="text-align:center; color:var(--muted); padding:24px;">لا توجد نتائج مطابقة لبحثك حالياً في محيط 35 كم.</p>`;
+        if (isFetchingCategory) {
+          document.getElementById("placesContainer").innerHTML = loadingStrip;
+        } else {
+          document.getElementById("placesContainer").innerHTML = `
+            <div style="background:white; border-radius:16px; padding:20px; text-align:center; border:1px solid #e2e8f0;">
+              <div style="font-size:2rem; margin-bottom:6px;">📍</div>
+              <p style="color:var(--text); font-weight:800; font-size:0.92rem;">لم يتم العثور على أماكن مسجلة في هذا القسم بمنطقتك حالياً</p>
+              <p style="color:var(--muted); font-size:0.8rem; margin-top:4px;">إذا كنت صاحب مهنة أو محل في هذا القسم، يمكنك إضافته مجاناً من «💼 وضع مقدم الخدمة» ليظهر للجميع!</p>
+            </div>`;
+        }
         return;
       }
 
       const registeredHtml = filteredRegistered.map(p => {
         const avatarContent = p.photo ? `<img src="${p.photo}" alt="${p.name}">` : (p.avatar || "🏪");
         const ratingVal = p.ratingScore ? Number(p.ratingScore).toFixed(1) : "5.0";
-        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat || 28.9225},${p.lng || 30.9869}`;
+        const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat || 28.9225},${p.lng || 30.9869}&travelmode=driving`;
         const waPhone = formatEgyptWhatsapp(p.phone);
         const waMsg = encodeURIComponent(`أهلاً ${p.name}، جايلك من تطبيق *حياتك أقرب* وكنت حابب أستفسر/أطلب: `);
         const isSaved = favoriteIds.includes(p.id);
         const distBadge = p.distKm !== null ? `<span class="distance-badge">${formatDistanceText(p.distKm)}</span>` : "";
         const onlineBadge = p.isOnline ? `<span class="online-pill"><span class="online-dot"></span> أونلاين الآن</span>` : "";
         const offerHtml = p.dailyOffer ? `<div class="offer-banner-card">🔥 ${p.dailyOffer}</div>` : "";
-        return `<div class="card ${p.isVip ? 'vip' : ''}"><div class="card-top-badges"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">${p.isVip ? '<span class="vip-ribbon">👑 VIP موثق</span>' : ''}${onlineBadge}${distBadge}</div><button class="fav-heart-btn ${isSaved ? 'saved' : ''}" onclick="toggleFavorite('${p.id}')">${isSaved ? '❤️' : '🤍'}</button></div>${offerHtml}<div class="card-top"><div class="avatar">${avatarContent}</div><div class="card-meta"><div class="place-name">${p.name} <span class="verified">✔ ${ratingVal} ⭐</span></div><div class="place-sub">${p.specialty}</div><div class="phone-inline">📞 ${p.phone}</div></div><div class="status ${p.isOpen ? 'open' : 'closed'}">${p.isOpen ? '🟢 مفتوح' : '🔴 مغلق'}</div></div><div class="card-details"><span>📍 ${p.address || p.area}</span><div style="display:flex; gap:5px;"><button class="map-link-pill" onclick="focusPlaceOnMap(${p.lat || 28.9225}, ${p.lng || 30.9869}, '${p.name.replace(/'/g, "")}')">📌 على الخريطة</button><a href="${mapUrl}" target="_blank" class="map-link-pill">🗺️ جوجل</a></div></div><div class="items-preview"><strong>المتوفر بالداخل:</strong> ${(p.items || []).slice(0,2).map(i => `${i.name} (${i.price})`).join(" • ")}</div><div class="actions"><button class="btn btn-profile" onclick="openProfile('${p.id}')">👤 الملف</button><button class="btn btn-chat" onclick="openChatById('${p.id}')">💬 شات</button><a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn btn-wa">واتساب</a><a href="tel:${p.phone}" class="btn btn-call">📞 اتصال</a><button class="btn btn-share" onclick="sharePlace('${p.id}')">📤</button></div></div>`;
+        const safeName = p.name.replace(/'/g, "");
+        return `
+          <div class="card ${p.isVip ? 'vip' : ''}">
+            <div class="card-top-badges">
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                ${p.isVip ? '<span class="vip-ribbon">👑 VIP موثق</span>' : ''}
+                ${onlineBadge}
+                ${distBadge}
+              </div>
+              <button class="fav-heart-btn ${isSaved ? 'saved' : ''}" onclick="toggleFavorite('${p.id}')">${isSaved ? '❤️' : '🤍'}</button>
+            </div>
+            ${offerHtml}
+            <div class="card-top">
+              <div class="avatar">${avatarContent}</div>
+              <div class="card-meta">
+                <div class="place-name">${p.name} <span class="verified">✔ ${ratingVal} ⭐</span></div>
+                <div class="place-sub">${p.specialty}</div>
+                <div class="phone-inline">📞 ${p.phone}</div>
+              </div>
+              <div class="status ${p.isOpen ? 'open' : 'closed'}">${p.isOpen ? '🟢 مفتوح' : '🔴 مغلق'}</div>
+            </div>
+            <div class="card-details">
+              <span>📍 ${p.address || p.area}</span>
+              <button class="map-link-pill" onclick="showRouteAndNavigate(${p.lat || 28.9225}, ${p.lng || 30.9869}, '${safeName}')">🗺️ رسم الطريق هنا</button>
+            </div>
+            <a href="${directionsUrl}" target="_blank" class="directions-cta-btn">🧭 الحصول على الاتجاهات وبدء الطريق</a>
+            <div class="items-preview"><strong>المتوفر بالداخل:</strong> ${(p.items || []).slice(0,2).map(i => `${i.name} (${i.price})`).join(" • ")}</div>
+            <div class="actions">
+              <button class="btn btn-profile" onclick="openProfile('${p.id}')">👤 الملف</button>
+              <button class="btn btn-chat" onclick="openChatById('${p.id}')">💬 شات</button>
+              <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn btn-wa">واتساب</a>
+              <a href="tel:${p.phone}" class="btn btn-call">📞 اتصال</a>
+              <button class="btn btn-share" onclick="sharePlace('${p.id}')">📤</button>
+            </div>
+          </div>`;
       }).join("");
 
       const osmHtml = filteredOsm.slice(0, 40).map(o => {
-        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lng}`;
+        const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}&travelmode=driving`;
         const distBadge = o.distKm !== null ? `<span class="distance-badge">${formatDistanceText(o.distKm)}</span>` : "";
-        return `<div class="card unregistered-osm"><div class="card-top-badges"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><span class="osm-tag">🌍 على الخريطة العالمية</span>${distBadge}</div></div><div class="card-top" style="margin-bottom:6px;"><div class="avatar" style="border-color:#0284c7; width:48px; height:48px; font-size:1.4rem;">${o.avatar}</div><div class="card-meta"><div class="place-name" style="font-size:0.98rem;">${o.name}</div><div class="place-sub" style="color:var(--muted); font-size:0.78rem;">${o.specialty}</div></div></div><div class="card-details" style="margin-bottom:0; gap:6px;"><div style="display:flex; gap:5px;"><button class="map-link-pill" onclick="focusPlaceOnMap(${o.lat}, ${o.lng}, '${o.name.replace(/'/g, "")}')">📌 عرض بالخريطة</button><a href="${mapUrl}" target="_blank" class="map-link-pill">🗺️ جوجل</a></div><button class="btn btn-profile" style="padding:5px 10px; font-size:0.72rem;" onclick="claimUnregisteredPlace('${o.name.replace(/'/g, "")}', '${o.category}', ${o.lat}, ${o.lng})">➕ سجّله كنشاطك</button></div></div>`;
+        const statusBadge = o.openState === "open"
+          ? `<div class="status open">🟢 مفتوح 24 ساعة</div>`
+          : `<div class="status unknown">📍 متاح على الخريطة</div>`;
+        const phoneHtml = o.phone
+          ? `<div style="margin-top:4px;"><a href="tel:${o.phone}" style="color:var(--primary); font-weight:800; font-size:0.84rem; text-decoration:none; direction:ltr; display:inline-block;">📞 ${o.phone} (اضغط للاتصال)</a></div>`
+          : `<div style="font-size:0.74rem; color:var(--muted); margin-top:2px;">لا يوجد رقم هاتف مسجل</div>`;
+        const safeName = o.name.replace(/'/g, "");
+
+        return `
+          <div class="card unregistered-osm">
+            <div class="card-top-badges">
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                ${distBadge}
+                <span class="osm-tag">🌍 خريطة حية</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <div class="card-top" style="margin-bottom:8px;">
+              <div class="avatar" style="border-color:#0284c7; width:50px; height:50px; font-size:1.45rem;">${o.avatar}</div>
+              <div class="card-meta">
+                <div class="place-name" style="font-size:1rem;">${o.name}</div>
+                <div class="place-sub" style="color:var(--muted); font-size:0.78rem;">📍 ${o.address}</div>
+                ${phoneHtml}
+              </div>
+            </div>
+            <a href="${directionsUrl}" target="_blank" class="directions-cta-btn">🧭 الحصول على الاتجاهات وبدء الطريق</a>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <button class="map-link-pill" onclick="showRouteAndNavigate(${o.lat}, ${o.lng}, '${safeName}')">📌 عرض المسار داخل التطبيق</button>
+              <button class="btn btn-profile" style="padding:5px 10px; font-size:0.72rem;" onclick="claimUnregisteredPlace('${safeName}', '${o.category}', ${o.lat}, ${o.lng})">➕ سجّله كنشاطك</button>
+            </div>
+          </div>`;
       }).join("");
 
-      document.getElementById("placesContainer").innerHTML = registeredHtml + osmHtml;
+      document.getElementById("placesContainer").innerHTML = loadingStrip + registeredHtml + osmHtml;
     };
 
     function playNotificationTone() {
@@ -2255,10 +2416,10 @@
     window.sharePlace = (id) => {
       const p = window.places.find(x => x.id === id);
       if (!p) return;
-      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat || 28.9225},${p.lng || 30.9869}`;
+      const mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat || 28.9225},${p.lng || 30.9869}`;
       const shareText = `📍 أنصحك بـ *${p.name}* (${p.specialty}) على تطبيق *حياتك أقرب*:
 📞 الهاتف: ${p.phone}
-🗺️ الموقع على الخريطة: ${mapUrl}`;
+🧭 الاتجاهات: ${mapUrl}`;
       if (navigator.share) navigator.share({ title: p.name, text: shareText });
       else window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
     };
@@ -2275,12 +2436,12 @@
     window.openProfile = (id) => {
       const p = window.places.find(x => x.id === id);
       if (!p) return;
-      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat || 28.9225},${p.lng || 30.9869}`;
+      const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat || 28.9225},${p.lng || 30.9869}&travelmode=driving`;
       const waPhone = formatEgyptWhatsapp(p.phone);
       const imgBanner = p.photo ? `<img src="${p.photo}" style="width:100%; max-height:170px; object-fit:cover; border-radius:14px; margin-bottom:10px;">` : "";
       const offerHtml = p.dailyOffer ? `<div class="offer-banner-card">🔥 عرض اليوم: ${p.dailyOffer}</div>` : "";
       document.getElementById("modalTitle").textContent = `${p.name}`;
-      document.getElementById("profileContent").innerHTML = `${imgBanner}${offerHtml}<p style="color:var(--primary); font-weight:700; margin-bottom:6px;">${p.specialty} • ${Number(p.ratingScore || 5).toFixed(1)} ⭐ (${p.ratingCount || 1} تقييم)</p><p style="font-size:0.9rem; margin-bottom:6px;">📍 العنوان: ${p.address || p.area}</p><p style="font-size:0.9rem; margin-bottom:10px;">📞 الهاتف: <strong>${p.phone}</strong></p><div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;"><a href="${mapUrl}" target="_blank" class="btn btn-profile">🗺️ خرائط جوجل</a><a href="https://wa.me/${waPhone}" target="_blank" class="btn btn-wa">💬 طلب عبر واتساب</a></div><h4 style="margin-bottom:8px;">📋 القائمة والأسعار المتاحة بالداخل:</h4>${(p.items || []).map(i => `<div class="product-row"><span>${i.name}</span><strong>${i.price}</strong></div>`).join("")}<div style="margin-top:12px;"><strong style="font-size:0.84rem;">⭐ قيّم تجربتك مع ${p.name}:</strong><div class="star-row"><button class="star-btn" onclick="ratePlace('${p.id}', 5)">5 ⭐ ممتاز</button><button class="star-btn" onclick="ratePlace('${p.id}', 4)">4 ⭐ جيد جداً</button><button class="star-btn" onclick="ratePlace('${p.id}', 3)">3 ⭐ مقبول</button></div></div><button class="btn btn-chat" style="width:100%; margin-top:10px; padding:12px;" onclick="closeModal('profileModal'); openChatById('${p.id}')">💬 محادثة داخل التطبيق</button>`;
+      document.getElementById("profileContent").innerHTML = `${imgBanner}${offerHtml}<p style="color:var(--primary); font-weight:700; margin-bottom:6px;">${p.specialty} • ${Number(p.ratingScore || 5).toFixed(1)} ⭐ (${p.ratingCount || 1} تقييم)</p><p style="font-size:0.9rem; margin-bottom:6px;">📍 العنوان: ${p.address || p.area}</p><p style="font-size:0.9rem; margin-bottom:10px;">📞 الهاتف: <strong>${p.phone}</strong></p><div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;"><a href="${directionsUrl}" target="_blank" class="btn btn-profile" style="background:#0284c7; color:white;">🧭 الحصول على الاتجاهات</a><a href="https://wa.me/${waPhone}" target="_blank" class="btn btn-wa">💬 طلب عبر واتساب</a></div><h4 style="margin-bottom:8px;">📋 القائمة والأسعار المتاحة بالداخل:</h4>${(p.items || []).map(i => `<div class="product-row"><span>${i.name}</span><strong>${i.price}</strong></div>`).join("")}<div style="margin-top:12px;"><strong style="font-size:0.84rem;">⭐ قيّم تجربتك مع ${p.name}:</strong><div class="star-row"><button class="star-btn" onclick="ratePlace('${p.id}', 5)">5 ⭐ ممتاز</button><button class="star-btn" onclick="ratePlace('${p.id}', 4)">4 ⭐ جيد جداً</button><button class="star-btn" onclick="ratePlace('${p.id}', 3)">3 ⭐ مقبول</button></div></div><button class="btn btn-chat" style="width:100%; margin-top:10px; padding:12px;" onclick="closeModal('profileModal'); openChatById('${p.id}')">💬 محادثة داخل التطبيق</button>`;
       document.getElementById("profileModal").style.display = "flex";
     };
 
