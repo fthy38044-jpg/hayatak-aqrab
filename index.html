@@ -402,6 +402,61 @@
     .open-toggle.near-active { background: #e0f2fe; color: #0369a1; border-color: #38bdf8; }
     .open-toggle.map-active { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
 
+    /* Multi-Step View Navigation & Registration Badges */
+    .step-back-bar {
+      margin: 10px 16px 4px;
+      background: #0f172a;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+    }
+    .step-back-btn {
+      background: #22c55e;
+      color: #0f172a;
+      border: none;
+      padding: 6px 13px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .step-back-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #f8fafc;
+      flex: 1;
+      text-align: right;
+    }
+    .reg-status-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .reg-status-badge.is-registered {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .reg-status-badge.is-unregistered {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
     /* Main Two Stacked Sections */
     .main-sections-wrap {
       padding: 8px 16px 4px;
@@ -810,26 +865,18 @@
       <button class="install-btn" id="btnInstallPwa" onclick="triggerPwaInstall()">تثبيت الآن</button>
     </div>
 
-    <div class="deals-bar" id="dealsBarContainer">
-      <span>🔥</span>
-      <span id="dealText">عرض اليوم: أهلاً بك في حياتك أقرب — اختر أي قسم ليظهر لك الأقرب بالمسافة والطريق!</span>
-    </div>
+    <!-- STEP 1: HOME SCREEN (Main Categories Only) -->
+    <div id="homeStepView">
+      <div class="deals-bar" id="dealsBarContainer">
+        <span>🔥</span>
+        <span id="dealText">عرض اليوم: أهلاً بك في حياتك أقرب — اختر أي خانة رئيسية لعرض أقسامها!</span>
+      </div>
 
-    <button class="sos-btn" onclick="openSosModal()">🚨 نداء طوارئ سريع (أحتاج خدمة حالاً)</button>
+      <button class="sos-btn" onclick="openSosModal()">🚨 نداء طوارئ سريع (أحتاج خدمة حالاً)</button>
 
-    <div class="filter-row">
-      <button class="open-toggle near-active" id="nearestBtn" onclick="toggleNearestSort()">📏 الأقرب لموقعي (35 كم)</button>
-      <button class="open-toggle map-active" id="toggleMapBtn" onclick="toggleInAppMap()">🗺️ الخريطة الحية</button>
-      <button class="open-toggle" id="onlineOnlyBtn" onclick="toggleOnlineOnly()">⚡ أونلاين الآن</button>
-      <button class="open-toggle" id="openOnlyBtn" onclick="toggleOpenOnly()">🟢 المفتوح الآن</button>
-      <button class="open-toggle" id="favOnlyBtn" onclick="toggleFavOnly()">❤️ المفضلة (<span id="favCountNum">0</span>)</button>
-    </div>
-
-    <!-- TWO MAIN STACKED SECTIONS -->
-    <div class="main-sections-wrap">
-      <!-- Section 1: Commercial & Daily Services -->
-      <div>
-        <button class="main-sec-btn" id="btnMainCommercial" onclick="toggleMainAccordion('commercial')">
+      <div class="main-sections-wrap">
+        <!-- Section 1: Commercial & Daily Services -->
+        <button class="main-sec-btn" id="btnMainCommercial" onclick="openMainSectionPage('commercial')">
           <div class="main-sec-left">
             <div class="main-sec-icon" style="background:#ccfbf1;">🛍️</div>
             <div>
@@ -837,14 +884,11 @@
               <div class="main-sec-sub">بقالة، جزارة، مخابز، أطباء وصيدليات، سباكة وكهرباء، صنايعية، مهندسين...</div>
             </div>
           </div>
-          <span id="arrowCommercial" style="font-size:1.1rem; font-weight:800; color:#0f766e;">▼</span>
+          <span style="font-size:1.1rem; font-weight:800; color:#0f766e;">◀</span>
         </button>
-        <div class="subcats-grid" id="commercialSubcatsGrid" style="display:none;"></div>
-      </div>
 
-      <!-- Section 2: Government, Financial & Transit -->
-      <div>
-        <button class="main-sec-btn" id="btnMainGov" onclick="toggleMainAccordion('gov')">
+        <!-- Section 2: Government, Financial & Transit -->
+        <button class="main-sec-btn" id="btnMainGov" onclick="openMainSectionPage('gov')">
           <div class="main-sec-left">
             <div class="main-sec-icon" style="background:#dbeafe;">🏛️</div>
             <div>
@@ -852,14 +896,11 @@
               <div class="main-sec-sub">سجل مدني، شهر عقاري، بنوك وATM، بريد، فوري، قطارات، مواقف، بنزين...</div>
             </div>
           </div>
-          <span id="arrowGov" style="font-size:1.1rem; font-weight:800; color:#1d4ed8;">▼</span>
+          <span style="font-size:1.1rem; font-weight:800; color:#1d4ed8;">◀</span>
         </button>
-        <div class="subcats-grid" id="govSubcatsGrid" style="display:none;"></div>
-      </div>
 
-      <!-- Section 3: Comprehensive Market (New & Used Buy/Sell for Everyone) -->
-      <div>
-        <button class="main-sec-btn" id="btnMainMarket" onclick="toggleComprehensiveMarket()">
+        <!-- Section 3: Comprehensive Market (New & Used Buy/Sell for Everyone) -->
+        <button class="main-sec-btn" id="btnMainMarket" onclick="openComprehensiveMarketPage()">
           <div class="main-sec-left">
             <div class="main-sec-icon" style="background:#fef3c7;">🏷️</div>
             <div>
@@ -872,11 +913,52 @@
       </div>
     </div>
 
-    <!-- Comprehensive Market Panel -->
-    <div class="market-panel" id="comprehensiveMarketPanel">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; background:#0f172a; color:white; padding:9px 12px; border-radius:13px;">
-        <span style="font-size:0.86rem; font-weight:800;">🏷️ السوق الشامل — بيع وشراء حولك</span>
-        <button onclick="closeComprehensiveMarket()" style="background:#ef4444; color:white; border:none; padding:4px 10px; border-radius:8px; font-family:inherit; font-size:0.75rem; font-weight:800; cursor:pointer;">✕ رجوع للأقسام</button>
+    <!-- STEP 2: SUB-CATEGORIES SCREEN (Only sub-categories for the chosen main card) -->
+    <div id="subcatsStepView" style="display:none;">
+      <div class="step-back-bar">
+        <button class="step-back-btn" onclick="goBackToHome()">→ رجوع للرئيسية</button>
+        <div class="step-back-title" id="subcatsStepTitle">الأقسام الفرعية</div>
+      </div>
+      <div style="padding: 8px 16px;">
+        <div class="subcats-grid" id="activeSubcatsGrid" style="margin-top:0;"></div>
+      </div>
+    </div>
+
+    <!-- STEP 3: CATEGORY DETAILS & MAP RESULTS SCREEN (Only data + map for chosen sub-category or search) -->
+    <div id="detailsStepView" style="display:none;">
+      <div class="step-back-bar">
+        <button class="step-back-btn" id="detailsBackBtn" onclick="goBackFromDetails()">→ رجوع للأقسام</button>
+        <div class="step-back-title" id="detailsStepTitle">بيانات القسم</div>
+      </div>
+
+      <div class="filter-row">
+        <button class="open-toggle near-active" id="nearestBtn" onclick="toggleNearestSort()">📏 الأقرب لموقعي (35 كم)</button>
+        <button class="open-toggle map-active" id="toggleMapBtn" onclick="toggleInAppMap()">🗺️ الخريطة الحية</button>
+        <button class="open-toggle" id="onlineOnlyBtn" onclick="toggleOnlineOnly()">⚡ أونلاين الآن</button>
+        <button class="open-toggle" id="openOnlyBtn" onclick="toggleOpenOnly()">🟢 المفتوح الآن</button>
+        <button class="open-toggle" id="favOnlyBtn" onclick="toggleFavOnly()">❤️ المفضلة (<span id="favCountNum">0</span>)</button>
+      </div>
+
+      <!-- Results List (Shows Registered & Unregistered places from Map with clear badges) -->
+      <div class="container" id="placesContainer">
+        <p style="text-align:center; color:var(--muted); padding:20px;">⏳ جاري تحميل أقرب المحلات والخدمات حولك...</p>
+      </div>
+
+      <!-- In-App Interactive Map -->
+      <div class="inapp-map-card" id="inAppMapCard">
+        <div class="map-status-strip">
+          <span id="mapStatusText">📍 خريطة الأماكن القريبة في محيط 35 كم</span>
+          <button onclick="detectAndLoadNearbyWorld()" style="background:#e0f2fe; color:#0369a1; border:none; padding:4px 9px; border-radius:8px; font-family:inherit; font-size:0.72rem; font-weight:800; cursor:pointer;">🔄 تحديث موقعي</button>
+        </div>
+        <div id="inAppLeafletMap"></div>
+      </div>
+    </div>
+
+    <!-- STEP 4: COMPREHENSIVE MARKET SCREEN -->
+    <div class="market-panel" id="comprehensiveMarketPanel" style="display:none;">
+      <div class="step-back-bar" style="margin: 0 0 10px 0;">
+        <button class="step-back-btn" onclick="goBackToHome()">→ رجوع للرئيسية</button>
+        <div class="step-back-title">🏷️ السوق الشامل — بيع وشراء حولك</div>
       </div>
 
       <button class="btn btn-vip" style="width:100%; padding:12px; font-size:0.9rem; margin-bottom:10px; border-radius:14px;" onclick="toggleAddMarketForm()">➕ اعرض سلعتك للبيع الآن (جديد أو مستعمل)</button>
@@ -923,26 +1005,6 @@
       </div>
 
       <div id="marketListingsContainer" style="display:grid; gap:12px;"></div>
-    </div>
-
-    <!-- Active Subcategory Filter Banner -->
-    <div class="active-filter-banner" id="activeFilterBanner">
-      <span id="activeFilterBannerText">القسم: الكل</span>
-      <button onclick="resetCategoryFilter()" style="background:#ef4444; color:white; border:none; padding:4px 10px; border-radius:8px; font-family:inherit; font-size:0.75rem; font-weight:800; cursor:pointer;">✕ عرض الكل</button>
-    </div>
-
-    <!-- Results List (Rendered RIGHT BELOW the selected category for instant visibility!) -->
-    <div class="container" id="placesContainer">
-      <p style="text-align:center; color:var(--muted); padding:20px;">⏳ جاري تحميل أقرب المحلات والخدمات حولك...</p>
-    </div>
-
-    <!-- In-App Interactive Map -->
-    <div class="inapp-map-card" id="inAppMapCard">
-      <div class="map-status-strip">
-        <span id="mapStatusText">📍 خريطة الأماكن القريبة في محيط 35 كم</span>
-        <button onclick="detectAndLoadNearbyWorld()" style="background:#e0f2fe; color:#0369a1; border:none; padding:4px 9px; border-radius:8px; font-family:inherit; font-size:0.72rem; font-weight:800; cursor:pointer;">🔄 تحديث موقعي</button>
-      </div>
-      <div id="inAppLeafletMap"></div>
     </div>
   </div>
 
@@ -1107,7 +1169,7 @@
   <div class="modal" id="sosModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--danger);">🚨 نداء طوارئ سريع</h3><button class="close-btn" onclick="closeModal('sosModal')">✕</button></div><input type="text" id="sosText" placeholder="مثلاً: محتاج سباك حالاً في شارع المحطة..." style="width:100%; padding:12px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:12px; font-family:inherit;"><button class="sos-btn" style="margin:0; width:100%;" onclick="sendSosAlert()">إرسال النداء أونلاين لكل المتاحين 🚨</button></div></div>
 
   <div class="bottom-nav">
-    <button class="nav-item active" onclick="switchMode('buyer')">🏠 الرئيسية</button>
+    <button class="nav-item active" onclick="switchMode('buyer'); goBackToHome();">🏠 الرئيسية</button>
     <button class="nav-item" onclick="toggleFavOnly()">❤️ المفضلة</button>
     <button class="nav-item" onclick="if(places[0]) openChat(places[0])">💬 الرسائل</button>
     <button class="nav-item" onclick="switchMode('seller')">💼 لوحة عملي</button>
@@ -1316,24 +1378,68 @@
       newBizCatSel.innerHTML = ALL_SUBCATS.map(c => `<option value="${c.id}">${c.label}</option>`).join("");
     }
 
+    let currentMainSection = null; // 'commercial' | 'gov' | null
+    let currentBuyerStep = "home"; // 'home' | 'subcats' | 'details' | 'market'
+
+    function showBuyerStep(step) {
+      currentBuyerStep = step;
+      isMarketOpen = (step === "market");
+      document.getElementById("homeStepView").style.display = step === "home" ? "block" : "none";
+      document.getElementById("subcatsStepView").style.display = step === "subcats" ? "block" : "none";
+      document.getElementById("detailsStepView").style.display = step === "details" ? "block" : "none";
+      document.getElementById("comprehensiveMarketPanel").style.display = step === "market" ? "block" : "none";
+
+      if (step === "details" && showInAppMap && leafletMap) {
+        setTimeout(() => {
+          leafletMap.invalidateSize();
+          window.renderPlaces();
+        }, 120);
+      }
+    }
+
     function renderSubcategoryGrids() {
-      document.getElementById("commercialSubcatsGrid").innerHTML = COMMERCIAL_SUBCATS.map(c =>
-        `<button class="subcat-item ${selectedCategory === c.id ? 'selected' : ''}" onclick="selectCategory('${c.id}')">${c.label}</button>`
-      ).join("");
-      document.getElementById("govSubcatsGrid").innerHTML = GOV_TRANSIT_SUBCATS.map(c =>
-        `<button class="subcat-item ${selectedCategory === c.id ? 'selected' : ''}" onclick="selectCategory('${c.id}')">${c.label}</button>`
-      ).join("");
+      const list = currentMainSection === "gov" ? GOV_TRANSIT_SUBCATS : COMMERCIAL_SUBCATS;
+      const gridEl = document.getElementById("activeSubcatsGrid");
+      if (gridEl) {
+        gridEl.innerHTML = list.map(c =>
+          `<button class="subcat-item ${selectedCategory === c.id ? 'selected' : ''}" onclick="selectCategory('${c.id}')">${c.label}</button>`
+        ).join("");
+      }
     }
     renderSubcategoryGrids();
 
-    window.toggleMainAccordion = (section) => {
-      openAccordion = openAccordion === section ? null : section;
-      document.getElementById("commercialSubcatsGrid").style.display = openAccordion === "commercial" ? "grid" : "none";
-      document.getElementById("govSubcatsGrid").style.display = openAccordion === "gov" ? "grid" : "none";
-      document.getElementById("btnMainCommercial").classList.toggle("active-commercial", openAccordion === "commercial");
-      document.getElementById("btnMainGov").classList.toggle("active-gov", openAccordion === "gov");
-      document.getElementById("arrowCommercial").textContent = openAccordion === "commercial" ? "▲" : "▼";
-      document.getElementById("arrowGov").textContent = openAccordion === "gov" ? "▲" : "▼";
+    window.openMainSectionPage = (section) => {
+      currentMainSection = section;
+      selectedCategory = "الكل";
+      document.getElementById("subcatsStepTitle").textContent =
+        section === "commercial" ? "🛍️ الخدمات التجارية واليومية" : "🏛️ الخدمات الحكومية والمالية والمواصلات";
+      renderSubcategoryGrids();
+      showBuyerStep("subcats");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.goBackToHome = () => {
+      currentMainSection = null;
+      selectedCategory = "الكل";
+      showFavOnly = false;
+      document.getElementById("favOnlyBtn").classList.remove("fav-active");
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchClearBtn").style.display = "none";
+      showBuyerStep("home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.goBackFromDetails = () => {
+      selectedCategory = "الكل";
+      showFavOnly = false;
+      document.getElementById("favOnlyBtn").classList.remove("fav-active");
+      if (currentMainSection) {
+        renderSubcategoryGrids();
+        showBuyerStep("subcats");
+      } else {
+        window.goBackToHome();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     // ==========================================
@@ -1499,24 +1605,15 @@
       selectedCategory = catId;
       renderSubcategoryGrids();
 
-      // Close accordion so user immediately sees results right below!
-      openAccordion = null;
-      document.getElementById("commercialSubcatsGrid").style.display = "none";
-      document.getElementById("govSubcatsGrid").style.display = "none";
-      document.getElementById("btnMainCommercial").classList.remove("active-commercial");
-      document.getElementById("btnMainGov").classList.remove("active-gov");
-      document.getElementById("arrowCommercial").textContent = "▼";
-      document.getElementById("arrowGov").textContent = "▼";
-
-      const banner = document.getElementById("activeFilterBanner");
       if (catId === "الكل") {
-        banner.classList.remove("show");
-        window.renderPlaces();
+        window.goBackToHome();
         return;
       }
 
-      banner.classList.add("show");
-      document.getElementById("activeFilterBannerText").textContent = `القسم: ${catId}`;
+      document.getElementById("detailsStepTitle").textContent = catId;
+      document.getElementById("detailsBackBtn").textContent = currentMainSection ? "→ رجوع للأقسام" : "→ رجوع للرئيسية";
+      showBuyerStep("details");
+      window.scrollTo({ top: 0, behavior: "smooth" });
 
       // Ensure we have GPS before fetching
       if (!userCurrentGps) {
@@ -1531,7 +1628,7 @@
     };
 
     window.resetCategoryFilter = () => {
-      window.selectCategory("الكل");
+      window.goBackFromDetails();
     };
 
     // ==========================================
@@ -2155,45 +2252,24 @@
       if (isMarketOpen) window.renderMarketListings();
     });
 
-    window.toggleComprehensiveMarket = () => {
-      isMarketOpen = !isMarketOpen;
-      const panel = document.getElementById("comprehensiveMarketPanel");
-      const placesCont = document.getElementById("placesContainer");
-      const mapCard = document.getElementById("inAppMapCard");
-      const btn = document.getElementById("btnMainMarket");
-      const arrow = document.getElementById("arrowMarket");
-
-      if (isMarketOpen) {
-        openAccordion = null;
-        document.getElementById("commercialSubcatsGrid").style.display = "none";
-        document.getElementById("govSubcatsGrid").style.display = "none";
-        document.getElementById("btnMainCommercial").classList.remove("active-commercial");
-        document.getElementById("btnMainGov").classList.remove("active-gov");
-        document.getElementById("activeFilterBanner").classList.remove("show");
-
-        btn.classList.add("active-market");
-        arrow.textContent = "مفتوح ▼";
-        panel.style.display = "block";
-        placesCont.style.display = "none";
-        mapCard.style.display = "none";
-
-        if (userProfile) {
-          if (!document.getElementById("mktItemArea").value) document.getElementById("mktItemArea").value = userProfile.area || "";
-          if (!document.getElementById("mktItemPhone").value) document.getElementById("mktItemPhone").value = userProfile.phone || "";
-        }
-        window.renderMarketListings();
-      } else {
-        window.closeComprehensiveMarket();
+    window.openComprehensiveMarketPage = () => {
+      currentMainSection = null;
+      showBuyerStep("market");
+      if (userProfile) {
+        if (!document.getElementById("mktItemArea").value) document.getElementById("mktItemArea").value = userProfile.area || "";
+        if (!document.getElementById("mktItemPhone").value) document.getElementById("mktItemPhone").value = userProfile.phone || "";
       }
+      window.renderMarketListings();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.toggleComprehensiveMarket = () => {
+      if (currentBuyerStep === "market") window.goBackToHome();
+      else window.openComprehensiveMarketPage();
     };
 
     window.closeComprehensiveMarket = () => {
-      isMarketOpen = false;
-      document.getElementById("btnMainMarket").classList.remove("active-market");
-      document.getElementById("arrowMarket").textContent = "افتح السوق ◀";
-      document.getElementById("comprehensiveMarketPanel").style.display = "none";
-      document.getElementById("placesContainer").style.display = "grid";
-      if (showInAppMap) document.getElementById("inAppMapCard").style.display = "block";
+      window.goBackToHome();
     };
 
     window.toggleAddMarketForm = () => {
@@ -2469,10 +2545,21 @@
     window.onSearchInputChanged = () => {
       const val = document.getElementById("searchInput").value;
       document.getElementById("searchClearBtn").style.display = val.trim() ? "flex" : "none";
-      if (isMarketOpen) {
+      if (currentBuyerStep === "market") {
         window.renderMarketListings();
         return;
       }
+
+      if (val.trim().length > 0 && currentBuyerStep !== "details") {
+        document.getElementById("detailsStepTitle").textContent = `🔍 نتائج البحث: "${val.trim()}"`;
+        document.getElementById("detailsBackBtn").textContent = currentMainSection ? "→ رجوع للأقسام" : "→ رجوع للرئيسية";
+        showBuyerStep("details");
+      } else if (val.trim().length === 0 && currentBuyerStep === "details" && selectedCategory === "الكل" && !showFavOnly) {
+        if (currentMainSection) showBuyerStep("subcats");
+        else showBuyerStep("home");
+        return;
+      }
+
       window.renderPlaces();
 
       clearTimeout(searchDebounceTimer);
@@ -2489,7 +2576,12 @@
     window.clearSearchInput = () => {
       document.getElementById("searchInput").value = "";
       document.getElementById("searchClearBtn").style.display = "none";
-      window.renderPlaces();
+      if (currentBuyerStep === "details" && selectedCategory === "الكل" && !showFavOnly) {
+        if (currentMainSection) showBuyerStep("subcats");
+        else showBuyerStep("home");
+      } else {
+        window.renderPlaces();
+      }
     };
 
     window.toggleOnlineOnly = () => { showOnlineOnly = !showOnlineOnly; document.getElementById("onlineOnlyBtn").classList.toggle("online-active", showOnlineOnly); window.renderPlaces(); };
@@ -2510,9 +2602,53 @@
       window.renderPlaces();
     };
 
-    window.toggleFavOnly = () => { showFavOnly = !showFavOnly; document.getElementById("favOnlyBtn").classList.toggle("fav-active", showFavOnly); window.switchMode("buyer"); window.renderPlaces(); };
+    window.toggleFavOnly = () => {
+      showFavOnly = !showFavOnly;
+      document.getElementById("favOnlyBtn").classList.toggle("fav-active", showFavOnly);
+      window.switchMode("buyer");
+      if (showFavOnly) {
+        document.getElementById("detailsStepTitle").textContent = "❤️ المفضلة المحفوظة";
+        document.getElementById("detailsBackBtn").textContent = "→ رجوع للرئيسية";
+        showBuyerStep("details");
+      } else if (selectedCategory === "الكل" && !document.getElementById("searchInput").value.trim()) {
+        showBuyerStep("home");
+      }
+      window.renderPlaces();
+    };
 
     function formatEgyptWhatsapp(phone) { const digits = (phone || "").replace(/\D/g, ""); return digits.startsWith("01") ? "2" + digits : digits; }
+
+    function normalizePhoneDigits(phone) {
+      const d = (phone || "").replace(/\D/g, "");
+      if (!d) return "";
+      return d.startsWith("201") ? "0" + d.slice(2) : d;
+    }
+
+    // Smart Matching: checks if a map item corresponds to a registered place in the app
+    // by matching normalized phone number, coordinates within ~25 meters, or normalized name
+    function isMapPlaceRegisteredInApp(osmPlace, registeredPlaces) {
+      const osmPhone = normalizePhoneDigits(osmPlace.phone);
+      const osmNormName = normalizeArabicText(osmPlace.name);
+
+      return registeredPlaces.some(reg => {
+        const regPhone = normalizePhoneDigits(reg.phone);
+        const regOwnerPhone = normalizePhoneDigits(reg.ownerPhone);
+        if (osmPhone && osmPhone.length >= 8 && (osmPhone === regPhone || osmPhone === regOwnerPhone)) {
+          return true;
+        }
+        if (osmPlace.lat && osmPlace.lng && reg.lat && reg.lng) {
+          const dist = calcDistanceKm(osmPlace.lat, osmPlace.lng, reg.lat, reg.lng);
+          if (dist !== null && dist <= 0.025) {
+            return true;
+          }
+        }
+        const regNormName = normalizeArabicText(reg.name);
+        if (osmNormName && regNormName && osmNormName === regNormName) {
+          return true;
+        }
+        return false;
+      });
+    }
 
     window.renderPlaces = () => {
       const rawQuery = document.getElementById("searchInput").value.trim();
@@ -2552,6 +2688,7 @@
       let filteredOsm = [];
       if (!showOpenOnly && !showOnlineOnly && !showFavOnly) {
         filteredOsm = window.osmUnregisteredPlaces
+          .filter(o => !isMapPlaceRegisteredInApp(o, window.places))
           .map(o => ({ ...o, distKm: userCurrentGps ? calcDistanceKm(userCurrentGps.lat, userCurrentGps.lng, o.lat, o.lng) : null }))
           .filter(o => {
             if (o.distKm !== null && o.distKm > 35) return false;
@@ -2587,7 +2724,7 @@
               <p style="color:var(--text); font-weight:800; font-size:0.92rem;">لا توجد بيانات مسجلة محلياً في هذا القسم بهذه المنطقة</p>
               <p style="color:var(--muted); font-size:0.8rem; margin:6px 0 12px;">يمكنك عرض أقرب النتائج الحية في محافظتك الحالية مباشرة على الخريطة:</p>
               <a href="${gmapsLiveSearch}" target="_blank" class="directions-cta-btn" style="margin-bottom:8px;">🗺️ عرض أقرب (${selectedCategory !== "الكل" ? selectedCategory.replace(/^[^\s]+\s/, "") : "النتائج"}) حولي الآن</a>
-              <p style="color:var(--muted); font-size:0.76rem;">أو سجّل نشاطك مجاناً من «💼 وضع مقدم الخدمة» ليظهر هنا للجميع!</p>
+              <p style="color:var(--muted); font-size:0.76rem;">أو سجّل نشاطك مجاناً من «💼 وضع مقدم الخدمة» ليظهر هنا بشارة "مسجل"!</p>
             </div>`;
         }
         return;
@@ -2598,7 +2735,9 @@
         const ratingVal = p.ratingScore ? Number(p.ratingScore).toFixed(1) : "5.0";
         const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat || 28.9225},${p.lng || 30.9869}&travelmode=driving`;
         const waPhone = formatEgyptWhatsapp(p.phone);
-        const waMsg = encodeURIComponent(`السلام عليكم ${p.name}، أنا أتواصل معك من خلال تطبيق *حياتك أقرب* 📍\nرابط التطبيق: https://fthy38044-jpg.github.io/hayatak-aqrab/\nكنت حابب أستفسر/أطلب: `);
+        const waMsg = encodeURIComponent(`السلام عليكم ${p.name}، أنا أتواصل معك من خلال تطبيق *حياتك أقرب* 📍
+رابط التطبيق: https://fthy38044-jpg.github.io/hayatak-aqrab/
+كنت حابب أستفسر/أطلب: `);
         const isSaved = favoriteIds.includes(p.id);
         const distBadge = p.distKm !== null ? `<span class="distance-badge">${formatDistanceText(p.distKm)}</span>` : "";
         const onlineBadge = p.isOnline ? `<span class="online-pill"><span class="online-dot"></span> أونلاين الآن</span>` : "";
@@ -2608,6 +2747,7 @@
           <div class="card ${p.isVip ? 'vip' : ''}">
             <div class="card-top-badges">
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="reg-status-badge is-registered">✅ مسجل</span>
                 ${p.isVip ? '<span class="vip-ribbon">👑 VIP موثق</span>' : ''}
                 ${onlineBadge}
                 ${distBadge}
@@ -2655,6 +2795,7 @@
           <div class="card unregistered-osm">
             <div class="card-top-badges">
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="reg-status-badge is-unregistered">⚪ غير مسجل</span>
                 ${distBadge}
                 <span class="osm-tag">🌍 خريطة حية</span>
               </div>
@@ -2759,7 +2900,9 @@
       document.getElementById("adminView").style.display = mode === "admin" ? "block" : "none";
       document.getElementById("btnBuyerMode").classList.toggle("active", mode === "buyer");
       document.getElementById("btnSellerMode").classList.toggle("active", mode === "seller");
-      if (mode === "buyer" && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 150);
+      if (mode === "buyer") {
+        if (currentBuyerStep === "details" && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 150);
+      }
       if (mode === "seller") { sendPresenceHeartbeat(); window.renderSellerDashboard(); }
       if (mode === "admin") window.renderAdminPanel();
     };
