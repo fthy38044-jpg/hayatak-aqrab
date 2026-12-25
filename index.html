@@ -886,7 +886,7 @@
   </div>
 
   <!-- Floating Earth Globe AI Assistant Button -->
-  <button class="ai-earth-fab" id="aiEarthFab" onclick="openAiAssistantModal()" title="مساعد الذكاء الاصطناعي العالمي (للمشتري والبائع)">
+  <button class="ai-earth-fab" onclick="openAiAssistantModal()" title="مساعد الذكاء الاصطناعي العالمي (للمشتري والبائع)">
     <span class="ai-earth-globe-icon">🌍</span>
     <span class="ai-earth-badge-txt">AI الذكي</span>
   </button>
@@ -952,14 +952,14 @@
         </div>
         <div style="display:flex; gap:5px; align-items:center;">
           <button class="share-app-pill" onclick="openShareAppModal()">📲 مشاركة التطبيق</button>
-          <button class="owner-crown-badge" id="ownerQuickCrown" onclick="switchMode('admin')">👑 المالك <span id="ownerPendingBadge" style="display:none; background:#dc2626; color:#fff; border-radius:999px; padding:1px 6px; font-size:0.68rem; margin-right:3px; font-weight:800;">0</span></button>
-          <button class="owner-crown-badge" id="managerQuickBadge" style="background:#38bdf8; color:#0f172a;" onclick="switchMode('manager')">🛡️ المدير <span id="mgrPendingBadge" style="display:none; background:#dc2626; color:#fff; border-radius:999px; padding:1px 6px; font-size:0.68rem; margin-right:3px; font-weight:800;">0</span></button>
+          <button class="owner-crown-badge" id="ownerQuickCrown" onclick="switchMode('admin')">👑 المالك</button>
+          <button class="owner-crown-badge" id="managerQuickBadge" style="background:#38bdf8; color:#0f172a;" onclick="switchMode('manager')">🛡️ المدير</button>
           <button class="notif-perm-btn" id="enablePushBtn" onclick="requestSystemNotifications()">🔔</button>
         </div>
       </div>
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
-          <span class="live-dot" id="cloudLiveDot" title="حالة الاتصال بالسحابة الحية"></span>
+          <span class="live-dot" title="متصل بالسحابة الحية"></span>
           <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v12.2 🌍</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="تحديث موقعي الجغرافي وجلب الأماكن القريبة حول العالم">
@@ -1260,10 +1260,8 @@
       <div class="dash-card" style="text-align:center; padding:24px 16px; border:2px solid #f59e0b; background:#fffbeb;">
         <div style="font-size:2.8rem; margin-bottom:8px;">⏳</div>
         <h3 style="color:#92400e;">طلب تسجيل نشاطك قيد المراجعة</h3>
-        <p id="pendingBizSummary" style="font-size:0.86rem; color:#78350f; margin:8px 0 8px;"></p>
-        <div id="pendingSyncStatus" style="font-size:0.78rem; font-weight:800; color:#0f766e; background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:6px 10px; display:inline-block; margin-bottom:10px;">⏳ جاري التحقق من حالة الإرسال للسحابة...</div>
+        <p id="pendingBizSummary" style="font-size:0.86rem; color:#78350f; margin:8px 0 12px;"></p>
         <p style="font-size:0.78rem; color:var(--muted);">سيتم تفعيل لوحة إدارة السلع والعروض الخاصة بنشاطك فور اعتماد الإدارة.</p>
-        <button type="button" onclick="resendMyPendingRequest()" style="margin-top:12px; background:#0f766e; color:#fff; border:none; border-radius:10px; padding:8px 14px; font-family:inherit; font-size:0.8rem; font-weight:800; cursor:pointer;">📤 إعادة إرسال الطلب للإدارة الآن</button>
       </div>
     </div>
 
@@ -1342,13 +1340,7 @@
     </div>
 
     <div class="dash-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
-        <h4 style="margin:0;">⏳ طلبات انضمام المحلات والخدمات الجديدة</h4>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span id="adminCloudStatus" style="font-size:0.72rem; font-weight:800; padding:3px 8px; border-radius:999px; background:#fef3c7; color:#92400e;">🟡 جاري الاتصال...</span>
-          <button type="button" onclick="forceCloudRefresh()" style="background:#0f766e; color:#fff; border:none; border-radius:8px; padding:5px 10px; font-family:inherit; font-size:0.74rem; font-weight:800; cursor:pointer;">🔄 تحديث</button>
-        </div>
-      </div>
+      <h4>⏳ طلبات انضمام المحلات والخدمات الجديدة</h4>
       <div id="pendingRequestsList"></div>
     </div>
 
@@ -1397,13 +1389,7 @@
     </div>
 
     <div class="dash-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
-        <h4 style="margin:0;">⏳ مراجعة طلبات انضمام المحلات والمهن الجديدة</h4>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span id="mgrCloudStatus" style="font-size:0.72rem; font-weight:800; padding:3px 8px; border-radius:999px; background:#fef3c7; color:#92400e;">🟡 جاري الاتصال...</span>
-          <button type="button" onclick="forceCloudRefresh()" style="background:#0284c7; color:#fff; border:none; border-radius:8px; padding:5px 10px; font-family:inherit; font-size:0.74rem; font-weight:800; cursor:pointer;">🔄 تحديث</button>
-        </div>
-      </div>
+      <h4>⏳ مراجعة طلبات انضمام المحلات والمهن الجديدة</h4>
       <div id="mgrPendingRequestsList"></div>
     </div>
 
@@ -1553,7 +1539,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection as fbCollection, doc as fbDoc, setDoc as fbSetDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, onSnapshot as fbOnSnapshot, getDocs as fbGetDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection as fbCollection, doc as fbDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, onSnapshot as fbOnSnapshot, arrayUnion as fbArrayUnion, serverTimestamp as fbServerTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCZhbcFRC_JqdxAfU4SZkECXH12WUT7ZHk",
@@ -1570,631 +1556,23 @@
     const fbDb = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
 
-    // =========================================================================
-    // ZERO-CONFIG LIVE CLOUD DATABASE ENGINE v2 (CONFLICT-FREE + DUAL CHANNEL)
-    // =========================================================================
-    const CLOUD_PREFIX = "hayatak_aqrab_v12_live_924755440998";
-    const LOCAL_DB_KEY = "hayatak_cloud_mirror_v12";
-    const LOCAL_OUTBOX_KEY = "hayatak_cloud_outbox_v13";
-    const LOCAL_TOMB_KEY = "hayatak_cloud_tombstones_v13";
-    const COLLECTIONS = ["places", "pending_places", "settings", "market_items", "sos_alerts"];
-
-    function loadJsonMap(key, initCols = false) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
-            if (initCols) COLLECTIONS.forEach(c => { if (!parsed[c]) parsed[c] = {}; });
-            return parsed;
-          }
-        }
-      } catch (e) {}
-      if (initCols) {
-        const obj = {};
-        COLLECTIONS.forEach(c => { obj[c] = {}; });
-        return obj;
-      }
-      return {};
-    }
-
-    const store = loadJsonMap(LOCAL_DB_KEY, true);
-    const outbox = loadJsonMap(LOCAL_OUTBOX_KEY, false); // key: "col/id" -> { col, id, op, ts }
-    const tombstones = loadJsonMap(LOCAL_TOMB_KEY, true); // col -> { docId: deletedAtMs }
-    const prevSnapshots = { places: {}, pending_places: {}, settings: {}, market_items: {}, sos_alerts: {} };
-    const colListeners = { places: [], pending_places: [], settings: [], market_items: [], sos_alerts: [] };
-    const docListeners = {}; // key: "col/id" -> [cb]
-    const receivedRetained = { places: false, pending_places: false, settings: false, market_items: false, sos_alerts: false };
-    const cloudChannels = { mqtt: false, firestore: false };
-    let hasEverSyncedPlaces = Object.keys(store.places || {}).length > 0;
-    let initialSnapshotTimers = {};
-
-    function saveLocalMirror() {
-      try { localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(store)); } catch (e) {}
-      try { localStorage.setItem(LOCAL_OUTBOX_KEY, JSON.stringify(outbox)); } catch (e) {}
-      try { localStorage.setItem(LOCAL_TOMB_KEY, JSON.stringify(tombstones)); } catch (e) {}
-    }
-
-    function genId() {
-      return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
-    }
-
-    function cloneObj(o) {
-      return o === undefined ? undefined : JSON.parse(JSON.stringify(o));
-    }
-
-    function getDocUpdatedAt(docObj) {
-      if (!docObj || typeof docObj !== "object") return 0;
-      return Number(docObj._updatedAt || docObj.lastSeen || docObj.createdAtMs || docObj.createdAt || 0);
-    }
-
-    function updateCloudStatusUI() {
-      const isOnline = cloudChannels.mqtt || cloudChannels.firestore;
-      const pendingOutboxCount = Object.keys(outbox).length;
-      const liveDot = document.getElementById("cloudLiveDot");
-      if (liveDot) {
-        liveDot.style.background = isOnline ? "#22c55e" : "#f59e0b";
-        liveDot.title = isOnline ? "متصل بالسحابة الحية" : "جاري إعادة الاتصال بالسحابة...";
-      }
-      const badgeText = isOnline
-        ? (pendingOutboxCount > 0 ? `🟡 جاري مزامنة (${pendingOutboxCount})...` : "🟢 متصل بالسحابة")
-        : "🟡 جاري الاتصال...";
-      const badgeBg = isOnline && pendingOutboxCount === 0 ? "#dcfce7" : "#fef3c7";
-      const badgeColor = isOnline && pendingOutboxCount === 0 ? "#15803d" : "#92400e";
-      ["adminCloudStatus", "mgrCloudStatus"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.textContent = badgeText;
-          el.style.background = badgeBg;
-          el.style.color = badgeColor;
-        }
-      });
-      const pendingSyncEl = document.getElementById("pendingSyncStatus");
-      if (pendingSyncEl && typeof getMyPendingPlace === "function") {
-        const myPend = getMyPendingPlace();
-        if (myPend) {
-          const isUnsynced = Boolean(outbox[`pending_places/${myPend.id}`]);
-          if (isUnsynced || !isOnline) {
-            pendingSyncEl.textContent = "🟡 محفوظ على جهازك — جاري رفعه تلقائياً للإدارة فور الاتصال...";
-            pendingSyncEl.style.color = "#92400e";
-            pendingSyncEl.style.background = "#fef3c7";
-            pendingSyncEl.style.borderColor = "#fcd34d";
-          } else {
-            pendingSyncEl.textContent = "✅ تم إرسال طلبك بنجاح إلى لوحة الإدارة!";
-            pendingSyncEl.style.color = "#15803d";
-            pendingSyncEl.style.background = "#dcfce7";
-            pendingSyncEl.style.borderColor = "#86efac";
-          }
-        }
-      }
-    }
-
-    window.isDocUnsynced = (colName, docId) => Boolean(outbox[`${colName}/${docId}`]);
-
-    // Build payload safe for public MQTT brokers (strips huge base64 photos only in full-collection fallback if needed)
-    function buildCollectionMqttPayload(colName) {
-      const items = cloneObj(store[colName] || {});
-      let payload = JSON.stringify({ ts: Date.now(), items });
-      if (payload.length > 90000) {
-        Object.keys(items).forEach(id => {
-          const d = items[id];
-          if (d && typeof d.photo === "string" && d.photo.startsWith("data:") && d.photo.length > 15000) {
-            d.photo = "";
-          }
-        });
-        payload = JSON.stringify({ ts: Date.now(), items });
-      }
-      return payload;
-    }
-
-    function notifyListeners(colName) {
-      const currentMap = store[colName] || {};
-      const oldMap = prevSnapshots[colName] || {};
-      const changes = [];
-
-      for (const [id, data] of Object.entries(currentMap)) {
-        if (!oldMap[id]) {
-          changes.push({ type: "added", doc: { id, data: () => cloneObj(data) } });
-        } else if (JSON.stringify(oldMap[id]) !== JSON.stringify(data)) {
-          changes.push({ type: "modified", doc: { id, data: () => cloneObj(data) } });
-        }
-      }
-      for (const [id, oldData] of Object.entries(oldMap)) {
-        if (!currentMap[id]) {
-          changes.push({ type: "removed", doc: { id, data: () => cloneObj(oldData) } });
-        }
-      }
-
-      prevSnapshots[colName] = cloneObj(currentMap);
-      saveLocalMirror();
-
-      const docsArr = Object.entries(currentMap).map(([id, data]) => ({
-        id,
-        data: () => cloneObj(data),
-        exists: () => true
-      }));
-
-      const snapshotObj = {
-        empty: docsArr.length === 0,
-        size: docsArr.length,
-        docs: docsArr,
-        forEach: (fn) => docsArr.forEach(fn),
-        docChanges: () => changes
-      };
-
-      (colListeners[colName] || []).forEach(cb => {
-        try { cb(snapshotObj); } catch (e) { console.error(e); }
-      });
-
-      // Also notify single-doc listeners
-      Object.keys(docListeners).forEach(key => {
-        if (key.startsWith(colName + "/")) {
-          const docId = key.split("/")[1];
-          const docData = currentMap[docId];
-          const docSnap = {
-            id: docId,
-            exists: () => Boolean(docData),
-            data: () => (docData ? cloneObj(docData) : undefined)
-          };
-          (docListeners[key] || []).forEach(cb => {
-            try { cb(docSnap); } catch (e) { console.error(e); }
-          });
-        }
-      });
-    }
-
-    // Merge a single remote document without losing newer local writes or deleted tombstones
-    function mergeRemoteDoc(colName, docId, remoteData, remoteDeletedAt = 0) {
-      if (!store[colName]) store[colName] = {};
-      if (!tombstones[colName]) tombstones[colName] = {};
-      const key = `${colName}/${docId}`;
-      const localPending = outbox[key];
-
-      if (remoteDeletedAt > 0) {
-        const localDoc = store[colName][docId];
-        const localTs = localPending ? localPending.ts : getDocUpdatedAt(localDoc);
-        if (remoteDeletedAt >= localTs) {
-          tombstones[colName][docId] = Math.max(tombstones[colName][docId] || 0, remoteDeletedAt);
-          delete store[colName][docId];
-          if (localPending && localPending.op !== "delete") delete outbox[key];
-          return true;
-        }
-        return false;
-      }
-
-      if (!remoteData || typeof remoteData !== "object") return false;
-      const remoteTs = getDocUpdatedAt(remoteData);
-      const localTomb = tombstones[colName][docId] || 0;
-      if (localTomb && localTomb >= remoteTs) {
-        // Already deleted more recently locally
-        return false;
-      }
-      if (localPending && localPending.op === "delete" && localPending.ts >= remoteTs) {
-        return false;
-      }
-      const localDoc = store[colName][docId];
-      if (localDoc) {
-        const localTs = getDocUpdatedAt(localDoc);
-        if (localPending && localTs > remoteTs) return false;
-        if (remoteTs < localTs && JSON.stringify(localDoc) !== JSON.stringify(remoteData)) return false;
-        if (JSON.stringify(localDoc) === JSON.stringify(remoteData)) {
-          if (localPending) delete outbox[key];
-          return false;
-        }
-      }
-      if (localTomb && remoteTs > localTomb) {
-        delete tombstones[colName][docId];
-      }
-      store[colName][docId] = cloneObj(remoteData);
-      if (localPending && remoteTs >= localPending.ts) delete outbox[key];
-      return true;
-    }
-
-    // Merge a full legacy collection snapshot safely (NEVER wipes unsent local requests!)
-    function mergeRemoteCollection(colName, incomingMap) {
-      if (!incomingMap || typeof incomingMap !== "object") return false;
-      let changed = false;
-      Object.entries(incomingMap).forEach(([docId, remoteData]) => {
-        if (mergeRemoteDoc(colName, docId, remoteData, 0)) changed = true;
-      });
-      // For deletions in full snapshots: only keep docs that are in incoming OR in local outbox OR newer than 15s ago
-      // (Avoid wiping a pending_places request that another user hasn't received yet!)
-      return changed;
-    }
-
-    // Cross-tab instant sync
-    let bc = null;
-    try {
-      bc = new BroadcastChannel(CLOUD_PREFIX);
-      bc.onmessage = (ev) => {
-        if (!ev.data || !ev.data.col || !COLLECTIONS.includes(ev.data.col)) return;
-        const { col, docId, data, deletedAt, fullMap } = ev.data;
-        let changed = false;
-        if (docId) {
-          changed = mergeRemoteDoc(col, docId, data, deletedAt || 0);
-        } else if (fullMap) {
-          changed = mergeRemoteCollection(col, fullMap);
-        }
-        if (changed) notifyListeners(col);
-      };
-    } catch (e) {}
-
-    // Live Cloud Broker (MQTT over WSS with per-doc retained topics + legacy collection compatibility)
-    let mqttClient = null;
-    let mqttConnectWatchdog = null;
-    const BROKERS = [
-      "wss://broker.emqx.io:8084/mqtt",
-      "wss://broker.hivemq.com:8884/mqtt"
-    ];
-    let brokerIdx = 0;
-
-    function publishDocToCloud(colName, docId, isDelete = false) {
-      const key = `${colName}/${docId}`;
-      const ts = outbox[key]?.ts || Date.now();
-      const docData = isDelete ? null : store[colName]?.[docId];
-
-      if (bc) {
-        try {
-          bc.postMessage(isDelete ? { col: colName, docId, deletedAt: ts } : { col: colName, docId, data: docData });
-        } catch (e) {}
-      }
-
-      if (mqttClient && mqttClient.connected) {
-        try {
-          // 1) Publish compact per-document retained message (never overwrites other users' docs!)
-          const docPayloadObj = isDelete ? { _deleted: true, _deletedAt: ts } : { _updatedAt: ts, data: docData };
-          let docPayload = JSON.stringify(docPayloadObj);
-          if (!isDelete && docPayload.length > 90000 && docData && typeof docData.photo === "string" && docData.photo.startsWith("data:")) {
-            const stripped = cloneObj(docData);
-            stripped.photo = "";
-            docPayload = JSON.stringify({ _updatedAt: ts, data: stripped });
-          }
-          mqttClient.publish(`${CLOUD_PREFIX}/doc/${colName}/${docId}`, docPayload, { qos: 1, retain: true }, (err) => {
-            if (!err && outbox[key] && outbox[key].ts <= ts) {
-              delete outbox[key];
-              saveLocalMirror();
-              updateCloudStatusUI();
-            }
-          });
-          // 2) Also publish legacy collection snapshot for compatibility with older v12.1 clients
-          const colPayload = buildCollectionMqttPayload(colName);
-          mqttClient.publish(`${CLOUD_PREFIX}/${colName}`, colPayload, { qos: 1, retain: true });
-        } catch (e) {}
-      }
-      updateCloudStatusUI();
-    }
-
-    function publishCollectionToCloud(colName) {
-      if (bc) {
-        try { bc.postMessage({ col: colName, fullMap: store[colName] }); } catch (e) {}
-      }
-      if (mqttClient && mqttClient.connected) {
-        try {
-          const payload = buildCollectionMqttPayload(colName);
-          mqttClient.publish(`${CLOUD_PREFIX}/${colName}`, payload, { qos: 1, retain: true });
-        } catch (e) {}
-      }
-    }
-
-    function flushOutboxToCloud() {
-      const entries = Object.values(outbox);
-      if (entries.length === 0) return;
-      entries.forEach(item => {
-        publishDocToCloud(item.col, item.id, item.op === "delete");
-      });
-    }
-
-    function subscribeAllMqttTopics() {
-      if (!mqttClient || !mqttClient.connected) return;
-      COLLECTIONS.forEach(col => {
-        mqttClient.subscribe(`${CLOUD_PREFIX}/${col}`, { qos: 1 });
-        mqttClient.subscribe(`${CLOUD_PREFIX}/doc/${col}/+`, { qos: 1 });
-      });
-    }
-
-    function connectCloudSync(forceRotate = false) {
-      if (typeof window.mqtt === "undefined") {
-        setTimeout(() => connectCloudSync(false), 1500);
-        return;
-      }
-      if (mqttConnectWatchdog) {
-        clearTimeout(mqttConnectWatchdog);
-        mqttConnectWatchdog = null;
-      }
-      if (mqttClient) {
-        try { mqttClient.end(true); } catch (e) {}
-        mqttClient = null;
-      }
-      if (forceRotate) brokerIdx = (brokerIdx + 1) % BROKERS.length;
-      const url = BROKERS[brokerIdx % BROKERS.length];
-      try {
-        mqttClient = window.mqtt.connect(url, {
-          clientId: "ha_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36).slice(-4),
-          clean: true,
-          connectTimeout: 8000,
-          reconnectPeriod: 4000
-        });
-
-        // Watchdog: if broker doesn't connect within 9s, cleanly rotate to fallback broker
-        mqttConnectWatchdog = setTimeout(() => {
-          if (!cloudChannels.mqtt) {
-            connectCloudSync(true);
-          }
-        }, 9000);
-
-        mqttClient.on("connect", () => {
-          if (mqttConnectWatchdog) {
-            clearTimeout(mqttConnectWatchdog);
-            mqttConnectWatchdog = null;
-          }
-          cloudChannels.mqtt = true;
-          updateCloudStatusUI();
-          subscribeAllMqttTopics();
-          // Push any unsent local changes (like pending_places submitted offline!)
-          setTimeout(() => {
-            flushOutboxToCloud();
-          }, 500);
-          // After 2.5s, mark places as synced even if broker was completely empty
-          setTimeout(() => {
-            COLLECTIONS.forEach(col => {
-              if (!receivedRetained[col] && Object.keys(store[col] || {}).length > 0) {
-                Object.keys(store[col]).forEach(id => publishDocToCloud(col, id, false));
-              }
-            });
-            hasEverSyncedPlaces = true;
-          }, 2500);
-        });
-
-        mqttClient.on("close", () => {
-          cloudChannels.mqtt = false;
-          updateCloudStatusUI();
-        });
-
-        mqttClient.on("offline", () => {
-          cloudChannels.mqtt = false;
-          updateCloudStatusUI();
-        });
-
-        mqttClient.on("message", (topic, message) => {
-          try {
-            const parts = topic.split("/");
-            if (topic.includes("/doc/")) {
-              // Per-document retained message: `${CLOUD_PREFIX}/doc/${col}/${docId}`
-              const col = parts[parts.length - 2];
-              const docId = parts[parts.length - 1];
-              if (!COLLECTIONS.includes(col) || !docId) return;
-              receivedRetained[col] = true;
-              if (col === "places") hasEverSyncedPlaces = true;
-              const rawStr = message.toString();
-              if (!rawStr) return;
-              const parsed = JSON.parse(rawStr);
-              const changed = parsed && parsed._deleted
-                ? mergeRemoteDoc(col, docId, null, Number(parsed._deletedAt || Date.now()))
-                : mergeRemoteDoc(col, docId, parsed.data || parsed, 0);
-              if (changed) notifyListeners(col);
-              updateCloudStatusUI();
-            } else {
-              // Legacy full collection message: `${CLOUD_PREFIX}/${col}`
-              const col = parts[parts.length - 1];
-              if (!COLLECTIONS.includes(col)) return;
-              receivedRetained[col] = true;
-              if (col === "places") hasEverSyncedPlaces = true;
-              const rawStr = message.toString();
-              if (!rawStr) return;
-              const parsed = JSON.parse(rawStr);
-              const incoming = parsed.items || {};
-              if (mergeRemoteCollection(col, incoming)) {
-                notifyListeners(col);
-              }
-              updateCloudStatusUI();
-            }
-          } catch (e) {}
-        });
-
-        mqttClient.on("error", () => {
-          cloudChannels.mqtt = false;
-          updateCloudStatusUI();
-        });
-      } catch (e) {
-        cloudChannels.mqtt = false;
-        updateCloudStatusUI();
-      }
-    }
-
-    // Parallel non-blocking Firestore realtime sync (works automatically if Firestore rules are open)
-    function connectFirestoreSync() {
-      COLLECTIONS.forEach(colName => {
-        try {
-          fbOnSnapshot(fbCollection(fbDb, colName), (snap) => {
-            cloudChannels.firestore = true;
-            receivedRetained[colName] = true;
-            if (colName === "places") hasEverSyncedPlaces = true;
-            let changed = false;
-            snap.docChanges().forEach(ch => {
-              const id = ch.doc.id;
-              if (ch.type === "removed") {
-                if (mergeRemoteDoc(colName, id, null, Date.now())) changed = true;
-              } else {
-                if (mergeRemoteDoc(colName, id, ch.doc.data(), 0)) changed = true;
-              }
-            });
-            if (changed) notifyListeners(colName);
-            updateCloudStatusUI();
-          }, () => {
-            // Firestore rules closed or network unavailable — MQTT handles sync silently
-          });
-        } catch (e) {}
-      });
-    }
-
-    window.forceCloudRefresh = async () => {
-      updateCloudStatusUI();
-      if (!mqttClient || !mqttClient.connected) {
-        connectCloudSync(false);
-      } else {
-        subscribeAllMqttTopics();
-        flushOutboxToCloud();
-      }
-      // Also pull Firestore snapshot if available
-      for (const colName of COLLECTIONS) {
-        try {
-          const snap = await fbGetDocs(fbCollection(fbDb, colName));
-          cloudChannels.firestore = true;
-          let changed = false;
-          snap.forEach(d => {
-            if (mergeRemoteDoc(colName, d.id, d.data(), 0)) changed = true;
-          });
-          if (changed) notifyListeners(colName);
-        } catch (e) {}
-      }
-      updateCloudStatusUI();
-      if (document.getElementById("adminView").style.display === "block") window.renderAdminPanel();
-      if (document.getElementById("managerView").style.display === "block") window.renderManagerPanel();
-      if (document.getElementById("sellerView").style.display === "block") window.renderSellerDashboard();
-    };
-
-    window.addEventListener("online", () => {
-      window.forceCloudRefresh();
-    });
-
-    // Rescue any stuck pending request saved under older v12.1 belonging to this device's user
-    try {
-      const savedProf = JSON.parse(localStorage.getItem("hayatak_profile") || "null");
-      if (savedProf && store.pending_places) {
-        Object.entries(store.pending_places).forEach(([id, req]) => {
-          const isMine = (savedProf.pendingPlaceId && id === savedProf.pendingPlaceId) ||
-            (savedProf.phone && req && req.ownerPhone === savedProf.phone);
-          const isDeleted = tombstones.pending_places && tombstones.pending_places[id];
-          if (isMine && !isDeleted && !outbox[`pending_places/${id}`]) {
-            outbox[`pending_places/${id}`] = { col: "pending_places", id, op: "set", ts: getDocUpdatedAt(req) || Date.now() };
-          }
-        });
-        saveLocalMirror();
-      }
-    } catch (e) {}
-
-    connectCloudSync(false);
-    connectFirestoreSync();
-    // Periodic gentle outbox retry every 10 seconds if anything is unsent
-    setInterval(() => {
-      if (Object.keys(outbox).length > 0) {
-        if (mqttClient && mqttClient.connected) flushOutboxToCloud();
-        else connectCloudSync(false);
-      }
-    }, 10000);
-
-    // Firestore-compatible API shims
-    const db = { _isHybridCloud: true };
-    function collection(_db, colName) {
-      return { _type: "collection", colName };
-    }
-    function doc(_db, colName, docId) {
-      return { _type: "doc", colName, docId };
-    }
-    function arrayUnion(...elements) {
-      return { _op: "arrayUnion", elements };
-    }
-    function serverTimestamp() {
-      return Date.now();
-    }
-
-    function applyPatch(targetObj, patchObj) {
-      const res = { ...(targetObj || {}) };
-      for (const [k, v] of Object.entries(patchObj || {})) {
-        if (v && typeof v === "object" && v._op === "arrayUnion") {
-          const existing = Array.isArray(res[k]) ? [...res[k]] : [];
-          v.elements.forEach(el => {
-            if (!existing.some(x => JSON.stringify(x) === JSON.stringify(el))) existing.push(el);
-          });
-          res[k] = existing;
-        } else {
-          res[k] = v;
-        }
-      }
-      return res;
-    }
-
-    function mirrorDocToFirestore(colName, docId, isDelete = false) {
-      try {
-        if (isDelete) {
-          fbDeleteDoc(fbDoc(fbDb, colName, docId)).catch(() => {});
-        } else if (store[colName] && store[colName][docId]) {
-          fbSetDoc(fbDoc(fbDb, colName, docId), cloneObj(store[colName][docId]), { merge: true }).catch(() => {});
-        }
-      } catch (e) {}
-    }
-
-    async function setDoc(docRef, data, options) {
-      const { colName, docId } = docRef;
-      const now = Date.now();
-      if (!store[colName]) store[colName] = {};
-      if (tombstones[colName]) delete tombstones[colName][docId];
-      const base = (options && options.merge) ? store[colName][docId] : {};
-      store[colName][docId] = { ...applyPatch(base, data), _updatedAt: now };
-      outbox[`${colName}/${docId}`] = { col: colName, id: docId, op: "set", ts: now };
-      notifyListeners(colName);
-      publishDocToCloud(colName, docId, false);
-      mirrorDocToFirestore(colName, docId, false);
-    }
-
-    async function addDoc(colRef, data) {
-      const { colName } = colRef;
-      const newId = genId();
-      const now = Date.now();
-      if (!store[colName]) store[colName] = {};
-      store[colName][newId] = { ...applyPatch({}, data), _updatedAt: now };
-      outbox[`${colName}/${newId}`] = { col: colName, id: newId, op: "add", ts: now };
-      notifyListeners(colName);
-      publishDocToCloud(colName, newId, false);
-      mirrorDocToFirestore(colName, newId, false);
-      return { id: newId };
-    }
-
-    async function updateDoc(docRef, data) {
-      const { colName, docId } = docRef;
-      const now = Date.now();
-      if (!store[colName]) store[colName] = {};
-      if (tombstones[colName]) delete tombstones[colName][docId];
-      store[colName][docId] = { ...applyPatch(store[colName][docId] || {}, data), _updatedAt: now };
-      outbox[`${colName}/${docId}`] = { col: colName, id: docId, op: "update", ts: now };
-      notifyListeners(colName);
-      publishDocToCloud(colName, docId, false);
-      mirrorDocToFirestore(colName, docId, false);
-    }
-
-    async function deleteDoc(docRef) {
-      const { colName, docId } = docRef;
-      const now = Date.now();
-      if (!tombstones[colName]) tombstones[colName] = {};
-      tombstones[colName][docId] = now;
-      if (store[colName]) delete store[colName][docId];
-      outbox[`${colName}/${docId}`] = { col: colName, id: docId, op: "delete", ts: now };
-      notifyListeners(colName);
-      publishDocToCloud(colName, docId, true);
-      mirrorDocToFirestore(colName, docId, true);
-    }
-
+    // Real Firestore sync: pending_places written on any phone reaches the owner live.
+    const db = fbDb;
+    const collection = fbCollection, doc = fbDoc, setDoc = fbSetDoc, addDoc = fbAddDoc;
+    const updateDoc = fbUpdateDoc, deleteDoc = fbDeleteDoc;
+    const arrayUnion = fbArrayUnion, serverTimestamp = fbServerTimestamp;
     function onSnapshot(ref, callback) {
-      if (ref._type === "collection") {
-        const colName = ref.colName;
-        if (!colListeners[colName]) colListeners[colName] = [];
-        colListeners[colName].push(callback);
-        if (!initialSnapshotTimers[colName]) {
-          initialSnapshotTimers[colName] = setTimeout(() => {
-            notifyListeners(colName);
-          }, 350);
-        }
-      } else if (ref._type === "doc") {
-        const key = `${ref.colName}/${ref.docId}`;
-        if (!docListeners[key]) docListeners[key] = [];
-        docListeners[key].push(callback);
-        if (!initialSnapshotTimers[key]) {
-          initialSnapshotTimers[key] = setTimeout(() => {
-            notifyListeners(ref.colName);
-          }, 350);
-        }
-      }
+      return fbOnSnapshot(ref, callback, (err) => {
+        console.error("Firestore listener error:", err);
+        if (!window.__fsErrShown) { window.__fsErrShown = true; alert("⚠️ مشكلة اتصال بقاعدة البيانات: " + (err.code || err.message) + "\nتأكد إن قواعد Firestore منشورة وتسمح بالقراءة والكتابة."); }
+      });
     }
+    try {
+      const old = JSON.parse(localStorage.getItem("hayatak_cloud_mirror_v12") || "{}");
+      Object.entries(old.pending_places || {}).forEach(([id, data]) => {
+        if (data && data.name) fbSetDoc(fbDoc(fbDb, "pending_places", id), { ...data, status: "pending", migratedAt: Date.now() }, { merge: true }).catch(()=>{});
+      });
+    } catch(e) {}
 
     // ==========================================
     // 1. GLOBAL CATEGORIES & SUB-CATEGORIES (WITH DEDICATED HOSPITALS, LABS, COLLEGES, SCHOOLS, MALLS, CAFES)
@@ -2637,7 +2015,7 @@
     };
 
     // ==========================================
-    // 5. FAST TIERED NEAREST-FIRST OVERPASS + SAFE NOMINATIM SEARCH ENGINE
+    // 5. GLOBAL MULTI-SERVER OVERPASS + WORLDWIDE NOMINATIM SEARCH ENGINE
     // ==========================================
     const OVERPASS_ENDPOINTS = [
       "https://overpass-api.de/api/interpreter",
@@ -2645,68 +2023,60 @@
       "https://overpass.kumi.systems/api/interpreter"
     ];
 
-    let activeSearchSeq = 0;
-    const osmCategoryCache = new Map(); // key: `${catId}_${latGrid}_${lngGrid}` -> { ts, items }
-    const OSM_CACHE_TTL_MS = 10 * 60 * 1000;
-    let shouldFitMapBounds = true;
-
-    function escapeOverpassRegex(str) {
-      return String(str || "").replace(/[.*+?^${}()|[\]\\"]/g, "\\$&");
-    }
-
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        return await fetch(url, { ...options, signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function queryOverpassFast(queryStr, timeoutMs = 8000) {
+    async function queryOverpassFast(queryStr) {
       try {
         return await Promise.any(OVERPASS_ENDPOINTS.map(async (endpoint) => {
-          const res = await fetchWithTimeout(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
-            body: "data=" + encodeURIComponent(queryStr)
-          }, timeoutMs);
-          if (!res.ok) throw new Error("bad status " + res.status);
-          const data = await res.json();
-          if (data && Array.isArray(data.elements)) return data.elements;
-          throw new Error("no elements");
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 20000);
+          try {
+            const res = await fetch(endpoint, {
+              method: "POST",
+              body: "data=" + encodeURIComponent(queryStr),
+              signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error("bad status");
+            const data = await res.json();
+            if (data && Array.isArray(data.elements)) return data.elements;
+            throw new Error("no elements");
+          } catch (e) {
+            clearTimeout(timer);
+            throw e;
+          }
         }));
       } catch (e) {
         return null;
       }
     }
 
-    // Throttled Worldwide Nominatim Search (max 2 terms, strict timeout — prevents 429 blocking & hangs!)
-    async function queryWorldwideNominatim(lat, lng, termsArray, categoryId, iconChar, maxTerms = 2) {
+    // Worldwide Nominatim Search (NO country restriction - works in Egypt & every country worldwide!)
+    async function queryWorldwideNominatim(lat, lng, termsArray, categoryId, iconChar) {
       const uiLang = document.getElementById("langSelect")?.value || "ar";
       const acceptLang = uiLang === "ar" ? "ar,en" : `${uiLang},en,ar`;
-      const delta = 0.28; // ~30km focused nearby bounding box
+      const delta = 0.32;
       const viewbox = `${lng - delta},${lat + delta},${lng + delta},${lat - delta}`;
       const results = [];
       const seenIds = new Set();
 
-      const uniqueTerms = [...new Set((termsArray || []).filter(Boolean))].slice(0, maxTerms);
-      for (let i = 0; i < uniqueTerms.length; i++) {
-        const term = uniqueTerms[i];
-        if (i > 0) await new Promise(r => setTimeout(r, 250));
+      const expandedTerms = [];
+      termsArray.forEach(t => {
+        if (!t) return;
+        expandedTerms.push(t);
+        if (detectedCityOrGov) expandedTerms.push(`${t} ${detectedCityOrGov}`);
+      });
+      const uniqueTerms = [...new Set(expandedTerms)].slice(0, 6);
+
+      await Promise.all(uniqueTerms.map(async (term) => {
         try {
-          const queryWithCity = (detectedCityOrGov && !term.includes(detectedCityOrGov)) ? `${term} ${detectedCityOrGov}` : term;
-          const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(queryWithCity)}&viewbox=${viewbox}&bounded=0&limit=20&addressdetails=1&accept-language=${encodeURIComponent(acceptLang)}`;
-          const res = await fetchWithTimeout(url, {}, 5000);
-          if (!res.ok) continue;
+          const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(term)}&viewbox=${viewbox}&bounded=1&limit=25&addressdetails=1&accept-language=${encodeURIComponent(acceptLang)}`;
+          const res = await fetch(url);
           const items = await res.json();
           if (Array.isArray(items)) {
             items.forEach((it, idx) => {
               const pLat = parseFloat(it.lat);
               const pLng = parseFloat(it.lon);
               const dKm = calcDistanceKm(lat, lng, pLat, pLng);
-              if (dKm !== null && dKm > 50) return;
+              if (dKm !== null && dKm > 35) return;
               const uid = `nom_${it.place_id || (term + "_" + idx)}`;
               if (seenIds.has(uid)) return;
               seenIds.add(uid);
@@ -2730,7 +2100,7 @@
             });
           }
         } catch (e) {}
-      }
+      }));
       return results;
     }
 
@@ -2779,163 +2149,78 @@
       };
     }
 
-    function mergeAndSortOsmItems(targetList, newItems, lat, lng) {
-      const byId = new Map();
-      const byNameKey = new Set();
-      [...targetList, ...newItems].forEach(item => {
-        if (!item || !item.lat || !item.lng) return;
-        const normName = normalizeArabicText(item.name);
-        const dupKey = `${normName}_${item.lat.toFixed(3)}_${item.lng.toFixed(3)}`;
-        if (byId.has(item.id) || (normName && byNameKey.has(dupKey))) return;
-        byId.set(item.id, { ...item, distKm: calcDistanceKm(lat, lng, item.lat, item.lng) });
-        if (normName) byNameKey.add(dupKey);
-      });
-      return Array.from(byId.values())
-        .sort((a, b) => (a.distKm ?? 9999) - (b.distKm ?? 9999))
-        .slice(0, 80);
-    }
-
-    // Fast tiered subcategory search: shows closest places first in ~1-3 seconds!
     async function fetchPlacesForSubcategoryFast(lat, lng, catId) {
       const catObj = ALL_SUBCATS.find(c => c.id === catId);
       if (!catObj) return;
 
-      const mySeq = ++activeSearchSeq;
-      const cacheKey = `${catId}_${lat.toFixed(2)}_${lng.toFixed(2)}`;
-      const cached = osmCategoryCache.get(cacheKey);
-      if (cached && (Date.now() - cached.ts) < OSM_CACHE_TTL_MS && cached.items.length > 0) {
-        window.osmUnregisteredPlaces = cached.items;
-        isFetchingCategory = false;
-        shouldFitMapBounds = true;
-        window.renderPlaces();
-        return;
-      }
-
       isFetchingCategory = true;
-      window.osmUnregisteredPlaces = [];
-      shouldFitMapBounds = true;
       window.renderPlaces();
 
-      let currentResults = [];
-      try {
-        // Stage 1: Ultra-fast nearby tag-only query (3.5 km, NO slow regex, NO relation!)
-        const qNear = `[out:json][timeout:8];(node${catObj.osmTagFilter}(around:3500,${lat},${lng});way${catObj.osmTagFilter}(around:3500,${lat},${lng}););out center 80;`;
-        const elsNear = await queryOverpassFast(qNear, 7500);
-        if (mySeq !== activeSearchSeq) return;
+      const nameRegex = [...(catObj.searchTermsAr || []), ...(catObj.searchTermsEn || [])].join("|");
+      const wideQuery = `[out:json][timeout:20];(node${catObj.osmTagFilter}(around:35000,${lat},${lng});way${catObj.osmTagFilter}(around:35000,${lat},${lng});relation${catObj.osmTagFilter}(around:35000,${lat},${lng});node["name"~"${nameRegex}",i][!"highway"][!"boundary"](around:35000,${lat},${lng});way["name"~"${nameRegex}",i][!"highway"][!"boundary"][!"landuse"](around:35000,${lat},${lng}););out center 60;`;
+      const searchTerms = [...(catObj.searchTermsAr || []), ...(catObj.searchTermsEn || [])];
 
-        if (elsNear && elsNear.length > 0) {
-          const mappedNear = elsNear.map(el => mapOsmElementToSubcat(el, catObj)).filter(Boolean);
-          currentResults = mergeAndSortOsmItems(currentResults, mappedNear, lat, lng);
-          window.osmUnregisteredPlaces = currentResults;
-          if (currentResults.length >= 6) {
-            isFetchingCategory = false;
-          }
-          window.renderPlaces();
-        }
+      const [elements, nomResults] = await Promise.all([
+        queryOverpassFast(wideQuery),
+        queryWorldwideNominatim(lat, lng, searchTerms, catObj.id, catObj.icon)
+      ]);
 
-        // Stage 2: Expand to 14 km only if fewer than 8 nearby results found
-        if (currentResults.length < 8) {
-          const qWide = `[out:json][timeout:9];(node${catObj.osmTagFilter}(around:14000,${lat},${lng});way${catObj.osmTagFilter}(around:14000,${lat},${lng}););out center 90;`;
-          const elsWide = await queryOverpassFast(qWide, 8500);
-          if (mySeq !== activeSearchSeq) return;
-
-          if (elsWide && elsWide.length > 0) {
-            const mappedWide = elsWide.map(el => mapOsmElementToSubcat(el, catObj)).filter(Boolean);
-            currentResults = mergeAndSortOsmItems(currentResults, mappedWide, lat, lng);
-            window.osmUnregisteredPlaces = currentResults;
-            window.renderPlaces();
-          }
-        }
-
-        // Stage 3: Light Nominatim fallback (only 2 terms, 5s timeout) if still fewer than 5 results
-        if (currentResults.length < 5) {
-          const nomTerms = [
-            ...(catObj.searchTermsAr || []).slice(0, 1),
-            ...(catObj.searchTermsEn || []).slice(0, 1)
-          ];
-          const nomResults = await queryWorldwideNominatim(lat, lng, nomTerms, catObj.id, catObj.icon, 2);
-          if (mySeq !== activeSearchSeq) return;
-
-          if (nomResults && nomResults.length > 0) {
-            currentResults = mergeAndSortOsmItems(currentResults, nomResults, lat, lng);
-            window.osmUnregisteredPlaces = currentResults;
-          }
-        }
-
-        if (currentResults.length > 0) {
-          osmCategoryCache.set(cacheKey, { ts: Date.now(), items: currentResults });
-          if (osmCategoryCache.size > 30) {
-            const oldestKey = osmCategoryCache.keys().next().value;
-            osmCategoryCache.delete(oldestKey);
-          }
-        }
-      } catch (e) {
-      } finally {
-        if (mySeq === activeSearchSeq) {
-          isFetchingCategory = false;
-          shouldFitMapBounds = true;
-          window.renderPlaces();
-        }
+      let mapped = [];
+      if (elements && elements.length > 0) {
+        mapped = elements.map(el => mapOsmElementToSubcat(el, catObj)).filter(Boolean);
       }
+      if (nomResults && nomResults.length > 0) {
+        mapped = [...mapped, ...nomResults];
+      }
+
+      const seen = new Set();
+      window.osmUnregisteredPlaces = mapped.filter(item => !seen.has(item.id) && seen.add(item.id));
+      isFetchingCategory = false;
+      window.renderPlaces();
     }
 
-    // Fast Live Free-Text Search (progressive rendering, safe regex, never hangs!)
+    // Live Worldwide Free-Text Search (Google Maps style!)
     async function fetchFreeTextWorldwide(lat, lng, rawQuery) {
-      const cleanQ = (rawQuery || "").trim();
-      if (cleanQ.length < 2) return;
-
-      const mySeq = ++activeSearchSeq;
+      if (!rawQuery || rawQuery.trim().length < 2) return;
       isFetchingCategory = true;
-      shouldFitMapBounds = true;
       window.renderPlaces();
 
-      const matchedSubcat = detectMatchingSubcategoryFromQuery(cleanQ);
+      const matchedSubcat = detectMatchingSubcategoryFromQuery(rawQuery);
       const targetCatId = matchedSubcat ? matchedSubcat.id : "الكل";
       const targetIcon = matchedSubcat ? matchedSubcat.icon : "📍";
-      let combined = [];
 
-      const applyPartial = (items) => {
-        if (mySeq !== activeSearchSeq || !items || items.length === 0) return;
-        combined = mergeAndSortOsmItems(combined, items, lat, lng);
-        window.osmUnregisteredPlaces = combined;
-        window.renderPlaces();
-      };
-
-      try {
-        const tasks = [];
-
-        if (matchedSubcat) {
-          const catQuery = `[out:json][timeout:8];(node${matchedSubcat.osmTagFilter}(around:8000,${lat},${lng});way${matchedSubcat.osmTagFilter}(around:8000,${lat},${lng}););out center 70;`;
-          tasks.push(
-            queryOverpassFast(catQuery, 7500).then(els => {
-              if (els) applyPartial(els.map(el => mapOsmElementToSubcat(el, matchedSubcat)).filter(Boolean));
-            })
-          );
-        }
-
-        const safeRegex = escapeOverpassRegex(cleanQ);
-        const nameOverpass = `[out:json][timeout:8];(node["name"~"${safeRegex}",i][!"highway"][!"boundary"](around:10000,${lat},${lng});way["name"~"${safeRegex}",i][!"highway"][!"boundary"][!"landuse"](around:10000,${lat},${lng}););out center 40;`;
+      const tasks = [];
+      if (matchedSubcat) {
+        const wideQuery = `[out:json][timeout:20];(node${matchedSubcat.osmTagFilter}(around:35000,${lat},${lng});way${matchedSubcat.osmTagFilter}(around:35000,${lat},${lng}););out center 50;`;
         tasks.push(
-          queryOverpassFast(nameOverpass, 7500).then(els => {
-            if (els) applyPartial(els.map(el => mapOsmElementToSubcat(el, { id: targetCatId, icon: targetIcon, label: cleanQ })).filter(Boolean));
-          })
+          queryOverpassFast(wideQuery).then(els =>
+            els ? els.map(el => mapOsmElementToSubcat(el, matchedSubcat)).filter(Boolean) : []
+          )
         );
-
-        const nomTerms = [cleanQ];
-        if (matchedSubcat && matchedSubcat.searchTermsAr?.[0]) nomTerms.push(matchedSubcat.searchTermsAr[0]);
-        tasks.push(
-          queryWorldwideNominatim(lat, lng, nomTerms, targetCatId, targetIcon, 2).then(res => applyPartial(res))
-        );
-
-        await Promise.allSettled(tasks);
-      } catch (e) {
-      } finally {
-        if (mySeq === activeSearchSeq) {
-          isFetchingCategory = false;
-          shouldFitMapBounds = true;
-          window.renderPlaces();
-        }
       }
+
+      // Also search by name directly in Overpass + Worldwide Nominatim
+      const escapedQ = rawQuery.replace(/["\\]/g, "");
+      const nameOverpass = `[out:json][timeout:20];(node["name"~"${escapedQ}",i][!"highway"][!"boundary"](around:35000,${lat},${lng});way["name"~"${escapedQ}",i][!"highway"][!"boundary"][!"landuse"](around:35000,${lat},${lng}););out center 40;`;
+      tasks.push(
+        queryOverpassFast(nameOverpass).then(els =>
+          els ? els.map(el => mapOsmElementToSubcat(el, { id: targetCatId, icon: targetIcon, label: rawQuery })).filter(Boolean) : []
+        )
+      );
+
+      const nomTerms = [rawQuery];
+      if (matchedSubcat) {
+        nomTerms.push(...(matchedSubcat.searchTermsAr || []).slice(0, 1), ...(matchedSubcat.searchTermsEn || []).slice(0, 1));
+      }
+      tasks.push(queryWorldwideNominatim(lat, lng, nomTerms, targetCatId, targetIcon));
+
+      const resultsArrays = await Promise.all(tasks);
+      const combined = resultsArrays.flat();
+
+      const seen = new Set();
+      window.osmUnregisteredPlaces = combined.filter(item => !seen.has(item.id) && seen.add(item.id));
+      isFetchingCategory = false;
+      window.renderPlaces();
     }
 
     window.selectCategory = async (catId) => {
@@ -2952,23 +2237,14 @@
       showBuyerStep("details");
       window.scrollTo({ top: 0, behavior: "smooth" });
 
-      if (userCurrentGps) {
-        initLeafletMap(userCurrentGps.lat, userCurrentGps.lng);
-        await fetchPlacesForSubcategoryFast(userCurrentGps.lat, userCurrentGps.lng, catId);
-      } else {
-        isFetchingCategory = true;
-        window.osmUnregisteredPlaces = [];
-        window.renderPlaces();
+      if (!userCurrentGps) {
         getPhoneLocation(async (coords) => {
-          if (!coords) {
-            isFetchingCategory = false;
-            window.renderPlaces();
-            return;
-          }
           userCurrentGps = coords;
           initLeafletMap(coords.lat, coords.lng);
           await fetchPlacesForSubcategoryFast(coords.lat, coords.lng, catId);
         });
+      } else {
+        await fetchPlacesForSubcategoryFast(userCurrentGps.lat, userCurrentGps.lng, catId);
       }
     };
 
@@ -3038,8 +2314,7 @@
 
       const totalShown = registeredList.length + Math.min(osmList.length, 40);
       document.getElementById("mapStatusText").textContent = `📍 معروض ${totalShown} مكان قريب منك`;
-      if (bounds.length > 1 && shouldFitMapBounds) {
-        shouldFitMapBounds = false;
+      if (bounds.length > 1) {
         leafletMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
       }
     }
@@ -3049,7 +2324,6 @@
       document.getElementById("inAppMapCard").style.display = showInAppMap ? "block" : "none";
       document.getElementById("toggleMapBtn").classList.toggle("map-active", showInAppMap);
       if (showInAppMap && leafletMap) {
-        shouldFitMapBounds = true;
         setTimeout(() => {
           leafletMap.invalidateSize();
           window.renderPlaces();
@@ -3121,113 +2395,20 @@
       return `📏 يبعد ${km.toFixed(1)} كم`;
     }
 
-    const LAST_GPS_KEY = "hayatak_last_gps_v1";
-    let inFlightGpsCallbacks = [];
-    let isGpsRequestActive = false;
-
-    function saveCachedGps(coords) {
-      if (!coords || !isFinite(coords.lat) || !isFinite(coords.lng)) return;
-      try {
-        localStorage.setItem(LAST_GPS_KEY, JSON.stringify({ lat: coords.lat, lng: coords.lng, ts: Date.now() }));
-      } catch (e) {}
-    }
-
-    function loadCachedGps() {
-      try {
-        const raw = localStorage.getItem(LAST_GPS_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && isFinite(parsed.lat) && isFinite(parsed.lng)) return { lat: parsed.lat, lng: parsed.lng };
-      } catch (e) {}
-      return null;
-    }
-
-    async function fallbackIpLocation() {
-      const providers = [
-        async () => {
-          const r = await fetchWithTimeout("https://ipwho.is/", {}, 4000);
-          const d = await r.json();
-          if (d && d.success !== false && isFinite(d.latitude) && isFinite(d.longitude)) {
-            return { lat: Number(d.latitude), lng: Number(d.longitude) };
-          }
-          throw new Error("ipwho failed");
-        },
-        async () => {
-          const r = await fetchWithTimeout("https://get.geojs.io/v1/ip/geo.json", {}, 4000);
-          const d = await r.json();
-          if (d && isFinite(parseFloat(d.latitude)) && isFinite(parseFloat(d.longitude))) {
-            return { lat: parseFloat(d.latitude), lng: parseFloat(d.longitude) };
-          }
-          throw new Error("geojs failed");
-        },
-        async () => {
-          const r = await fetchWithTimeout("https://ipapi.co/json/", {}, 4000);
-          const d = await r.json();
-          if (d && isFinite(d.latitude) && isFinite(d.longitude)) {
-            return { lat: Number(d.latitude), lng: Number(d.longitude) };
-          }
-          throw new Error("ipapi failed");
-        }
-      ];
-      try {
-        return await Promise.any(providers.map(fn => fn()));
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function resolveGpsWaiters(coords) {
-      isGpsRequestActive = false;
-      if (coords) saveCachedGps(coords);
-      const waiters = inFlightGpsCallbacks.splice(0, inFlightGpsCallbacks.length);
-      waiters.forEach(cb => {
-        try { cb(coords); } catch (e) { console.error(e); }
-      });
-    }
-
     function getPhoneLocation(callback) {
-      if (typeof callback === "function") inFlightGpsCallbacks.push(callback);
-      if (isGpsRequestActive) return;
-      isGpsRequestActive = true;
-
-      const tryFallbackOrCached = async () => {
-        const ipCoords = await fallbackIpLocation();
-        if (ipCoords) {
-          resolveGpsWaiters(ipCoords);
-          return;
-        }
-        const cached = loadCachedGps();
-        if (cached) {
-          resolveGpsWaiters(cached);
-          return;
-        }
-        resolveGpsWaiters(null);
-      };
-
       if (!navigator.geolocation) {
-        tryFallbackOrCached();
-        return;
+        return fetch("https://ipapi.co/json/").then(r => r.json()).then(d => callback({ lat: d.latitude, lng: d.longitude })).catch(() => alert("متصفحك لا يدعم تحديد الموقع"));
       }
-
-      // Fast first attempt (allows Wi-Fi / cell / recent cached position so app never hangs!)
       navigator.geolocation.getCurrentPosition(
-        (pos) => resolveGpsWaiters({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-        () => {
-          // Second attempt: high accuracy short wait, then instant IP fallback
-          navigator.geolocation.getCurrentPosition(
-            (pos) => resolveGpsWaiters({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-            () => { tryFallbackOrCached(); },
-            { enableHighAccuracy: false, timeout: 4500, maximumAge: 300000 }
-          );
-        },
-        { enableHighAccuracy: true, timeout: 4500, maximumAge: 60000 }
+        (pos) => callback({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+        () => alert("📍 فعّل الموقع واسمح للمتصفح، من غيره البحث هيجيب أماكن بعيدة."),
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
       );
     }
 
     async function reverseGeocodeGlobal(lat, lng) {
       try {
-        const res = await fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=ar`, {}, 5000);
-        if (!res.ok) throw new Error("reverse failed");
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=ar`);
         const data = await res.json();
         if (data && data.address) {
           const a = data.address;
@@ -3243,14 +2424,7 @@
     window.detectAndLoadNearbyWorld = () => {
       document.getElementById("currentRegionLabel").textContent = "جاري التحديد...";
       getPhoneLocation(async (coords) => {
-        if (!coords) {
-          document.getElementById("currentRegionLabel").textContent = "فعّل GPS";
-          triggerNotification("📍 تعذّر تحديد موقعك", "يرجى تفعيل خدمة الموقع (GPS) أو السماح للمتصفح بالوصول للموقع.", "📍", "");
-          return;
-        }
         userCurrentGps = coords;
-        shouldFitMapBounds = true;
-        osmCategoryCache.clear();
         initLeafletMap(coords.lat, coords.lng);
         const placeName = await reverseGeocodeGlobal(coords.lat, coords.lng);
         document.getElementById("currentRegionLabel").textContent = placeName.split(" - ")[0] || placeName;
@@ -3263,31 +2437,18 @@
       });
     };
 
-    // Instant startup from cached GPS (if available), then silently refresh live GPS!
-    const startupCachedGps = loadCachedGps();
-    if (startupCachedGps) {
-      userCurrentGps = startupCachedGps;
-      initLeafletMap(startupCachedGps.lat, startupCachedGps.lng);
-      window.renderPlaces();
-    }
-
     getPhoneLocation(async (coords) => {
-      if (!coords) {
-        if (!userCurrentGps) document.getElementById("currentRegionLabel").textContent = "حدد موقعي";
-        return;
-      }
       userCurrentGps = coords;
-      shouldFitMapBounds = true;
       initLeafletMap(coords.lat, coords.lng);
-      window.renderPlaces();
       const placeName = await reverseGeocodeGlobal(coords.lat, coords.lng);
       document.getElementById("currentRegionLabel").textContent = placeName.split(" - ")[0] || placeName;
+      window.renderPlaces();
     });
 
     // ==========================================
     // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v12.2 جاهز", msg: "بحث أسرع للأقرب لك + مزامنة سحابية محسّنة لطلبات نشر الأنشطة!", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v12.2 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
@@ -3367,10 +2528,6 @@
       const btn = document.getElementById("persGpsBtn");
       btn.textContent = "⏳ جاري تحديد موقعك الجغرافي واسم منطقتك...";
       getPhoneLocation(async (coords) => {
-        if (!coords) {
-          btn.textContent = "⚠️ تعذّر التحديد — فعّل GPS وحاول تاني";
-          return;
-        }
         persCoords = coords; userCurrentGps = coords;
         const resolvedName = await reverseGeocodeGlobal(coords.lat, coords.lng);
         document.getElementById("persArea").value = resolvedName;
@@ -3461,10 +2618,6 @@
       const btn = document.getElementById("newBizGpsBtn");
       btn.textContent = "⏳ جاري تحديد موقع نشاطك...";
       getPhoneLocation(async (coords) => {
-        if (!coords) {
-          btn.textContent = "⚠️ تعذّر تحديد الموقع — فعّل GPS وحاول تاني";
-          return;
-        }
         newBizCoords = coords;
         const resolvedName = await reverseGeocodeGlobal(coords.lat, coords.lng);
         if (!document.getElementById("newBizArea").value.trim()) {
@@ -3605,9 +2758,7 @@
       }
     };
 
-    let isSubmittingBiz = false;
     window.registerMyOwnBusiness = async () => {
-      if (isSubmittingBiz) return;
       if (!userProfile) return alert("يرجى تسجيل الدخول أولاً");
       const cfg = ROLE_CONFIGS[selectedProviderRole] || ROLE_CONFIGS.shop;
       const name = document.getElementById("newBizName").value.trim();
@@ -3626,46 +2777,34 @@
         return alert("⚠️ عذراً، هذا المحتوى مخالف لسياسة التطبيق ولا يمكن نشره!");
       }
 
-      const submitBtn = document.getElementById("btnSubmitProvider");
-      isSubmittingBiz = true;
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "⏳ جاري إرسال الطلب للإدارة..."; }
+      if (!newBizCoords && !userCurrentGps) return alert("📍 دوس الأول على زر تحديد موقع المحل/المهنة عشان يظهر في مكانه الصح.");
+      const lat = newBizCoords ? newBizCoords.lat : userCurrentGps.lat;
+      const lng = newBizCoords ? newBizCoords.lng : userCurrentGps.lng;
 
-      try {
-        const lat = newBizCoords ? newBizCoords.lat : (userCurrentGps?.lat || 28.9225);
-        const lng = newBizCoords ? newBizCoords.lng : (userCurrentGps?.lng || 30.9869);
-        const safePhoto = (userProfile.photo && userProfile.photo.length <= 20000) ? userProfile.photo : "";
+      const docRef = await addDoc(collection(db, "pending_places"), {
+        providerRole: selectedProviderRole,
+        roleBadge: cfg.badgeText,
+        avatar: cfg.icon,
+        photo: userProfile.photo || "",
+        name,
+        category,
+        specialty,
+        extraInfo,
+        area,
+        phone,
+        ownerPhone: userProfile.phone,
+        ownerName: userProfile.name,
+        lat,
+        lng,
+        status: "pending",
+        createdAtMs: Date.now(),
+        lastSeen: Date.now()
+      }).catch(e => { alert("❌ الطلب ما اتبعتش: " + (e.code || e.message)); throw e; });
 
-        const docRef = await addDoc(collection(db, "pending_places"), {
-          providerRole: selectedProviderRole,
-          roleBadge: cfg.badgeText,
-          avatar: cfg.icon,
-          photo: safePhoto,
-          name,
-          category,
-          specialty,
-          extraInfo,
-          area,
-          phone,
-          ownerPhone: userProfile.phone,
-          ownerName: userProfile.name,
-          lat,
-          lng,
-          createdAtMs: Date.now(),
-          lastSeen: Date.now()
-        });
-
-        userProfile.pendingPlaceId = docRef.id;
-        localStorage.setItem("hayatak_profile", JSON.stringify(userProfile));
-        updateCloudStatusUI();
-        const isOnline = cloudChannels.mqtt || cloudChannels.firestore;
-        alert(isOnline
-          ? "✅ تم إرسال طلب تسجيلك فوراً إلى لوحة المالك/الإدارة! ستظهر لوحة إدارة بياناتك فور الاعتماد."
-          : "✅ تم حفظ طلبك وسيُرفع تلقائياً إلى لوحة المالك/الإدارة فور عودة الاتصال بالإنترنت.");
-        window.renderSellerDashboard();
-      } finally {
-        isSubmittingBiz = false;
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = cfg.submitBtn; }
-      }
+      userProfile.pendingPlaceId = docRef.id;
+      localStorage.setItem("hayatak_profile", JSON.stringify(userProfile));
+      alert("✅ تم إرسال طلب تسجيلك للإدارة! ستظهر لوحة إدارة بياناتك وعروضك فور الاعتماد.");
+      window.renderSellerDashboard();
     };
 
     window.claimUnregisteredPlace = (name, category, lat, lng) => {
@@ -3735,25 +2874,12 @@
         pendingEl.style.display = "block";
         approvedEl.style.display = "none";
         document.getElementById("pendingBizSummary").textContent = `النشاط: ${myPending.name} (${myPending.category}) • 📍 ${myPending.area}`;
-        updateCloudStatusUI();
         return;
       }
 
       noBizEl.style.display = "block";
       pendingEl.style.display = "none";
       approvedEl.style.display = "none";
-    };
-
-    window.resendMyPendingRequest = async () => {
-      const myPending = getMyPendingPlace();
-      if (!myPending) return alert("لا يوجد طلب معلق لإعادة إرساله.");
-      const { id, ...payload } = myPending;
-      await setDoc(doc(db, "pending_places", id), { ...payload, lastSeen: Date.now() }, { merge: true });
-      await window.forceCloudRefresh();
-      const isOnline = cloudChannels.mqtt || cloudChannels.firestore;
-      alert(isOnline
-        ? "✅ تم إعادة إرسال طلبك للسحابة بنجاح!"
-        : "🟡 الاتصال غير مستقر حالياً — الطلب محفوظ وسيُرفع تلقائياً فور عودة الاتصال.");
     };
 
     window.toggleMyShopStatus = async () => {
@@ -3765,7 +2891,6 @@
       const myShop = getMyOwnedPlace();
       if (!myShop) return;
       getPhoneLocation(async (coords) => {
-        if (!coords) return triggerNotification("📍 تعذّر تحديث الموقع", "فعّل GPS وحاول تاني.", "📍", "");
         await updateDoc(doc(db, "places", myShop.id), { lat: coords.lat, lng: coords.lng, lastSeen: Date.now() });
         alert("✅ تم تحديث موقع نشاطك على الخريطة بنجاح!");
       });
@@ -3824,30 +2949,8 @@
       { id: "place_2", avatar: "🏥", photo: "", name: "مستشفى وعيادات الأمل التخصصي", category: "🏥 مستشفيات وعيادات", specialty: "طوارئ 24 ساعة وباطنة وأطفال", area: "ببا", address: "ببا - بجوار المحكمة", phone: "01005566778", ownerPhone: "admin_seed_2", isOpen: true, isVip: false, isBanned: false, dailyOffer: "", ratingScore: 5.0, ratingCount: 24, lat: 28.9218, lng: 30.9852, lastSeen: Date.now(), items: [{ name: "كشف طوارئ واستقبال", price: "150 ج" }], chats: [{ sender: "مستشفى الأمل", text: "أهلاً بك، الاستقبال يعمل على مدار 24 ساعة." }] }
     ];
 
-    let firstPendingLoad = true;
-    function updatePendingBadges() {
-      const count = window.pendingPlaces.length;
-      ["ownerPendingBadge", "mgrPendingBadge"].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.textContent = count;
-        el.style.display = count > 0 ? "inline-block" : "none";
-      });
-    }
-
     onSnapshot(collection(db, "places"), async (snapshot) => {
       if (snapshot.empty && isInitialLoad) {
-        // Wait until cloud actually replies before seeding defaults (never overwrite real businesses!)
-        if (!hasEverSyncedPlaces) {
-          setTimeout(() => {
-            if (window.places.length === 0 && Object.keys(store.places || {}).length === 0) {
-              hasEverSyncedPlaces = true;
-              isInitialLoad = false;
-              defaultSeedPlaces.forEach(p => setDoc(doc(db, "places", p.id), p));
-            }
-          }, 4500);
-          return;
-        }
         isInitialLoad = false;
         for (const p of defaultSeedPlaces) await setDoc(doc(db, "places", p.id), p);
         return;
@@ -3870,9 +2973,7 @@
       window.places = updatedPlaces;
       isInitialLoad = false;
       sendPresenceHeartbeat();
-      if (document.getElementById("buyerView").style.display !== "none" && currentBuyerStep === "details") {
-        window.renderPlaces();
-      }
+      window.renderPlaces();
       if (document.getElementById("sellerView").style.display === "block") window.renderSellerDashboard();
       if (document.getElementById("adminView").style.display === "block") window.renderAdminPanel();
       if (document.getElementById("managerView").style.display === "block") window.renderManagerPanel();
@@ -3882,22 +2983,7 @@
     onSnapshot(collection(db, "pending_places"), (snapshot) => {
       const list = [];
       snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
-      list.sort((a, b) => Number(b.createdAtMs || b._updatedAt || b.lastSeen || 0) - Number(a.createdAtMs || a._updatedAt || a.lastSeen || 0));
-      const oldIds = new Set(window.pendingPlaces.map(x => x.id));
-      window.pendingPlaces = list;
-      updatePendingBadges();
-      updateCloudStatusUI();
-
-      // Alert verified Owner/Manager immediately when a new request arrives
-      if (!firstPendingLoad && (isOwnerDeviceVerified || isManagerDeviceVerified)) {
-        const added = list.filter(x => !oldIds.has(x.id));
-        if (added.length > 0) {
-          const newest = added[0];
-          triggerNotification("📋 طلب نشر نشاط جديد!", `${newest.name} (${newest.category}) بانتظار موافقتك الآن`, newest.avatar || "🏪", "");
-        }
-      }
-      firstPendingLoad = false;
-
+      window.pendingPlaces = list.sort((a,b)=>(b.createdAtMs||0)-(a.createdAtMs||0));
       if (document.getElementById("sellerView").style.display === "block") window.renderSellerDashboard();
       if (document.getElementById("adminView").style.display === "block") window.renderAdminPanel();
       if (document.getElementById("managerView").style.display === "block") window.renderManagerPanel();
@@ -4189,8 +3275,6 @@
     // 12. OWNER ADMIN CONTROLS
     // ==========================================
     window.renderAdminPanel = () => {
-      updateCloudStatusUI();
-      updatePendingBadges();
       document.getElementById("statActivePlaces").textContent = window.places.length;
       document.getElementById("statPendingCount").textContent = window.pendingPlaces.length;
       document.getElementById("statVipCount").textContent = window.places.filter(p => p.isVip).length;
@@ -4222,8 +3306,6 @@
     // MANAGER PANEL (صلاحية المدير)
     // ==========================================
     window.renderManagerPanel = () => {
-      updateCloudStatusUI();
-      updatePendingBadges();
       document.getElementById("mgrStatActivePlaces").textContent = window.places.length;
       document.getElementById("mgrStatPendingCount").textContent = window.pendingPlaces.length;
       document.getElementById("mgrStatMarketCount").textContent = window.marketItems.length;
@@ -4373,18 +3455,13 @@
             await fetchFreeTextWorldwide(userCurrentGps.lat, userCurrentGps.lng, val.trim());
           } else {
             getPhoneLocation(async (coords) => {
-              if (!coords) {
-                isFetchingCategory = false;
-                window.renderPlaces();
-                return;
-              }
               userCurrentGps = coords;
               initLeafletMap(coords.lat, coords.lng);
               await fetchFreeTextWorldwide(coords.lat, coords.lng, val.trim());
             });
           }
         }
-      }, 380);
+      }, 450);
     };
 
     window.clearSearchInput = () => {
@@ -4402,21 +3479,7 @@
     window.toggleOpenOnly = () => { showOpenOnly = !showOpenOnly; document.getElementById("openOnlyBtn").classList.toggle("active", showOpenOnly); window.renderPlaces(); };
     window.toggleNearestSort = () => {
       if (!sortByNearest) {
-        if (userCurrentGps) {
-          sortByNearest = true;
-          shouldFitMapBounds = true;
-          document.getElementById("nearestBtn").classList.add("near-active");
-          window.renderPlaces();
-          return;
-        }
-        getPhoneLocation((coords) => {
-          if (!coords) return triggerNotification("📍 تعذّر تحديد الموقع", "فعّل GPS لإظهار الأقرب لك.", "📍", "");
-          userCurrentGps = coords;
-          sortByNearest = true;
-          shouldFitMapBounds = true;
-          document.getElementById("nearestBtn").classList.add("near-active");
-          window.renderPlaces();
-        });
+        getPhoneLocation((coords) => { userCurrentGps = coords; sortByNearest = true; document.getElementById("nearestBtn").classList.add("near-active"); window.renderPlaces(); });
       } else { sortByNearest = false; document.getElementById("nearestBtn").classList.remove("near-active"); window.renderPlaces(); }
     };
 
@@ -4462,37 +3525,9 @@
       return d.startsWith("201") ? "0" + d.slice(2) : d;
     }
 
-    function buildRegisteredLookup(registeredPlaces) {
-      const phones = new Set();
-      const names = new Set();
-      const coords = [];
-      registeredPlaces.forEach(reg => {
-        const p1 = normalizePhoneDigits(reg.phone);
-        const p2 = normalizePhoneDigits(reg.ownerPhone);
-        if (p1 && p1.length >= 8) phones.add(p1);
-        if (p2 && p2.length >= 8) phones.add(p2);
-        const n = normalizeArabicText(reg.name);
-        if (n) names.add(n);
-        if (reg.lat && reg.lng) coords.push({ lat: reg.lat, lng: reg.lng });
-      });
-      return { phones, names, coords };
-    }
-
-    function isMapPlaceRegisteredInApp(osmPlace, registeredPlaces, prebuiltLookup = null) {
+    function isMapPlaceRegisteredInApp(osmPlace, registeredPlaces) {
       const osmPhone = normalizePhoneDigits(osmPlace.phone);
       const osmNormName = normalizeArabicText(osmPlace.name);
-
-      if (prebuiltLookup) {
-        if (osmPhone && osmPhone.length >= 8 && prebuiltLookup.phones.has(osmPhone)) return true;
-        if (osmNormName && prebuiltLookup.names.has(osmNormName)) return true;
-        if (osmPlace.lat && osmPlace.lng) {
-          for (const c of prebuiltLookup.coords) {
-            const dist = calcDistanceKm(osmPlace.lat, osmPlace.lng, c.lat, c.lng);
-            if (dist !== null && dist <= 0.025) return true;
-          }
-        }
-        return false;
-      }
 
       return registeredPlaces.some(reg => {
         const regPhone = normalizePhoneDigits(reg.phone);
@@ -4517,26 +3552,13 @@
     
     window.retryDeepInAppSearch = async () => {
       const q = document.getElementById("searchInput").value.trim();
-      osmCategoryCache.clear();
-      shouldFitMapBounds = true;
-      isFetchingCategory = true;
-      window.renderPlaces();
       getPhoneLocation(async (coords) => {
-        if (!coords) {
-          isFetchingCategory = false;
-          window.renderPlaces();
-          triggerNotification("📍 تعذّر تحديد الموقع", "يرجى تفعيل GPS ثم إعادة المحاولة.", "📍", "");
-          return;
-        }
         userCurrentGps = coords;
         initLeafletMap(coords.lat, coords.lng);
         if (selectedCategory !== "الكل") {
           await fetchPlacesForSubcategoryFast(coords.lat, coords.lng, selectedCategory);
         } else if (q) {
           await fetchFreeTextWorldwide(coords.lat, coords.lng, q);
-        } else {
-          isFetchingCategory = false;
-          window.renderPlaces();
         }
       });
     };
@@ -4572,6 +3594,10 @@
         return matchOpen && matchOnline && matchFav && matchQuery;
       });
 
+      if (userCurrentGps && (rawQuery || effectiveCategory !== "الكل")) {
+        const near = filteredRegistered.filter(p => p.distKm !== null && p.distKm <= 35);
+        if (near.length) filteredRegistered = near;
+      }
       if (sortByNearest && userCurrentGps) {
         filteredRegistered.sort((a, b) => (a.distKm ?? 9999) - (b.distKm ?? 9999));
       } else {
@@ -4580,9 +3606,8 @@
 
       let filteredOsm = [];
       if (!showOpenOnly && !showOnlineOnly && !showFavOnly) {
-        const regLookup = buildRegisteredLookup(window.places);
         filteredOsm = window.osmUnregisteredPlaces
-          .filter(o => !isMapPlaceRegisteredInApp(o, window.places, regLookup))
+          .filter(o => !isMapPlaceRegisteredInApp(o, window.places))
           .map(o => ({ ...o, distKm: userCurrentGps ? calcDistanceKm(userCurrentGps.lat, userCurrentGps.lng, o.lat, o.lng) : null }))
           .filter(o => {
             if (o.distKm !== null && o.distKm > 45) return false;
@@ -4636,7 +3661,7 @@
         const offerHtml = p.dailyOffer ? `<div class="offer-banner-card">🔥 ${p.dailyOffer}</div>` : "";
         const safeName = p.name.replace(/'/g, "");
         return `
-          <div class="card ${p.isVip ? 'vip' : ''}">
+          <div class="card ${p.isVip ? 'vip' : ''}" data-dist="${p.distKm ?? 9999}">
             <div class="card-top-badges">
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <span class="reg-status-badge is-registered">${p.roleBadge || '✅ مسجل'}</span>
@@ -4684,7 +3709,7 @@
         const safeName = o.name.replace(/'/g, "");
 
         return `
-          <div class="card unregistered-osm">
+          <div class="card unregistered-osm" data-dist="${o.distKm ?? 9999}">
             <div class="card-top-badges">
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <span class="reg-status-badge is-unregistered">⚪ غير مسجل</span>
@@ -4709,7 +3734,9 @@
           </div>`;
       }).join("");
 
-      document.getElementById("placesContainer").innerHTML = loadingStrip + registeredHtml + osmHtml;
+      const pc = document.getElementById("placesContainer");
+      pc.innerHTML = loadingStrip + registeredHtml + osmHtml;
+      if (userCurrentGps) [...pc.querySelectorAll(".card[data-dist]")].sort((a,b)=>parseFloat(a.dataset.dist)-parseFloat(b.dataset.dist)).forEach(el=>pc.appendChild(el));
     };
 
     // ==========================================
@@ -4970,11 +3997,9 @@
       if (mode === "buyer") {
         if (currentBuyerStep === "details" && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 150);
       }
-      const aiFab = document.getElementById("aiEarthFab");
-      if (aiFab) aiFab.style.display = (mode === "admin" || mode === "manager") ? "none" : "flex";
       if (mode === "seller") { sendPresenceHeartbeat(); window.renderSellerDashboard(); }
-      if (mode === "admin") { window.renderAdminPanel(); window.forceCloudRefresh(); }
-      if (mode === "manager") { window.renderManagerPanel(); window.forceCloudRefresh(); }
+      if (mode === "admin") window.renderAdminPanel();
+      if (mode === "manager") window.renderManagerPanel();
     };
 
     window.sharePlace = (id) => {
