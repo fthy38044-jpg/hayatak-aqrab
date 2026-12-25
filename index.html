@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حياتك أقرب" />
-  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v12.8</title>
+  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.1</title>
   <meta name="description" content="حياتك أقرب (Hayatak Aqrab) - دليلك الذكي العالمي للوصول لأقرب البقالات والمستشفيات ومعامل التحاليل والأطباء والصنايعية والخدمات الحكومية والبنوك والمواصلات والكليات والمدارس والمولات حولك لحظياً." />
   <meta name="keywords" content="حياتك اقرب, حياتك أقرب, hayatak-aqrab, hayatak aqrab, دليل خدمات, بقالة, مستشفيات, معامل تحاليل, صيدليات, كليات, مدارس, مولات, كافيهات, سجل مدني, شهر عقاري, بنوك, مصر, عالمي" />
   <meta name="robots" content="index, follow" />
@@ -19,7 +19,7 @@
   <link id="dynamicManifest" rel="manifest" href="" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --primary: #0f766e;
@@ -960,7 +960,7 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v12.8 🌍</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.1 🌍</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="تحديث موقعي الجغرافي وجلب الأماكن القريبة حول العالم">
           🌍 <span id="currentRegionLabel">تحديد موقعي</span>
@@ -1304,6 +1304,10 @@
       </div>
 
       <div class="dash-card"><h4>📞 رقم موبايل المحل / الشغل</h4>
+        <input type="text" id="myShopNameInput" placeholder="اسم المحل / النشاط" style="width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:12px;margin-top:8px;font-family:inherit;">
+        <input type="text" id="myShopSpecInput" placeholder="التخصص / وصف الشغل" style="width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:12px;margin-top:8px;font-family:inherit;">
+        <input type="text" id="myShopAreaInput" placeholder="العنوان" style="width:100%;padding:10px;border:1.5px solid #cbd5e1;border-radius:12px;margin-top:8px;font-family:inherit;">
+        <button type="button" class="btn btn-call" style="width:100%;padding:10px;margin-top:8px;" onclick="saveMyShopInfo()">💾 حفظ الاسم والتخصص والعنوان</button>
         <div class="input-group"><input type="tel" id="myShopPhoneInput" dir="ltr" placeholder="010xxxxxxxx">
         <button type="button" class="btn btn-call" style="padding:10px 16px;" onclick="saveMyShopPhone()">💾 حفظ الرقم</button></div>
         <button type="button" class="btn btn-reject" style="width:100%;padding:11px;margin-top:14px;" onclick="deleteMyShop()">🗑️ حذف المحل نهائياً</button></div>
@@ -1358,8 +1362,8 @@
       <h4>🛡️ إعدادات صلاحية المدير (المشرف العام)</h4>
       <p style="font-size:0.78rem; color:var(--muted); margin-top:4px;">المدير يقدر يقبل أو يرفض الطلبات ويراجع السلع وإعلانات السوق (بدون الوصول لإعدادات المالك السرية أو تغيير الرقم السري للمالك).</p>
       <div class="input-group">
-        <input type="password" id="newManagerPinInput" placeholder="الرقم السري للمدير (الافتراضي: 20262026)">
-        <button class="btn btn-call" style="background:#0284c7; padding:10px 14px;" onclick="changeManagerPinCloud()">حفظ كود المدير</button>
+        <input type="email" id="newManagerPinInput" placeholder="إيميل جوجل بتاع المدير" dir="ltr">
+        <button class="btn btn-call" style="background:#0284c7; padding:10px 14px;" onclick="changeManagerPinCloud()">تعيين مدير</button>
       </div>
       <div style="margin-top:8px; font-size:0.76rem; color:#0369a1; font-weight:700;">
         <button type="button" class="btn btn-call" style="width:100%;padding:10px;margin-bottom:8px;background:#0284c7;" onclick="switchMode('manager')">🛡️ فتح لوحة المدير</button>💡 لفتح لوحة المدير من أي جهاز: اضغط على شعار <strong>«حياتك أقرب»</strong> 5 مرات متتالية واكتب كود المدير.
@@ -1495,7 +1499,7 @@
   <div class="modal" id="notifModal"><div class="modal-box"><div class="modal-header"><h3>🔔 سجل الإشعارات والرسائل الحية</h3><button class="close-btn" onclick="closeModal('notifModal')">✕</button></div><div id="notificationsList"></div></div></div>
   <div class="modal" id="pinModal"><div class="modal-box"><div class="modal-header"><h3>🔐 دخول الإدارة (المالك / المدير)</h3><button class="close-btn" onclick="closeModal('pinModal')">✕</button></div><p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px; text-align:center;">أدخل الرقم السري الخاص بالمالك أو الرقم السري الخاص بالمدير</p><input type="password" id="ownerPinInput" placeholder="••••••••" style="width:100%; padding:12px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:12px; text-align:center; font-size:1.2rem; letter-spacing:4px;"><button class="btn btn-call" style="width:100%; padding:12px; font-size:0.95rem;" onclick="verifyOwnerPin()">دخول لوحة الإدارة 👑 / 🛡️</button></div></div>
   <div class="modal" id="profileModal"><div class="modal-box"><div class="modal-header"><h3 id="modalTitle">الملف الشخصي</h3><button class="close-btn" onclick="closeModal('profileModal')">✕</button></div><div id="profileContent"></div></div></div>
-  <div class="modal" id="chatModal"><div class="modal-box"><div class="modal-header"><h3 id="chatWithTitle">💬 مراسلة مباشرة</h3><button class="close-btn" onclick="closeModal('chatModal')">✕</button></div><div class="chat-messages" id="chatMessages"></div><div class="input-group"><input type="text" id="chatInput" placeholder="اكتب طلبك أو رسالتك..."><button class="btn btn-call" style="padding:0 16px;" onclick="sendChatMessage()">إرسال</button></div></div></div>
+  <div class="modal" id="chatModal"><div class="modal-box"><div class="modal-header"><h3 id="chatWithTitle">💬 مراسلة مباشرة</h3><button class="close-btn" onclick="closeModal('chatModal')">✕</button></div><div class="chat-messages" id="chatMessages"></div><div class="input-group"><input type="text" id="chatInput" placeholder="اكتب طلبك أو رسالتك..." onkeydown="if(event.key==='Enter')sendChatMessage()"><button class="btn btn-call" style="padding:0 16px;" onclick="sendChatMessage()">إرسال</button></div></div></div>
   <div class="modal" id="sosModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--danger);">🚨 نداء طوارئ سريع</h3><button class="close-btn" onclick="closeModal('sosModal')">✕</button></div><input type="text" id="sosText" placeholder="مثلاً: محتاج سباك حالاً في شارع المحطة..." style="width:100%; padding:12px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:12px; font-family:inherit;"><button class="sos-btn" style="margin:0; width:100%;" onclick="sendSosAlert()">إرسال النداء أونلاين لكل المتاحين 🚨</button></div></div>
 
   <div class="bottom-nav">
@@ -1541,11 +1545,11 @@
     };
   </script>
 
-  <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script defer src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection as fbCollection, doc as fbDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, onSnapshot as fbOnSnapshot, arrayUnion as fbArrayUnion, serverTimestamp as fbServerTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection as fbCollection, doc as fbDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, onSnapshot as fbOnSnapshot, arrayUnion as fbArrayUnion, serverTimestamp as fbServerTimestamp, getDoc as fbGetDoc, query as fbQuery, where as fbWhere } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCZhbcFRC_JqdxAfU4SZkECXH12WUT7ZHk",
@@ -1567,13 +1571,14 @@
     const collection = fbCollection, doc = fbDoc, setDoc = fbSetDoc, addDoc = fbAddDoc;
     const updateDoc = fbUpdateDoc, deleteDoc = fbDeleteDoc;
     const arrayUnion = fbArrayUnion, serverTimestamp = fbServerTimestamp;
+    const getDoc = fbGetDoc, fbQ = fbQuery, fbW = fbWhere;
+    window.currentUser = null; window.myRole = null;
     function onSnapshot(ref, callback) {
       return fbOnSnapshot(ref, callback, (err) => {
         console.error("Firestore listener error:", err);
         if (!window.__fsErrShown) { window.__fsErrShown = true; alert("⚠️ مشكلة اتصال بقاعدة البيانات: " + (err.code || err.message) + "\nتأكد إن قواعد Firestore منشورة وتسمح بالقراءة والكتابة."); }
       });
     }
-    // Old local mirror used to resurrect deleted requests on every load. Clear it, never re-upload.
     try { localStorage.removeItem("hayatak_cloud_mirror_v12"); } catch(e) {}
 
     // ==========================================
@@ -1917,18 +1922,8 @@
     // ==========================================
     window.places = [];
     window.deletedPlaceIds = new Set();
-    async function tombstonePlace(place) {
-      if (!place) return;
-      window.deletedPlaceIds.add(place.id);
-      try { await setDoc(doc(db, "deleted_places", place.id), { name: place.name || "", ownerPhone: place.ownerPhone || "", deletedAt: Date.now() }); } catch(e) {}
-    }
-    async function deletePlaceEverywhere(place) {
-      await tombstonePlace(place);
-      await deleteDoc(doc(db, "places", place.id));
-      const pend = window.pendingPlaces.filter(r => place.ownerPhone && r.ownerPhone === place.ownerPhone);
-      for (const r of pend) { try { await deleteDoc(doc(db, "pending_places", r.id)); } catch(e) {} }
-      window.places = window.places.filter(p => p.id !== place.id);
-    }
+    async function tombstonePlace(place){ if(!place)return; window.deletedPlaceIds.add(place.id); try{ await setDoc(doc(db,"deleted_places",place.id),{name:place.name||"",ownerPhone:place.ownerPhone||"",deletedAt:Date.now()}); }catch(e){} }
+    async function deletePlaceEverywhere(place){ await tombstonePlace(place); await deleteDoc(doc(db,"places",place.id)); for(const r of window.pendingPlaces.filter(r=>place.ownerPhone&&r.ownerPhone===place.ownerPhone)){ try{ await deleteDoc(doc(db,"pending_places",r.id)); }catch(e){} } window.places=window.places.filter(p=>p.id!==place.id); }
     window.osmUnregisteredPlaces = [];
     window.pendingPlaces = [];
     let userProfile = JSON.parse(localStorage.getItem("hayatak_profile") || "null");
@@ -2277,7 +2272,7 @@
     // ==========================================
     // 6. IN-APP INTERACTIVE MAP & DELIVERY-STYLE ROUTE PREVIEW
     // ==========================================
-    function initLeafletMap(lat, lng) {
+    function initLeafletMap(lat, lng) { if (typeof L === "undefined") return;
       if (typeof L === "undefined") return;
       if (!leafletMap) {
         leafletMap = L.map("inAppLeafletMap").setView([lat, lng], 14);
@@ -2470,13 +2465,13 @@
     // ==========================================
     // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v12.8 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.1 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
       if (!userProfile || window.places.length === 0) return null;
       return window.places.find(p =>
-        (userProfile.myPlaceId && p.id === userProfile.myPlaceId) ||
+        (userProfile.myPlaceId && p.id === userProfile.myPlaceId) || (userProfile.uid && p.ownerUid && p.ownerUid === userProfile.uid) ||
         (userProfile.phone && p.ownerPhone && p.ownerPhone === userProfile.phone)
       ) || null;
     }
@@ -2559,6 +2554,7 @@
     };
 
     window.completeRegistration = () => {
+      if (!window.currentUser) return alert("دوس الأول على زرار الدخول بحساب جوجل، وبعدين كمّل بياناتك.");
       const name = document.getElementById("persName").value.trim();
       const age = document.getElementById("persAge").value.trim();
       const area = document.getElementById("persArea").value.trim() || "موقعي الحالي";
@@ -2568,6 +2564,8 @@
 
       userProfile = {
         type: "personal",
+        uid: window.currentUser.uid,
+        email: window.currentUser.email || "",
         name,
         age,
         area,
@@ -2585,22 +2583,51 @@
     window.loginWithGoogleFirebase = async () => {
       try {
         const result = await signInWithPopup(auth, googleProvider);
+        const old = userProfile || {};
         userProfile = {
           type: "personal",
-          name: result.user.displayName || result.user.email,
-          age: "غير محدد",
-          area: document.getElementById("currentRegionLabel").textContent || "موقعي الحالي",
-          phone: result.user.email,
-          photo: result.user.photoURL || ""
+          uid: result.user.uid,
+          email: result.user.email || "",
+          name: old.name || result.user.displayName || result.user.email,
+          age: old.age || "غير محدد",
+          area: old.area || document.getElementById("currentRegionLabel").textContent || "موقعي الحالي",
+          phone: (old.phone && !String(old.phone).includes("@")) ? old.phone : "",
+          photo: old.photo || result.user.photoURL || "",
+          myPlaceId: old.myPlaceId, pendingPlaceId: old.pendingPlaceId
         };
         localStorage.setItem("hayatak_profile", JSON.stringify(userProfile));
         applyUserProfileToUI();
+        if (!userProfile.phone) {
+          document.getElementById("persName").value = userProfile.name || "";
+          alert("✅ دخلت بحساب جوجل. اكتب رقم موبايلك وعمرك ودوس إكمال عشان حسابك يبقى جاهز.");
+          return;
+        }
         document.getElementById("authScreen").style.display = "none";
         window.switchMode("buyer");
       } catch (err) {
-        alert("تأكد من تفعيل Google Sign-In في لوحة Firebase، أو سجل بالبيانات أعلاه مباشرة.");
+        alert("الدخول بجوجل ما كملش (" + (err.code || err.message) + "). اتأكد إن Google مفعّلة في Firebase Authentication وإن نطاق الموقع مضاف.");
       }
     };
+
+    onAuthStateChanged(auth, async (user) => {
+      window.currentUser = user; window.myRole = null;
+      if (user) {
+        try {
+          const roleSnap = await getDoc(doc(db, "roles", (user.email || "").toLowerCase()));
+          if (roleSnap.exists()) window.myRole = roleSnap.data().role || null;
+        } catch(e) {}
+        isOwnerDeviceVerified = window.myRole === "owner";
+        isManagerDeviceVerified = window.myRole === "manager";
+        document.getElementById("ownerQuickCrown").classList.toggle("unlocked", isOwnerDeviceVerified);
+        document.getElementById("managerQuickBadge").classList.toggle("unlocked", isManagerDeviceVerified);
+        if (userProfile) { userProfile.uid = user.uid; userProfile.email = user.email || ""; localStorage.setItem("hayatak_profile", JSON.stringify(userProfile)); }
+        const mine = getMyOwnedPlace();
+        if (mine && !mine.ownerUid) { try { await updateDoc(doc(db, "places", mine.id), { ownerUid: user.uid, ownerEmail: user.email || "" }); } catch(e) {} }
+      } else {
+        isOwnerDeviceVerified = false; isManagerDeviceVerified = false;
+      }
+      if (window.startPendingListener) window.startPendingListener();
+    });
 
     function applyUserProfileToUI() {
       if (!userProfile) return;
@@ -2623,23 +2650,20 @@
     };
 
     window.deleteMyProfile = async () => {
-      if (!userProfile) return;
-      if (!confirm("هتمسح ملفك الشخصي ونشاطك التجاري وإعلاناتك نهائياً. متأكد؟")) return;
-      if (!confirm("آخر تأكيد: الحذف نهائي ومش هيرجع. أكمل؟")) return;
-      try {
-        const m = getMyOwnedPlace(); if (m) await deletePlaceEverywhere(m);
-        const pend = getMyPendingPlace(); if (pend) await deleteDoc(doc(db, "pending_places", pend.id));
-        for (const it of (window.marketItems || []).filter(i => i.sellerPhone === userProfile.phone)) { try { await deleteDoc(doc(db, "market_items", it.id)); } catch(e) {} }
-      } catch(e) { alert("❌ حصلت مشكلة: " + (e.message || e)); return; }
-      localStorage.removeItem("hayatak_profile");
-      localStorage.removeItem("hayatak_cloud_mirror_v12");
-      userProfile = null;
-      document.getElementById("myUserModal").style.display = "none";
-      document.getElementById("authScreen").style.display = "flex";
+      if(!userProfile) return;
+      if(!confirm("هتمسح ملفك الشخصي ونشاطك وإعلاناتك نهائياً. متأكد؟")) return;
+      if(!confirm("آخر تأكيد: الحذف نهائي ومش هيرجع. أكمل؟")) return;
+      try{ const m=getMyOwnedPlace(); if(m) await deletePlaceEverywhere(m);
+        const pend=getMyPendingPlace(); if(pend) await deleteDoc(doc(db,"pending_places",pend.id));
+        for(const it of (window.marketItems||[]).filter(i=>i.sellerPhone===userProfile.phone)){ try{ await deleteDoc(doc(db,"market_items",it.id)); }catch(e){} }
+      }catch(e){ alert("❌ "+(e.message||e)); return; }
+      localStorage.removeItem("hayatak_profile"); userProfile=null;
+      document.getElementById("myUserModal").style.display="none";
+      document.getElementById("authScreen").style.display="flex";
       alert("🗑️ تم حذف ملفك ونشاطك نهائياً.");
     };
-
-    window.logoutUser = () => {
+    window.logoutUser = async () => {
+      try { await signOut(auth); } catch(e) {}
       localStorage.removeItem("hayatak_profile");
       userProfile = null;
       document.getElementById("authScreen").style.display = "flex";
@@ -2799,6 +2823,9 @@
 
     window.registerMyOwnBusiness = async () => {
       if (!userProfile) return alert("يرجى تسجيل الدخول أولاً");
+      if (!window.currentUser) return alert("سجل دخول بحساب جوجل الأول عشان طلبك يتربط بحسابك.");
+      if (getMyOwnedPlace()) return alert("انت عندك نشاط مسجل فعلاً، عدّل عليه من لوحتك بدل ما تسجل تاني.");
+      if (getMyPendingPlace()) return alert("طلبك لسه مستني موافقة الإدارة، ما تسجلش تاني.");
       const cfg = ROLE_CONFIGS[selectedProviderRole] || ROLE_CONFIGS.shop;
       const name = document.getElementById("newBizName").value.trim();
       const category = cfg.showCat ? document.getElementById("newBizCategory").value : cfg.fixedCat;
@@ -2832,6 +2859,8 @@
         area,
         phone,
         ownerPhone: userProfile.phone,
+        ownerUid: window.currentUser.uid,
+        ownerEmail: window.currentUser.email || "",
         ownerName: userProfile.name,
         lat,
         lng,
@@ -2896,6 +2925,7 @@
 
         document.getElementById("myShopOfferInput").value = myShop.dailyOffer || "";
         const phInp=document.getElementById("myShopPhoneInput"); if(phInp&&document.activeElement!==phInp) phInp.value=myShop.phone||"";
+        [["myShopNameInput",myShop.name],["myShopSpecInput",myShop.specialty],["myShopAreaInput",myShop.area]].forEach(([id,v])=>{const el=document.getElementById(id); if(el&&document.activeElement!==el) el.value=v||"";});
         document.getElementById("currentOfferPreview").innerHTML = myShop.dailyOffer
           ? `<div class="offer-banner-card" style="display:flex; justify-content:space-between; align-items:center;"><span>🔥 العرض الحالي: ${myShop.dailyOffer}</span><button onclick="removeMyShopOffer()" style="background:#dc2626; color:white; border:none; padding:3px 8px; border-radius:8px; font-size:0.72rem; cursor:pointer;">حذف</button></div>`
           : `<span style="font-size:0.76rem; color:var(--muted);">لا يوجد عرض نشط حالياً.</span>`;
@@ -2928,8 +2958,9 @@
     };
 
     window.saveMyShopPhone=async()=>{try{const m=getMyOwnedPlace();if(!m)return alert("مش لاقي محلك مربوط بحسابك.");const phone=document.getElementById("myShopPhoneInput").value.trim().replace(/[\s-]/g,"");if(!/^\+?\d{10,15}$/.test(phone))return alert("اكتب رقم صحيح مثال 01012345678");await updateDoc(doc(db,"places",m.id),{phone:phone,lastSeen:Date.now()});alert("✅ تم تحديث رقم المحل: "+phone);}catch(e){alert("❌ الرقم ما اتحفظش: "+(e.message||e));}};
-    window.deleteMyShop=async()=>{try{const m=getMyOwnedPlace();if(!m)return alert("مش لاقي محلك.");if(!confirm("متأكد تمسح نشاطك نهائياً؟ مش هيرجع تاني."))return;await deletePlaceEverywhere(m);if(userProfile){delete userProfile.myPlaceId;delete userProfile.pendingPlaceId;localStorage.setItem("hayatak_profile",JSON.stringify(userProfile));}alert("🗑️ تم حذف النشاط نهائياً ومش هيظهر تاني.");window.renderSellerDashboard();window.renderPlaces();}catch(e){alert("❌ ما اتمسحش: "+(e.message||e));}};
+    window.deleteMyShop=async()=>{try{const m=getMyOwnedPlace();if(!m)return alert("مش لاقي محلك.");if(!confirm("متأكد تمسح نشاطك نهائياً؟ مش هيرجع تاني."))return;await deletePlaceEverywhere(m);if(userProfile){delete userProfile.myPlaceId;delete userProfile.pendingPlaceId;localStorage.setItem("hayatak_profile",JSON.stringify(userProfile));}alert("🗑️ تم حذف النشاط نهائياً.");window.renderSellerDashboard();window.renderPlaces();}catch(e){alert("❌ ما اتمسحش: "+(e.message||e));}};
     window.cancelMyPendingRequest=async()=>{try{const p=getMyPendingPlace();if(!p)return;if(!confirm("تلغي طلب التسجيل؟"))return;await deleteDoc(doc(db,"pending_places",p.id));if(userProfile){delete userProfile.pendingPlaceId;localStorage.setItem("hayatak_profile",JSON.stringify(userProfile));}alert("تم إلغاء الطلب.");window.switchMode("seller");}catch(e){alert("❌ "+(e.message||e));}};
+    window.saveMyShopInfo=async()=>{try{const m=getMyOwnedPlace();if(!m)return alert("مش لاقي محلك.");const name=document.getElementById("myShopNameInput").value.trim(),specialty=document.getElementById("myShopSpecInput").value.trim(),area=document.getElementById("myShopAreaInput").value.trim();if(!name||!specialty)return alert("الاسم والتخصص لازم يتمّلوا.");if(containsProhibitedContent(name+" "+specialty))return alert("⚠️ محتوى مخالف.");await updateDoc(doc(db,"places",m.id),{name,specialty,area,address:area,lastSeen:Date.now()});alert("✅ تم حفظ بيانات نشاطك.");}catch(e){alert("❌ ما اتحفظش: "+(e.message||e));}};
     window.updateMyShopGps = () => {
       const myShop = getMyOwnedPlace();
       if (!myShop) return;
@@ -2993,7 +3024,7 @@
     ];
 
     onSnapshot(collection(db, "places"), async (snapshot) => {
-      if (snapshot.empty) { isInitialLoad = false; window.places = []; window.renderPlaces(); return; }
+      if (snapshot.empty) { isInitialLoad=false; window.places=[]; window.renderPlaces(); return; }
       const updatedPlaces = [];
       snapshot.docChanges().forEach((change) => {
         const data = { id: change.doc.id, ...change.doc.data() };
@@ -3023,24 +3054,30 @@
       window.deletedPlaceIds = new Set(snapshot.docs.map(d => d.id));
       const before = window.places.length;
       window.places = window.places.filter(p => !window.deletedPlaceIds.has(p.id));
-      if (window.places.length !== before) { window.renderPlaces(); if (document.getElementById("sellerView").style.display === "block") window.renderSellerDashboard(); }
+      if (window.places.length !== before && window.renderPlaces) window.renderPlaces();
     });
-
-    onSnapshot(collection(db, "pending_places"), (snapshot) => {
+    let pendingUnsub = null;
+    window.startPendingListener = () => {
+      if (pendingUnsub) { pendingUnsub(); pendingUnsub = null; }
+      if (!window.currentUser) { window.pendingPlaces = []; return; }
+      const ref = (window.myRole === "owner" || window.myRole === "manager")
+        ? collection(db, "pending_places")
+        : fbQ(collection(db, "pending_places"), fbW("ownerUid", "==", window.currentUser.uid));
+      pendingUnsub = onSnapshot(ref, (snapshot) => {
       const list = [];
       snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
       window.pendingPlaces = list.sort((a,b)=>(b.createdAtMs||0)-(a.createdAtMs||0));
       if (document.getElementById("sellerView").style.display === "block") window.renderSellerDashboard();
       if (document.getElementById("adminView").style.display === "block") window.renderAdminPanel();
       if (document.getElementById("managerView").style.display === "block") window.renderManagerPanel();
-    });
+      });
+    };
+    window.startPendingListener();
 
     onSnapshot(doc(db, "settings", "global"), (docSnap) => {
       if (docSnap.exists()) {
         const data = docSnap.data();
         if (data.adText) document.getElementById("dealText").textContent = data.adText;
-        if (data.ownerPin) activeOwnerPin = String(data.ownerPin);
-        if (data.managerPin) activeManagerPin = String(data.managerPin);
         if (typeof data.showAd === "boolean") {
           document.getElementById("dealsBarContainer").style.display = data.showAd ? "flex" : "none";
           document.getElementById("toggleAdVisibility").checked = data.showAd;
@@ -3169,6 +3206,7 @@
     };
 
     window.publishMarketListing = async () => {
+      if (!window.currentUser) return alert("سجل دخول بحساب جوجل الأول.");
       const title = document.getElementById("mktItemTitle").value.trim();
       const category = document.getElementById("mktItemCategory").value;
       const condition = document.getElementById("mktItemCondition").value;
@@ -3197,6 +3235,7 @@
         photo: uploadedMarketPhotoBase64 || "",
         sellerName: userProfile ? userProfile.name : "مستخدم حياتك أقرب",
         sellerPhone: userProfile ? userProfile.phone : phone,
+        sellerUid: window.currentUser.uid,
         lat: userCurrentGps?.lat || null,
         lng: userCurrentGps?.lng || null,
         createdAtMs: Date.now()
@@ -3213,6 +3252,8 @@
     };
 
     window.deleteMarketListing = async (itemId) => {
+      const it=(window.marketItems||[]).find(i=>i.id===itemId);
+      if(!isOwnerDeviceVerified && !isManagerDeviceVerified && !(window.currentUser && it && it.sellerUid===window.currentUser.uid)) return alert("⛔ حذف الإعلان بايد صاحبه أو الإدارة بس.");
       if (confirm("هل تريد حذف هذا الإعلان من السوق الشامل؟")) {
         await deleteDoc(doc(db, "market_items", itemId));
       }
@@ -3430,9 +3471,12 @@
 
     window.updateAdBanner = async () => { const newAd = document.getElementById("adminAdInput").value.trim(); if (!newAd) return; await setDoc(doc(db, "settings", "global"), { adText: newAd, showAd: true }, { merge: true }); alert("✅ تم نشر الإعلان!"); };
     window.toggleAdDisplay = async () => { await setDoc(doc(db, "settings", "global"), { showAd: document.getElementById("toggleAdVisibility").checked }, { merge: true }); };
+    const approvingIds = new Set();
     window.approvePendingPlace = async (reqId) => {
+      if (approvingIds.has(reqId)) return; approvingIds.add(reqId);
       const req = window.pendingPlaces.find(x => x.id === reqId);
-      if (!req) return;
+      if (!req) { approvingIds.delete(reqId); return; }
+      if (window.places.some(p => p.ownerPhone && p.ownerPhone === req.ownerPhone)) { await deleteDoc(doc(db,"pending_places",reqId)); approvingIds.delete(reqId); return alert("النشاط ده منشور فعلاً، شلت الطلب المكرر."); }
       await addDoc(collection(db, "places"), {
         providerRole: req.providerRole || "shop",
         roleBadge: req.roleBadge || "",
@@ -3446,6 +3490,8 @@
         address: req.area || "موقعي",
         phone: req.phone,
         ownerPhone: req.ownerPhone || req.phone,
+        ownerUid: req.ownerUid || "",
+        ownerEmail: req.ownerEmail || "",
         ownerName: req.ownerName || "",
         lat: req.lat || 28.9225,
         lng: req.lng || 30.9869,
@@ -3460,17 +3506,11 @@
         chats: [{ sender: req.name, text: `أهلاً بك مع ${req.name}!` }]
       });
       await deleteDoc(doc(db, "pending_places", reqId));
-      alert(`🎉 تم نشر (${req.name}) على الخريطة والتطبيق!`);
+      approvingIds.delete(reqId); alert(`🎉 تم نشر (${req.name}) على الخريطة والتطبيق!`);
     };
-    window.rejectPendingPlace = async (reqId) => { if (!isOwnerDeviceVerified && !isManagerDeviceVerified) return alert("⛔ دي صلاحية المالك أو المدير."); await deleteDoc(doc(db, "pending_places", reqId)); };
+    window.rejectPendingPlace = async (reqId) => { if(!isOwnerDeviceVerified && !isManagerDeviceVerified) return alert("⛔ دي صلاحية المالك أو المدير."); await deleteDoc(doc(db, "pending_places", reqId)); };
     window.togglePlaceVip = async (placeId, newVipState) => { await updateDoc(doc(db, "places", placeId), { isVip: newVipState }); };
-    window.deleteActivePlace = async (placeId) => {
-      if (!isOwnerDeviceVerified) return alert("⛔ حذف النشاط بايد المالك أو صاحب النشاط بس.");
-      const p = window.places.find(x => x.id === placeId); if (!p) return;
-      if (!confirm(`متأكد تمسح نشاط (${p.name}) نهائياً؟ مش هيرجع تاني.`)) return;
-      try { await deletePlaceEverywhere(p); window.renderAdminPanel(); window.renderPlaces(); alert("🗑️ اتمسح نهائياً ومش هيظهر تاني."); }
-      catch(e) { alert("❌ ما اتمسحش: " + (e.message || e)); }
-    };
+    window.deleteActivePlace = async (placeId) => { if(!isOwnerDeviceVerified) return alert("⛔ حذف النشاط بايد المالك أو صاحب النشاط بس."); const p=window.places.find(x=>x.id===placeId); if(!p)return; if(!confirm(`متأكد تمسح نشاط (${p.name}) نهائياً؟`))return; try{ await deletePlaceEverywhere(p); window.renderAdminPanel(); window.renderPlaces(); alert("🗑️ اتمسح نهائياً ومش هيظهر تاني."); }catch(e){ alert("❌ ما اتمسحش: "+(e.message||e)); } };
 
     // ==========================================
     // 13. LIVE GOOGLE-MAPS-STYLE SEARCH & WORLDWIDE RENDERING
@@ -3529,7 +3569,9 @@
       }, 300);
     };
 
-    window.clearSearchInput = () => {
+    window.addEventListener("offline",()=>alert("📴 النت فصل، النتائج اللي شايفها ممكن تكون قديمة."));
+    window.addEventListener("online",()=>{ if(window.renderPlaces) window.renderPlaces(); });
+    window.clearSearchInput = () => { window.osmUnregisteredPlaces = [];
       document.getElementById("searchInput").value = "";
       document.getElementById("searchClearBtn").style.display = "none";
       if (currentBuyerStep === "details" && selectedCategory === "الكل" && !showFavOnly) {
@@ -4018,39 +4060,40 @@
       } else { logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500); }
     };
 
-    window.verifyOwnerPin = () => {
+    window.verifyOwnerPin = async () => {
+      if (window.myRole === "owner") { window.closeModal("pinModal"); return window.switchMode("admin"); }
+      if (window.myRole === "manager") { window.closeModal("pinModal"); return window.switchMode("manager"); }
       const entered = document.getElementById("ownerPinInput").value.trim();
+      if (!window.currentUser) return alert("سجل دخول بحساب جوجل الأول، وبعدين اكتب الرقم السري.");
       if (entered === activeOwnerPin) {
-        isOwnerDeviceVerified = true;
-        localStorage.setItem("hayatak_owner_verified", "true");
-        document.getElementById("ownerQuickCrown").classList.add("unlocked");
-        window.closeModal("pinModal");
-        window.switchMode("admin");
+        try {
+          const email = (window.currentUser.email || "").toLowerCase();
+          await setDoc(doc(db, "roles", "_claimed"), { ownerEmail: email, claimedAt: Date.now() });
+          await setDoc(doc(db, "roles", email), { role: "owner", uid: window.currentUser.uid });
+          window.myRole = "owner"; isOwnerDeviceVerified = true;
+          document.getElementById("ownerQuickCrown").classList.add("unlocked");
+          if (window.startPendingListener) window.startPendingListener();
+          window.closeModal("pinModal");
+          alert("👑 حساب جوجل بتاعك بقى هو حساب المالك رسمياً.");
+          window.switchMode("admin");
+        } catch(e) { alert("حساب المالك مربوط بحساب جوجل تاني خلاص، أو القواعد مقفولة. (" + (e.code || e.message) + ")"); }
       } else if (entered === activeManagerPin) {
-        isManagerDeviceVerified = true;
-        localStorage.setItem("hayatak_manager_verified", "true");
-        document.getElementById("managerQuickBadge").classList.add("unlocked");
-        window.closeModal("pinModal");
-        window.switchMode("manager");
+        alert("صلاحية المدير بقت بتتاخد من المالك: خليه يضيف إيميل جوجل بتاعك من لوحة المالك.");
       } else alert("❌ الرقم السري غير صحيح!");
     };
 
     window.changeOwnerPinCloud = async () => {
-      const newPin = document.getElementById("newOwnerPinInput").value.trim();
-      if (newPin.length < 4) return alert("يرجى إدخال رقم سري لا يقل عن 4 أرقام");
-      activeOwnerPin = newPin;
-      await setDoc(doc(db, "settings", "global"), { ownerPin: newPin }, { merge: true });
-      document.getElementById("newOwnerPinInput").value = "";
-      alert("✅ تم تحديث الرقم السري الخاص بالمالك بنجاح!");
+      alert("الرقم السري ما بقاش هو الحماية، حساب جوجل بتاعك هو المفتاح. ما تشاركش حسابك مع حد.");
     };
 
     window.changeManagerPinCloud = async () => {
-      const newPin = document.getElementById("newManagerPinInput").value.trim();
-      if (newPin.length < 4) return alert("يرجى إدخال كود مدير لا يقل عن 4 أرقام");
-      activeManagerPin = newPin;
-      await setDoc(doc(db, "settings", "global"), { managerPin: newPin }, { merge: true });
-      document.getElementById("newManagerPinInput").value = "";
-      alert("✅ تم حفظ وتحديث كود صلاحية المدير بنجاح!");
+      const email = document.getElementById("newManagerPinInput").value.trim().toLowerCase();
+      if (!email.includes("@")) return alert("اكتب إيميل جوجل بتاع المدير.");
+      try {
+        await setDoc(doc(db, "roles", email), { role: "manager", grantedBy: window.currentUser ? window.currentUser.email : "", grantedAt: Date.now() });
+        document.getElementById("newManagerPinInput").value = "";
+        alert("✅ " + email + " بقى مدير. يخليه يسجل دخول بجوجل ويضغط 5 مرات على اسم التطبيق.");
+      } catch(e) { alert("❌ ما اتحفظش: " + (e.code || e.message)); }
     };
 
     window.lockOwnerSession = () => { isOwnerDeviceVerified = false; localStorage.removeItem("hayatak_owner_verified"); document.getElementById("ownerQuickCrown").classList.remove("unlocked"); window.switchMode("buyer"); alert("🔒 تم قفل جلسة المالك."); };
@@ -4087,11 +4130,14 @@
     };
 
     window.ratePlace = async (id, stars) => {
+      if (!window.currentUser) return alert("سجل دخول بحساب جوجل عشان تقيّم.");
+      const rated=JSON.parse(localStorage.getItem("hayatak_rated")||"[]");
+      if(rated.includes(id)) return alert("انت قيّمت المكان ده قبل كده ⭐");
       const p = window.places.find(x => x.id === id);
       if (!p) return;
       const oldScore = Number(p.ratingScore || 5.0), oldCount = Number(p.ratingCount || 1), newCount = oldCount + 1;
       await updateDoc(doc(db, "places", id), { ratingScore: ((oldScore * oldCount) + stars) / newCount, ratingCount: newCount });
-      alert(`⭐ شكراً لتقييمك (${stars} نجوم)!`);
+      rated.push(id); localStorage.setItem("hayatak_rated",JSON.stringify(rated)); alert(`⭐ شكراً لتقييمك (${stars} نجوم)!`);
       window.closeModal("profileModal");
     };
 
@@ -4121,17 +4167,20 @@
       if (!text || !activeChatPlaceId) return;
       if (containsProhibitedContent(text)) return alert("⚠️ الرسالة تحتوي على كلمات غير مسموح بها.");
       input.value = "";
-      if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();const msg={sender:userProfile?userProfile.name:"مستخدم",senderPhone:userProfile?userProfile.phone:"",text,ts:Date.now()};const pl=window.places.find(x=>x.id===activeChatPlaceId);if(pl){pl.chats=[...(pl.chats||[]),msg];window.renderChatMessages();}await updateDoc(doc(db,"places",activeChatPlaceId),{chats:arrayUnion(msg)});
+      if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();if(!window.currentUser) return alert("سجل دخول بحساب جوجل عشان تبعت رسالة."); const msg={sender:userProfile?userProfile.name:"مستخدم",senderPhone:userProfile?userProfile.phone:"",senderUid:window.currentUser.uid,text,ts:Date.now()};const pl=window.places.find(x=>x.id===activeChatPlaceId);if(pl){pl.chats=[...(pl.chats||[]),msg];window.renderChatMessages();}await updateDoc(doc(db,"places",activeChatPlaceId),{chats:arrayUnion(msg)});
     };
 
     window.openSosModal = () => { document.getElementById("sosModal").style.display = "flex"; };
+    let lastSosAt=0;
     window.sendSosAlert = async () => {
+      if (!window.currentUser) return alert("سجل دخول بحساب جوجل الأول.");
+      if (Date.now()-lastSosAt < 60000) return alert("استنى دقيقة قبل ما تبعت نداء تاني.");
       const txt = document.getElementById("sosText").value.trim();
       if (!txt) return;
       if (containsProhibitedContent(txt)) return alert("⚠️ النص يحتوي على كلمات غير مسموح بها.");
       document.getElementById("sosText").value = "";
       window.closeModal("sosModal");
-      await addDoc(collection(db, "sos_alerts"), { sender: userProfile ? userProfile.name : "مستخدم", text: txt, createdAt: serverTimestamp() });
+      lastSosAt=Date.now(); await addDoc(collection(db, "sos_alerts"), { senderUid: window.currentUser.uid, sender: userProfile ? userProfile.name : "مستخدم", text: txt, createdAt: serverTimestamp() });
     };
 
     window.closeModal = (id) => { document.getElementById(id).style.display = "none"; };
