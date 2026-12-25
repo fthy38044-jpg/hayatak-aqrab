@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حياتك أقرب" />
-  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v12.2</title>
+  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v12.5</title>
   <meta name="description" content="حياتك أقرب (Hayatak Aqrab) - دليلك الذكي العالمي للوصول لأقرب البقالات والمستشفيات ومعامل التحاليل والأطباء والصنايعية والخدمات الحكومية والبنوك والمواصلات والكليات والمدارس والمولات حولك لحظياً." />
   <meta name="keywords" content="حياتك اقرب, حياتك أقرب, hayatak-aqrab, hayatak aqrab, دليل خدمات, بقالة, مستشفيات, معامل تحاليل, صيدليات, كليات, مدارس, مولات, كافيهات, سجل مدني, شهر عقاري, بنوك, مصر, عالمي" />
   <meta name="robots" content="index, follow" />
@@ -281,7 +281,7 @@
     }
     .user-chip img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
     .owner-crown-badge {
-      display: none;
+      display: inline-block;
       background: #f59e0b;
       color: #0f172a;
       border: none;
@@ -960,7 +960,7 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v12.2 🌍</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v12.5 🌍</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="تحديث موقعي الجغرافي وجلب الأماكن القريبة حول العالم">
           🌍 <span id="currentRegionLabel">تحديد موقعي</span>
@@ -1261,7 +1261,7 @@
         <div style="font-size:2.8rem; margin-bottom:8px;">⏳</div>
         <h3 style="color:#92400e;">طلب تسجيل نشاطك قيد المراجعة</h3>
         <p id="pendingBizSummary" style="font-size:0.86rem; color:#78350f; margin:8px 0 12px;"></p>
-        <p style="font-size:0.78rem; color:var(--muted);">سيتم تفعيل لوحة إدارة السلع والعروض الخاصة بنشاطك فور اعتماد الإدارة.</p>
+        <p style="font-size:0.78rem; color:var(--muted);">سيتم تفعيل لوحة إدارة السلع والعروض الخاصة بنشاطك فور اعتماد الإدارة.</p><button class="btn btn-reject" style="padding:10px 18px; margin-top:12px;" onclick="cancelMyPendingRequest()">🗑️ إلغاء طلب التسجيل</button>
       </div>
     </div>
 
@@ -1302,6 +1302,16 @@
         <div id="myProductsList" style="margin-top:12px;"></div>
       </div>
 
+      <div class="dash-card">
+        <h4>📞 رقم موبايل المحل / الشغل</h4>
+        <p style="font-size:0.78rem; color:var(--muted); margin-top:4px;">ده الرقم اللي الزباين بيتصلوا ويبعتوا واتساب عليه.</p>
+        <div class="input-group">
+          <input type="tel" id="myShopPhoneInput" dir="ltr" placeholder="010xxxxxxxx">
+          <button class="btn btn-call" style="padding:10px 16px;" onclick="saveMyShopPhone()">💾 حفظ الرقم</button>
+        </div>
+        <button class="btn btn-reject" style="width:100%; padding:11px; margin-top:14px;" onclick="deleteMyShop()">🗑️ حذف المحل نهائياً</button>
+      </div>
+
       <!-- Direct Customer Messages -->
       <div class="dash-card">
         <h4>💬 رسايل وطلبات العملاء المباشرة</h4>
@@ -1321,9 +1331,9 @@
         <button class="btn btn-reject" style="flex:none; padding:6px 12px;" onclick="switchMode('buyer')">العودة للتطبيق</button>
       </div>
       <div class="stats-grid">
-        <div class="stat-box"><div class="stat-num" id="statActivePlaces">0</div><div class="stat-label">محل مسجل</div></div>
-        <div class="stat-box"><div class="stat-num" id="statPendingCount">0</div><div class="stat-label">بانتظار الموافقة</div></div>
-        <div class="stat-box"><div class="stat-num" id="statVipCount">0</div><div class="stat-label">مشترك VIP 💰</div></div>
+        <div class="stat-box" style="cursor:pointer" onclick="adminShowPlaces(false)"><div class="stat-num" id="statActivePlaces">0</div><div class="stat-label">محل مسجل</div></div>
+        <div class="stat-box" style="cursor:pointer" onclick="adminShowPending()"><div class="stat-num" id="statPendingCount">0</div><div class="stat-label">بانتظار الموافقة</div></div>
+        <div class="stat-box" style="cursor:pointer" onclick="adminShowPlaces(true)"><div class="stat-num" id="statVipCount">0</div><div class="stat-label">مشترك VIP 💰</div></div>
       </div>
     </div>
 
@@ -2448,7 +2458,7 @@
     // ==========================================
     // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v12.2 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v12.5 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
@@ -2856,6 +2866,7 @@
         btn.textContent = myShop.isOpen ? "🟢 حالتك الآن: مفتوح ومتاح للطلبات (اضغط للإغلاق)" : "🔴 حالتك الآن: مغلق حالياً (اضغط للفتح)";
 
         document.getElementById("myShopOfferInput").value = myShop.dailyOffer || "";
+        const phInp=document.getElementById("myShopPhoneInput"); if(phInp && document.activeElement!==phInp) phInp.value=myShop.phone||"";
         document.getElementById("currentOfferPreview").innerHTML = myShop.dailyOffer
           ? `<div class="offer-banner-card" style="display:flex; justify-content:space-between; align-items:center;"><span>🔥 العرض الحالي: ${myShop.dailyOffer}</span><button onclick="removeMyShopOffer()" style="background:#dc2626; color:white; border:none; padding:3px 8px; border-radius:8px; font-size:0.72rem; cursor:pointer;">حذف</button></div>`
           : `<span style="font-size:0.76rem; color:var(--muted);">لا يوجد عرض نشط حالياً.</span>`;
@@ -2887,6 +2898,30 @@
       if (myShop) await updateDoc(doc(db, "places", myShop.id), { isOpen: !myShop.isOpen, lastSeen: Date.now() });
     };
 
+    window.saveMyShopPhone = async () => {
+      const myShop = getMyOwnedPlace(); if (!myShop) return;
+      const phone = document.getElementById("myShopPhoneInput").value.trim().replace(/[\s-]/g,"");
+      if (!/^\+?\d{10,15}$/.test(phone)) return alert("اكتب رقم موبايل صحيح، مثال: 01012345678");
+      await updateDoc(doc(db, "places", myShop.id), { phone, lastSeen: Date.now() });
+      alert("✅ تم تحديث رقم المحل، الزباين هيشوفوا الرقم الجديد على طول");
+    };
+    window.deleteMyShop = async () => {
+      const myShop = getMyOwnedPlace(); if (!myShop) return;
+      if (!confirm("متأكد إنك عايز تمسح \"" + myShop.name + "\" نهائياً؟ مش هيرجع تاني.")) return;
+      if (!confirm("آخر تأكيد: هيتمسح المحل وسلعه ورسايله من التطبيق عند كل الناس. أكمل؟")) return;
+      await deleteDoc(doc(db, "places", myShop.id));
+      if (userProfile) { delete userProfile.myPlaceId; localStorage.setItem("hayatak_profile", JSON.stringify(userProfile)); }
+      alert("🗑️ تم حذف المحل. تقدر تسجل نشاط جديد في أي وقت.");
+      window.renderSellerDashboard();
+    };
+    window.cancelMyPendingRequest = async () => {
+      const p = getMyPendingPlace(); if (!p) return;
+      if (!confirm("تلغي طلب تسجيل \"" + p.name + "\"؟")) return;
+      await deleteDoc(doc(db, "pending_places", p.id));
+      if (userProfile) { delete userProfile.pendingPlaceId; localStorage.setItem("hayatak_profile", JSON.stringify(userProfile)); }
+      alert("تم إلغاء الطلب، تقدر تسجل من جديد بالبيانات الصح.");
+      window.renderSellerDashboard();
+    };
     window.updateMyShopGps = () => {
       const myShop = getMyOwnedPlace();
       if (!myShop) return;
@@ -2963,7 +2998,10 @@
           if (oldPlace) {
             if (data.chats && oldPlace.chats && data.chats.length > oldPlace.chats.length) {
               const lastMsg = data.chats[data.chats.length - 1];
-              if (userProfile && lastMsg.sender !== userProfile.name) triggerNotification(`💬 رسالة جديدة في ${data.name}`, `${lastMsg.sender}: ${lastMsg.text}`, data.avatar || "💬", data.id);
+              const mine = userProfile && (data.ownerPhone === userProfile.phone || (userProfile.myPlaceId && data.id === userProfile.myPlaceId));
+              const iChatted = userProfile && (oldPlace.chats || []).some(c => c.senderPhone === userProfile.phone || c.sender === userProfile.name);
+              const fromMe = userProfile && (lastMsg.senderPhone === userProfile.phone || (!lastMsg.senderPhone && lastMsg.sender === userProfile.name));
+              if (userProfile && !fromMe && (mine || iChatted)) triggerNotification(`💬 رسالة جديدة في ${data.name}`, `${lastMsg.sender}: ${lastMsg.text}`, data.avatar || "💬", data.id);
             }
             if (data.isOpen !== oldPlace.isOpen) triggerNotification(data.isOpen ? `🟢 ${data.name} فتح الآن` : `🔴 ${data.name} أغلق الآن`, `الحالة اتحدثت مباشرة`, data.avatar || "🏪", data.id);
           }
@@ -3274,6 +3312,9 @@
     // ==========================================
     // 12. OWNER ADMIN CONTROLS
     // ==========================================
+    let adminVipOnly=false;
+    window.adminShowPending=()=>{document.getElementById("pendingRequestsList").scrollIntoView({behavior:"smooth",block:"start"});};
+    window.adminShowPlaces=(vip)=>{adminVipOnly=vip;window.renderAdminPanel();document.getElementById("adminActivePlacesList").scrollIntoView({behavior:"smooth",block:"start"});};
     window.renderAdminPanel = () => {
       document.getElementById("statActivePlaces").textContent = window.places.length;
       document.getElementById("statPendingCount").textContent = window.pendingPlaces.length;
@@ -3284,7 +3325,7 @@
         ? `<p style="font-size:0.85rem; color:var(--muted); margin-top:8px;">✅ لا توجد طلبات جديدة معلقة حالياً.</p>`
         : window.pendingPlaces.map((req) => `<div class="pending-item"><strong>${req.avatar || "🏪"} ${req.name}</strong> (${req.category})<div style="font-size:0.82rem; color:var(--muted);">${req.specialty} • 📍 ${req.area} • 📞 ${req.phone}</div><div style="font-size:0.75rem; color:#0369a1;">صاحب الطلب: ${req.ownerName || "مستخدم"} (${req.ownerPhone || ""})</div>${req.lat ? `<a href="https://maps.google.com/?q=${req.lat},${req.lng}" target="_blank" style="font-size:0.75rem; color:#0369a1;">🗺️ مراجعة الموقع على الخريطة</a>` : ''}<div class="admin-actions"><button class="btn-approve" onclick="approvePendingPlace('${req.id}')">✔ موافقة ونشر</button><button class="btn-reject" onclick="rejectPendingPlace('${req.id}')">✕ رفض</button></div></div>`).join("");
 
-      document.getElementById("adminActivePlacesList").innerHTML = window.places.map((p) => `
+      document.getElementById("adminActivePlacesList").innerHTML = (adminVipOnly?window.places.filter(p=>p.isVip):window.places).map((p) => `
         <div class="pending-item" style="${p.isBanned ? 'border-color:#dc2626; background:#fef2f2;' : ''}">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
@@ -3894,14 +3935,19 @@
       }
     };
 
+    let sharedAudioCtx = null;
+    document.addEventListener("pointerdown", () => { try { sharedAudioCtx = sharedAudioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume(); } catch(e){} }, { passive: true });
     function playNotificationTone() {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (navigator.vibrate) navigator.vibrate([180, 80, 180]);
+        const ctx = sharedAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === "suspended") ctx.resume();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "sine"; osc.frequency.setValueAtTime(880, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(587.33, ctx.currentTime + 0.18);
         gain.gain.setValueAtTime(0.15, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
         osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.25);
+        const osc2 = ctx.createOscillator(); const gain2 = ctx.createGain(); osc2.type="sine"; osc2.frequency.setValueAtTime(1174.66, ctx.currentTime+0.28); gain2.gain.setValueAtTime(0.15, ctx.currentTime+0.28); gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.55); osc2.connect(gain2); gain2.connect(ctx.destination); osc2.start(ctx.currentTime+0.28); osc2.stop(ctx.currentTime+0.55);
       } catch (e) {}
     }
 
@@ -4049,7 +4095,11 @@
       if (!text || !activeChatPlaceId) return;
       if (containsProhibitedContent(text)) return alert("⚠️ الرسالة تحتوي على كلمات غير مسموح بها.");
       input.value = "";
-      await updateDoc(doc(db, "places", activeChatPlaceId), { chats: arrayUnion({ sender: userProfile ? userProfile.name : "مستخدم", text }) });
+      if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+      const msg = { sender: userProfile ? userProfile.name : "مستخدم", senderPhone: userProfile ? userProfile.phone : "", text, ts: Date.now() };
+      const pl = window.places.find(x => x.id === activeChatPlaceId);
+      if (pl) { pl.chats = [...(pl.chats || []), msg]; window.renderChatMessages(); }
+      await updateDoc(doc(db, "places", activeChatPlaceId), { chats: arrayUnion(msg) });
     };
 
     window.openSosModal = () => { document.getElementById("sosModal").style.display = "flex"; };
