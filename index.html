@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حياتك أقرب" />
-  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.9</title>
+  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v14.2</title>
   <meta name="description" content="حياتك أقرب (Hayatak Aqrab) - دليلك الذكي العالمي للوصول لأقرب البقالات والمستشفيات ومعامل التحاليل والأطباء والصنايعية والخدمات الحكومية والبنوك والمواصلات والكليات والمدارس والمولات حولك لحظياً." />
   <meta name="keywords" content="حياتك اقرب, حياتك أقرب, hayatak-aqrab, hayatak aqrab, دليل خدمات, بقالة, مستشفيات, معامل تحاليل, صيدليات, كليات, مدارس, مولات, كافيهات, سجل مدني, شهر عقاري, بنوك, مصر, عالمي" />
   <meta name="robots" content="index, follow" />
@@ -959,11 +959,12 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.9 🌍</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v14.2 🌍</small></span>
         </div>
-        <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="تحديث موقعي الجغرافي وجلب الأماكن القريبة حول العالم">
+        <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="ارجع لموقعي الحقيقي">
           🌍 <span id="currentRegionLabel">تحديد موقعي</span>
         </button>
+        <button class="area-pill-btn" onclick="browseAnotherCity()" title="تصفح مدينة تانية كأنك فيها" style="flex:none;">🧭 مدينة تانية</button>
       </div>
       <div class="search-box">
         <span>🔍</span>
@@ -1401,6 +1402,14 @@
       <p><strong>الممنوع:</strong> الأنشطة الوهمية والأرقام الغلط والمحتوى المخالف، والإدارة تقدر تحذف أو تحظر أي نشاط مخالف.</p>
       <p><strong>المسؤولية:</strong> التطبيق دليل بيوصلّك بالمكان، والتعامل والاتفاق بينك وبين صاحب النشاط مباشرة.</p>
     </div>
+  </div></div>
+
+  <div class="modal" id="cityPickerModal"><div class="modal-box">
+    <div class="modal-header"><h3>🧭 تصفح أي مدينة في العالم</h3><button class="close-btn" onclick="closeModal('cityPickerModal')">✕</button></div>
+    <p style="font-size:0.85rem; color:var(--muted);">اكتب اسم أي مدينة أو قرية في أي دولة، واختارها من الاقتراحات:</p>
+    <input type="search" id="citySearchInput" placeholder="مثال: الرياض، دبي، لندن، نيويورك، ببا..." style="width:100%; padding:12px; border:1.5px solid #0f766e; border-radius:12px; font-family:inherit; font-size:1rem;" oninput="onCitySearchInput(this.value)">
+    <div id="citySuggestions" style="margin-top:10px;"></div>
+    <button class="btn btn-call" style="width:100%; padding:11px; margin-top:12px;" onclick="closeModal('cityPickerModal'); detectAndLoadNearbyWorld();">📍 ارجع لموقعي الحقيقي</button>
   </div></div>
 
   <!-- MODALS -->
@@ -1939,6 +1948,7 @@
     let userProfile = JSON.parse(localStorage.getItem("hayatak_profile") || "null");
     let favoriteIds = JSON.parse(localStorage.getItem("hayatak_favs") || "[]");
     let userCurrentGps = null;
+    let manualBrowseCity = "";
     let userGpsAt = 0;
     let lastSearchCenter = null;
     let detectedCityOrGov = "";
@@ -2504,6 +2514,7 @@
 
     // Always search around where the user IS NOW (any city/country), never a stale fix
     function refreshLocationIfStale(callback, maxAgeMs = 120000) {
+      if (manualBrowseCity && userCurrentGps) return callback(userCurrentGps);
       if (userCurrentGps && (Date.now() - userGpsAt) < maxAgeMs) return callback(userCurrentGps);
       getPhoneLocation(async (coords) => {
         userCurrentGps = coords; userGpsAt = Date.now();
@@ -2517,6 +2528,7 @@
     // Live tracking: if the user moves to another area, results follow automatically
     if (navigator.geolocation && navigator.geolocation.watchPosition) {
       navigator.geolocation.watchPosition((pos) => {
+        if (manualBrowseCity) return;
         const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
         const movedKm = lastSearchCenter ? calcDistanceKm(lastSearchCenter.lat, lastSearchCenter.lng, coords.lat, coords.lng) : null;
         userCurrentGps = coords; userGpsAt = Date.now();
@@ -2560,7 +2572,45 @@
       return `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
     }
 
+    window.browseAnotherCity = () => {
+      document.getElementById("cityPickerModal").style.display = "flex";
+      const inp = document.getElementById("citySearchInput");
+      inp.value = ""; document.getElementById("citySuggestions").innerHTML = "";
+      setTimeout(() => inp.focus(), 150);
+    };
+    let citySearchTimer = null;
+    window.onCitySearchInput = (val) => {
+      clearTimeout(citySearchTimer);
+      const box = document.getElementById("citySuggestions");
+      if (!val || val.trim().length < 2) { box.innerHTML = ""; return; }
+      box.innerHTML = `<p style="font-size:0.85rem; color:var(--muted);">جاري البحث في مدن العالم...</p>`;
+      citySearchTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=6&accept-language=ar&q=${encodeURIComponent(val.trim())}`);
+          const data = await res.json();
+          if (!data || !data.length) { box.innerHTML = `<p style="font-size:0.85rem; color:#dc2626;">ما لقيناش مدينة بالاسم ده، جرب تكتب معاها الدولة.</p>`; return; }
+          window._cityResults = data;
+          box.innerHTML = data.map((d, i) => `<button type="button" onclick="pickBrowseCity(${i})" style="display:block; width:100%; text-align:right; padding:11px; margin-bottom:7px; border:1.5px solid #cbd5e1; border-radius:12px; background:#f8fafc; font-family:inherit; font-size:0.88rem; font-weight:700; cursor:pointer;">📍 ${d.display_name}</button>`).join("");
+        } catch (e) { box.innerHTML = `<p style="font-size:0.85rem; color:#dc2626;">مشكلة في الاتصال، جرب تاني.</p>`; }
+      }, 450);
+    };
+    window.pickBrowseCity = async (i) => {
+      const d = (window._cityResults || [])[i]; if (!d) return;
+      const cityName = d.display_name.split(",")[0].trim();
+      const coords = { lat: parseFloat(d.lat), lng: parseFloat(d.lon) };
+      manualBrowseCity = cityName;
+      userCurrentGps = coords; userGpsAt = Date.now(); lastSearchCenter = coords;
+      initLeafletMap(coords.lat, coords.lng);
+      const lbl = document.getElementById("currentRegionLabel");
+      if (lbl) lbl.textContent = "🧭 " + cityName + " (تصفح)";
+      closeModal("cityPickerModal");
+      alert(`🧭 بتتصفح دلوقتي كأنك في ${cityName}.\nالمسافات والنتائج محسوبة من هناك.\nعشان ترجع لمكانك الحقيقي دوس على زرار الموقع فوق.`);
+      if (selectedCategory !== "الكل") await fetchPlacesForSubcategoryFast(coords.lat, coords.lng, selectedCategory);
+      else if (document.getElementById("searchInput").value.trim()) await fetchFreeTextWorldwide(coords.lat, coords.lng, document.getElementById("searchInput").value.trim());
+      window.renderPlaces();
+    };
     window.detectAndLoadNearbyWorld = () => {
+      manualBrowseCity = "";
       document.getElementById("currentRegionLabel").textContent = "جاري التحديد...";
       getPhoneLocation(async (coords) => {
         userCurrentGps = coords;
@@ -2587,7 +2637,7 @@
     // ==========================================
     // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.9 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v14.2 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
@@ -3028,6 +3078,7 @@
         return alert("⚠️ عذراً، هذا المحتوى مخالف لسياسة التطبيق ولا يمكن نشره!");
       }
 
+      if (manualBrowseCity && !newBizCoords) return alert("🧭 انت بتتصفح مدينة تانية دلوقتي، دوس زر التقاط موقع نشاطك من الـ GPS عشان يتسجل في مكانه الحقيقي مش في مدينة التصفح.");
       if (!newBizCoords && !userCurrentGps) return alert("📍 دوس الأول على زر تحديد موقع المحل/المهنة عشان يظهر في مكانه الصح.");
       const lat = newBizCoords ? newBizCoords.lat : userCurrentGps.lat;
       const lng = newBizCoords ? newBizCoords.lng : userCurrentGps.lng;
@@ -3970,7 +4021,7 @@
         const offerHtml = p.dailyOffer ? `<div class="offer-banner-card">🔥 ${p.dailyOffer}</div>` : "";
         const safeName = p.name.replace(/'/g, "");
         return `
-          <div class="card ${p.isVip ? 'vip' : ''}" data-dist="${p.distKm ?? 9999}">
+          <div class="card ${p.isVip ? 'vip' : ''}" data-dist="${p.distKm ?? 9999}" data-reg="1">
             <div class="card-top-badges">
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <span class="reg-status-badge is-registered">${p.roleBadge || '✅ مسجل'}</span>
@@ -4018,7 +4069,7 @@
         const safeName = o.name.replace(/'/g, "");
 
         return `
-          <div class="card unregistered-osm" data-dist="${o.distKm ?? 9999}">
+          <div class="card unregistered-osm" data-dist="${o.distKm ?? 9999}" data-reg="0">
             <div class="card-top-badges">
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <span class="reg-status-badge is-unregistered">⚪ غير مسجل</span>
@@ -4045,7 +4096,13 @@
 
       const pc = document.getElementById("placesContainer");
       pc.innerHTML = loadingStrip + (rawQuery ? googleMapsSearchCard(rawQuery) : "") + registeredHtml + osmHtml;
-      if (userCurrentGps && !rawQuery) [...pc.querySelectorAll(".card[data-dist]")].sort((a,b)=>parseFloat(a.dataset.dist)-parseFloat(b.dataset.dist)).forEach(el=>pc.appendChild(el));
+      // أولوية المسجلين عندنا داخل 5 كم، وبعدها الترتيب العادي بالأقرب
+      if (userCurrentGps) [...pc.querySelectorAll(".card[data-dist]")].sort((a, b) => {
+        const da = parseFloat(a.dataset.dist), db = parseFloat(b.dataset.dist);
+        const pa = (a.dataset.reg === "1" && da <= 5) ? 0 : 1;
+        const pb = (b.dataset.reg === "1" && db <= 5) ? 0 : 1;
+        return (pa - pb) || (da - db);
+      }).forEach(el => pc.appendChild(el));
     };
 
     // ==========================================
