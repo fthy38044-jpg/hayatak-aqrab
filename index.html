@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حياتك أقرب" />
-  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.5</title>
+  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.8</title>
   <meta name="description" content="حياتك أقرب (Hayatak Aqrab) - دليلك الذكي العالمي للوصول لأقرب البقالات والمستشفيات ومعامل التحاليل والأطباء والصنايعية والخدمات الحكومية والبنوك والمواصلات والكليات والمدارس والمولات حولك لحظياً." />
   <meta name="keywords" content="حياتك اقرب, حياتك أقرب, hayatak-aqrab, hayatak aqrab, دليل خدمات, بقالة, مستشفيات, معامل تحاليل, صيدليات, كليات, مدارس, مولات, كافيهات, سجل مدني, شهر عقاري, بنوك, مصر, عالمي" />
   <meta name="robots" content="index, follow" />
@@ -953,14 +953,13 @@
         <div style="display:flex; gap:5px; align-items:center;">
           <button class="share-app-pill" onclick="openShareAppModal()">📲 مشاركة التطبيق</button>
           <button class="owner-crown-badge" id="ownerQuickCrown" onclick="switchMode('admin')">👑 المالك</button>
-          <button class="owner-crown-badge" id="managerQuickBadge" style="background:#38bdf8; color:#0f172a;" onclick="switchMode('manager')">🛡️ المدير</button>
           <button class="notif-perm-btn" id="enablePushBtn" onclick="requestSystemNotifications()">🔔</button>
         </div>
       </div>
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.5 🌍</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.8 🌍</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="تحديث موقعي الجغرافي وجلب الأماكن القريبة حول العالم">
           🌍 <span id="currentRegionLabel">تحديد موقعي</span>
@@ -1221,6 +1220,14 @@
             <div style="font-size:1.5rem;">🔧</div>
             <div style="font-size:0.85rem; font-weight:800; color:#0f172a;">صنايعي / فني</div>
           </button>
+          <button type="button" id="roleBtn_teacher" onclick="selectProviderRole('teacher')" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:11px 8px; font-family:inherit; cursor:pointer; text-align:center;">
+            <div style="font-size:1.5rem;">👨‍🏫</div>
+            <div style="font-size:0.85rem; font-weight:800; color:#0f172a;">مدرس / دروس خصوصية</div>
+          </button>
+          <button type="button" id="roleBtn_other" onclick="selectProviderRole('other')" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:11px 8px; font-family:inherit; cursor:pointer; text-align:center;">
+            <div style="font-size:1.5rem;">🧰</div>
+            <div style="font-size:0.85rem; font-weight:800; color:#0f172a;">مهنة / خدمة أخرى</div>
+          </button>
           <button type="button" id="roleBtn_worker" onclick="selectProviderRole('worker')" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:11px 8px; font-family:inherit; cursor:pointer; text-align:center;">
             <div style="font-size:1.5rem;">👷</div>
             <div style="font-size:0.85rem; font-weight:800; color:#0f172a;">عامل / يومية</div>
@@ -1250,7 +1257,8 @@
           <button type="button" class="gps-capture-btn" id="newBizGpsBtn" onclick="captureGpsForNewBiz()">📍 التقاط موقع نشاطي من الـ GPS فوراً</button>
 
           <label>رقم تليفون العمل / الواتساب (بمفتاح الدولة):</label>
-          <input type="tel" id="newBizPhone" placeholder="+2010xxxxxxxx أو 010xxxxxxxx" dir="ltr">
+          <div style="display:flex; gap:8px; margin:8px 0;"><label style="flex:1; font-size:0.8rem; font-weight:700;">🕐 يفتح<input type="time" id="newBizOpenHour" style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:10px;"></label><label style="flex:1; font-size:0.8rem; font-weight:700;">🕐 يقفل<input type="time" id="newBizCloseHour" style="width:100%; padding:9px; border:1.5px solid #cbd5e1; border-radius:10px;"></label></div>
+      <input type="tel" id="newBizPhone" placeholder="+2010xxxxxxxx أو 010xxxxxxxx" dir="ltr">
         </div>
         <button class="btn btn-call" id="btnSubmitProvider" style="width:100%; padding:13px; font-size:0.95rem;" onclick="registerMyOwnBusiness()">✔ تسجيل المحل الآن</button>
       </div>
@@ -1354,23 +1362,15 @@
     </div>
 
     <div class="dash-card">
-      <h4>🏪 إدارة جميع المحلات والسلع والعروض والحظر</h4>
-      <div id="adminActivePlacesList" style="margin-top:10px;"></div>
-    </div>
-
-    <div class="dash-card" style="border: 1.5px solid #38bdf8;">
-      <h4>🛡️ إعدادات صلاحية المدير (المشرف العام)</h4>
-      <p style="font-size:0.78rem; color:var(--muted); margin-top:4px;">المدير يقدر يقبل أو يرفض الطلبات ويراجع السلع وإعلانات السوق (بدون الوصول لإعدادات المالك السرية أو تغيير الرقم السري للمالك).</p>
-      <div class="input-group">
-        <input type="email" id="newManagerPinInput" placeholder="إيميل جوجل بتاع المدير" dir="ltr">
-        <button class="btn btn-call" style="background:#0284c7; padding:10px 14px;" onclick="changeManagerPinCloud()">تعيين مدير</button>
-      </div>
-      <div style="margin-top:8px; font-size:0.76rem; color:#0369a1; font-weight:700;">
-        <button type="button" class="btn btn-call" style="width:100%;padding:10px;margin-bottom:8px;background:#0284c7;" onclick="switchMode('manager')">🛡️ فتح لوحة المدير</button>💡 لفتح لوحة المدير من أي جهاز: اضغط على شعار <strong>«حياتك أقرب»</strong> 5 مرات متتالية واكتب كود المدير.
-      </div>
+      <h4>🚩 بلاغات المستخدمين</h4>
+      <div id="reportsList"><p style="font-size:0.85rem; color:var(--muted);">جاري تحميل البلاغات...</p></div>
     </div>
 
     <div class="dash-card">
+      <h4>🏪 إدارة جميع المحلات والسلع والعروض والحظر</h4>
+      <div id="adminActivePlacesList" style="margin-top:10px;"></div>
+    </div>
+<div class="dash-card">
       <h4>🔐 تأمين حساب المالك</h4>
       <div class="input-group">
         <input type="password" id="newOwnerPinInput" placeholder="اكتب رقم سري جديد إذا أردت تغييره">
@@ -1380,43 +1380,19 @@
     </div>
   </div>
 
-  <!-- MANAGER VIEW (صلاحية المدير - مراجعة الطلبات والإشراف) -->
-  <div class="admin-panel" id="managerView">
-    <div class="admin-header" style="background: linear-gradient(135deg, #0f172a, #0369a1); border-color: #38bdf8;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <h3>🛡️ غرفة إشراف المدير</h3>
-          <p style="font-size:0.8rem; opacity:0.9;">مراجعة وقبول الطلبات، متابعة الأنشطة والسلع، وإدارة إعلانات السوق</p>
-        </div>
-        <button class="btn btn-reject" style="flex:none; padding:6px 12px;" onclick="switchMode('buyer')">العودة للتطبيق</button>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-box"><div class="stat-num" id="mgrStatActivePlaces" style="color:#38bdf8;">0</div><div class="stat-label">نشاط معتمد</div></div>
-        <div class="stat-box"><div class="stat-num" id="mgrStatPendingCount" style="color:#38bdf8;">0</div><div class="stat-label">طلبات معلقة</div></div>
-        <div class="stat-box"><div class="stat-num" id="mgrStatMarketCount" style="color:#38bdf8;">0</div><div class="stat-label">سلع السوق</div></div>
-      </div>
-    </div>
-
-    <div class="dash-card">
-      <h4>⏳ مراجعة طلبات انضمام المحلات والمهن الجديدة</h4>
-      <div id="mgrPendingRequestsList"></div>
-    </div>
-
-    <div class="dash-card">
-      <h4>🏪 الإشراف على المحلات والأنشطة والسلع</h4>
-      <div id="mgrActivePlacesList" style="margin-top:10px;"></div>
-    </div>
-
-    <div class="dash-card">
-      <h4>🏷️ الإشراف على إعلانات السوق الشامل</h4>
-      <div id="mgrMarketItemsList" style="margin-top:10px;"></div>
-    </div>
-
-    <div class="dash-card">
-      <h4>🔐 تأمين جلسة المدير</h4>
-      <button class="btn btn-reject" style="width:100%; padding:10px;" onclick="lockManagerSession()">🔒 قفل جلسة المدير</button>
-    </div>
+  <div style="text-align:center; padding:14px; font-size:0.8rem;">
+    <a href="#" onclick="document.getElementById('privacyModal').style.display='flex'; return false;" style="color:var(--muted); font-weight:700;">🔒 الخصوصية والشروط</a>
   </div>
+  <div class="modal" id="privacyModal"><div class="modal-box">
+    <div class="modal-header"><h3>🔒 الخصوصية والشروط</h3><button class="close-btn" onclick="closeModal('privacyModal')">✕</button></div>
+    <div style="font-size:0.88rem; line-height:1.9;">
+      <p><strong>الموقع:</strong> التطبيق بيستخدم موقعك بس عشان يرتب النتائج من الأقرب ليك، ومش بيتباع ولا بيتنشر.</p>
+      <p><strong>حساب جوجل:</strong> بنستخدمه عشان نعرفك لما تسجل نشاط أو تبلّغ أو تقيّم.</p>
+      <p><strong>البيانات المنشورة:</strong> اسم النشاط ورقمه وعنوانه اللي صاحبه سجلهم بيظهروا لكل المستخدمين.</p>
+      <p><strong>الممنوع:</strong> الأنشطة الوهمية والأرقام الغلط والمحتوى المخالف، والإدارة تقدر تحذف أو تحظر أي نشاط مخالف.</p>
+      <p><strong>المسؤولية:</strong> التطبيق دليل بيوصلّك بالمكان، والتعامل والاتفاق بينك وبين صاحب النشاط مباشرة.</p>
+    </div>
+  </div></div>
 
   <!-- MODALS -->
   <!-- Earth Globe AI Assistant Modal -->
@@ -1497,7 +1473,7 @@
   </div>
 
   <div class="modal" id="notifModal"><div class="modal-box"><div class="modal-header"><h3>🔔 سجل الإشعارات والرسائل الحية</h3><button class="close-btn" onclick="closeModal('notifModal')">✕</button></div><div id="notificationsList"></div></div></div>
-  <div class="modal" id="pinModal"><div class="modal-box"><div class="modal-header"><h3>🔐 دخول الإدارة (المالك / المدير)</h3><button class="close-btn" onclick="closeModal('pinModal')">✕</button></div><p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px; text-align:center;">أدخل الرقم السري الخاص بالمالك أو الرقم السري الخاص بالمدير</p><input type="password" id="ownerPinInput" placeholder="••••••••" style="width:100%; padding:12px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:12px; text-align:center; font-size:1.2rem; letter-spacing:4px;"><button class="btn btn-call" style="width:100%; padding:12px; font-size:0.95rem;" onclick="verifyOwnerPin()">دخول لوحة الإدارة 👑 / 🛡️</button></div></div>
+  <div class="modal" id="pinModal"><div class="modal-box"><div class="modal-header"><h3>🔐 دخول المالك</h3><button class="close-btn" onclick="closeModal('pinModal')">✕</button></div><p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px; text-align:center;">أدخل الرقم السري الخاص بالمالك أو الرقم السري الخاص بالمدير</p><input type="password" id="ownerPinInput" placeholder="••••••••" style="width:100%; padding:12px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:12px; text-align:center; font-size:1.2rem; letter-spacing:4px;"><button class="btn btn-call" style="width:100%; padding:12px; font-size:0.95rem;" onclick="verifyOwnerPin()">دخول لوحة الإدارة 👑 / 🛡️</button></div></div>
   <div class="modal" id="profileModal"><div class="modal-box"><div class="modal-header"><h3 id="modalTitle">الملف الشخصي</h3><button class="close-btn" onclick="closeModal('profileModal')">✕</button></div><div id="profileContent"></div></div></div>
   <div class="modal" id="chatModal"><div class="modal-box"><div class="modal-header"><h3 id="chatWithTitle">💬 مراسلة مباشرة</h3><button class="close-btn" onclick="closeModal('chatModal')">✕</button></div><div class="chat-messages" id="chatMessages"></div><div class="input-group"><input type="text" id="chatInput" placeholder="اكتب طلبك أو رسالتك..." onkeydown="if(event.key==='Enter')sendChatMessage()"><button class="btn btn-call" style="padding:0 16px;" onclick="sendChatMessage()">إرسال</button></div></div></div>
   <div class="modal" id="sosModal"><div class="modal-box"><div class="modal-header"><h3 style="color:var(--danger);">🚨 نداء طوارئ سريع</h3><button class="close-btn" onclick="closeModal('sosModal')">✕</button></div><input type="text" id="sosText" placeholder="مثلاً: محتاج سباك حالاً في شارع المحطة..." style="width:100%; padding:12px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:12px; font-family:inherit;"><button class="sos-btn" style="margin:0; width:100%;" onclick="sendSosAlert()">إرسال النداء أونلاين لكل المتاحين 🚨</button></div></div>
@@ -1735,6 +1711,24 @@
         keywords: ["مدرسه", "مدارس", "حضانه", "ابتدائي", "اعدادي", "ثانوي", "تجريبي", "school"]
       },
       {
+        id: "👨‍🏫 مدرسين ودروس خصوصية",
+        label: "👨‍🏫 مدرسين ودروس خصوصية",
+        icon: "👨‍🏫",
+        osmTagFilter: '["office"="tutoring"]',
+        searchTermsAr: ["مدرس", "دروس خصوصية"],
+        searchTermsEn: ["tutor", "private teacher"],
+        keywords: ["مدرس", "مدرسه", "معلم", "دروس", "خصوصي", "خصوصيه", "سنتر", "رياضيات", "انجليزي", "عربي", "فيزيا", "كيميا", "tutor", "teacher"]
+      },
+      {
+        id: "🧰 مهن وخدمات أخرى",
+        label: "🧰 مهن وخدمات أخرى",
+        icon: "🧰",
+        osmTagFilter: '["office"]',
+        searchTermsAr: ["محامي", "مهندس", "ممرض"],
+        searchTermsEn: ["lawyer", "engineer", "nurse"],
+        keywords: ["محامي", "مهندس", "ممرض", "ممرضه", "سواق", "سائق", "مصور", "محاسب", "مترجم", "مصمم", "مبرمج", "حلاق", "خياط", "lawyer", "engineer", "nurse", "driver"]
+      },
+      {
         id: "🪪 السجل المدني",
         label: "🪪 السجل المدني",
         icon: "🪪",
@@ -1836,8 +1830,7 @@
     ];
 
     const EXTRA_SUBCATS=[
-      {id:"🕌 مساجد وكنائس",label:"🕌 مساجد وكنائس",icon:"🕌",osmTagFilter:'["amenity"="place_of_worship"]',searchTermsAr:["مسجد","جامع","كنيسة"],searchTermsEn:["mosque","church"],keywords:["مسجد","جامع","كنيسه","مصلي","زاويه","mosque","church"]},
-      {id:"👷 عمال وصنايعية",label:"👷 عمال وصنايعية",icon:"👷",osmTagFilter:'["craft"]',searchTermsAr:["صنايعي","عامل","ورشة"],searchTermsEn:["craftsman","workshop"],keywords:["عامل","عمال","صنايعي","صنايعيه","فني","حرفي","سباك","كهربائي","نجار","حداد","نقاش","محاره","سيراميك","worker","craftsman"]}
+      {id:"🕌 مساجد وكنائس",label:"🕌 مساجد وكنائس",icon:"🕌",osmTagFilter:'["amenity"="place_of_worship"]',searchTermsAr:["مسجد","جامع","كنيسة"],searchTermsEn:["mosque","church"],keywords:["مسجد","جامع","كنيسه","مصلي","زاويه","mosque","church"]}
     ];
     const ALL_SUBCATS = [...EXTRA_SUBCATS, ...COMMERCIAL_SUBCATS, ...GOV_TRANSIT_SUBCATS];
 
@@ -1948,9 +1941,8 @@
     let logoTapCount = 0;
     let logoTapTimer = null;
     let activeOwnerPin = "45141299";
-    let activeManagerPin = "20262026";
     let isOwnerDeviceVerified = localStorage.getItem("hayatak_owner_verified") === "true";
-    let isManagerDeviceVerified = localStorage.getItem("hayatak_manager_verified") === "true";
+    let isManagerDeviceVerified = false;
     let isInitialLoad = true;
     let leafletMap = null;
     let leafletMarkersLayer = null;
@@ -1959,7 +1951,7 @@
     let isFetchingCategory = false;
 
     if (isOwnerDeviceVerified) document.getElementById("ownerQuickCrown").classList.add("unlocked");
-    if (isManagerDeviceVerified) document.getElementById("managerQuickBadge").classList.add("unlocked");
+    if (isManagerDeviceVerified) document.getElementById("managerQuickBadge" )?.classList.add("unlocked");
 
     const newBizCatSel = document.getElementById("newBizCategory");
     if (newBizCatSel) {
@@ -2040,7 +2032,9 @@
     const OVERPASS_ENDPOINTS = [
       "https://overpass-api.de/api/interpreter",
       "https://lz4.overpass-api.de/api/interpreter",
-      "https://overpass.kumi.systems/api/interpreter"
+      "https://overpass.kumi.systems/api/interpreter",
+      "https://overpass.private.coffee/api/interpreter",
+      "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
     ];
 
     async function queryOverpassFast(queryStr) {
@@ -2071,7 +2065,7 @@
 
     // Worldwide Nominatim Search (NO country restriction - works in Egypt & every country worldwide!)
     async function queryWorldwideNominatim(lat, lng, termsArray, categoryId, iconChar, radiusKm = 35) {
-      const uiLang = document.getElementById("langSelect")?.value || "ar";
+      const uiLang = document.getElementById("langSelect" )?.value || "ar";
       const acceptLang = uiLang === "ar" ? "ar,en" : `${uiLang},en,ar`;
       const delta = Math.max(0.32, radiusKm / 85);
       const viewbox = `${lng - delta},${lat + delta},${lng + delta},${lat - delta}`;
@@ -2153,7 +2147,7 @@
         } catch (e) {}
       }));
       // Prefer Arabic names when UI is Arabic (Photon often returns English)
-      const uiLang2 = document.getElementById("langSelect")?.value || "ar";
+      const uiLang2 = document.getElementById("langSelect" )?.value || "ar";
       if (uiLang2 === "ar" && results.length) {
         try {
           const ids = results.map(r => r.id.replace("ph_", "")).filter(x => /^[NWR]\d+$/.test(x)).slice(0, 20);
@@ -2224,11 +2218,19 @@
       if (!catObj) return;
       lastSearchCenter = { lat, lng };
       isFetchingCategory = true;
+      window.lastFetchFailed = false;
+      try {
+        const cache = JSON.parse(localStorage.getItem("hayatak_osm_cache") || "null");
+        if (cache && cache.cat === catId && (Date.now() - cache.at) < 7 * 864e5 &&
+            calcDistanceKm(lat, lng, cache.lat, cache.lng) < 5 && cache.items && cache.items.length) {
+          window.osmUnregisteredPlaces = cache.items;
+        }
+      } catch (e) {}
       window.renderPlaces();
       const nameRegex = [...(catObj.searchTermsAr || []), ...(catObj.searchTermsEn || [])].join("|");
       const searchTerms = [...(catObj.searchTermsAr || []), ...(catObj.searchTermsEn || [])];
       let mapped = [];
-      for (const radiusKm of [35, 80, 150]) {
+      for (const radiusKm of [10, 35, 80, 150]) {
         const r = radiusKm * 1000;
         const wideQuery = `[out:json][timeout:20];(node${catObj.osmTagFilter}(around:${r},${lat},${lng});way${catObj.osmTagFilter}(around:${r},${lat},${lng});relation${catObj.osmTagFilter}(around:${r},${lat},${lng});node["name"~"${nameRegex}",i][!"highway"][!"boundary"](around:${r},${lat},${lng});way["name"~"${nameRegex}",i][!"highway"][!"boundary"][!"landuse"](around:${r},${lat},${lng});node["name:ar"~"${nameRegex}",i](around:${r},${lat},${lng});way["name:ar"~"${nameRegex}",i](around:${r},${lat},${lng}););out center 60;`;
         const [elements, nomResults, photonResults] = await Promise.all([
@@ -2242,7 +2244,13 @@
         if (mapped.length >= 5) break;
       }
       const seen = new Set();
-      window.osmUnregisteredPlaces = mapped.filter(item => !seen.has(item.id) && seen.add(item.id));
+      mapped = mapped.filter(item => !seen.has(item.id) && seen.add(item.id));
+      if (mapped.length) {
+        window.osmUnregisteredPlaces = mapped;
+        try { localStorage.setItem("hayatak_osm_cache", JSON.stringify({ cat: catId, lat, lng, at: Date.now(), items: mapped.slice(0, 60) })); } catch (e) {}
+      } else if (!window.osmUnregisteredPlaces.length) {
+        window.lastFetchFailed = true;
+      }
       isFetchingCategory = false;
       window.renderPlaces();
     }
@@ -2503,7 +2511,7 @@
             const lbl = document.getElementById("currentRegionLabel");
             if (lbl) lbl.textContent = placeName.split(" - ")[0] || placeName;
           });
-          const q = document.getElementById("searchInput")?.value.trim();
+          const q = document.getElementById("searchInput" )?.value.trim();
           if (selectedCategory !== "الكل") fetchPlacesForSubcategoryFast(coords.lat, coords.lng, selectedCategory);
           else if (q) fetchFreeTextWorldwide(coords.lat, coords.lng, q);
           else if (window.renderPlaces) window.renderPlaces();
@@ -2516,7 +2524,7 @@
 
     async function reverseGeocodeGlobal(lat, lng) {
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=${encodeURIComponent(document.getElementById("langSelect")?.value || "ar")}`);
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=${encodeURIComponent(document.getElementById("langSelect" )?.value || "ar")}`);
         const data = await res.json();
         if (data && data.address) {
           const a = data.address;
@@ -2525,6 +2533,14 @@
           const parts = [a.village || a.town || a.suburb || a.city_district || a.city || "", a.state || a.governorate || "", a.country || ""].filter(Boolean);
           return parts.join(" - ") || data.display_name;
         }
+      } catch (e) {}
+      try {
+        const r2 = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=ar`);
+        const d2 = await r2.json();
+        detectedCityOrGov = (d2.city || d2.locality || d2.principalSubdivision || "").trim();
+        detectedCountryCode = (d2.countryCode || "").toLowerCase();
+        const parts2 = [d2.locality || d2.city || "", d2.principalSubdivision || "", d2.countryName || ""].filter(Boolean);
+        if (parts2.length) return parts2.join(" - ");
       } catch (e) {}
       return `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
     }
@@ -2556,7 +2572,7 @@
     // ==========================================
     // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.5 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.8 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
@@ -2709,9 +2725,9 @@
           if (roleSnap.exists()) window.myRole = roleSnap.data().role || null;
         } catch(e) {}
         isOwnerDeviceVerified = window.myRole === "owner";
-        isManagerDeviceVerified = window.myRole === "manager";
+        isManagerDeviceVerified = false;
         document.getElementById("ownerQuickCrown").classList.toggle("unlocked", isOwnerDeviceVerified);
-        document.getElementById("managerQuickBadge").classList.toggle("unlocked", isManagerDeviceVerified);
+        document.getElementById("managerQuickBadge" )?.classList.toggle("unlocked", isManagerDeviceVerified);
         if (userProfile) { userProfile.uid = user.uid; userProfile.email = user.email || ""; localStorage.setItem("hayatak_profile", JSON.stringify(userProfile)); }
         const mine = getMyOwnedPlace();
         if (mine && !mine.ownerUid) { try { await updateDoc(doc(db, "places", mine.id), { ownerUid: user.uid, ownerEmail: user.email || "" }); } catch(e) {} }
@@ -2858,6 +2874,42 @@
         areaPh: "مثال: ببا - بني سويف",
         gpsBtn: "📍 تحديد موقعي الحالي (GPS)",
         submitBtn: "✔ تسجيلي كعامل متاح الآن"
+      },
+      teacher: {
+        icon: "👨‍🏫",
+        badgeText: "👨‍🏫 مدرس",
+        title: "تسجيل مدرس / دروس خصوصية",
+        nameLbl: "اسم المدرس:",
+        namePh: "مثال: أ. محمد أحمد (مدرس رياضيات)",
+        showCat: false,
+        fixedCat: "👨‍🏫 مدرسين ودروس خصوصية",
+        specLbl: "المادة والمرحلة (ابتدائي، إعدادي، ثانوي):",
+        specPh: "مثال: رياضيات إعدادي وثانوي • تأسيس ومراجعة",
+        showExtra: true,
+        extraLbl: "سعر الحصة / الشهر وطريقة الشغل:",
+        extraPh: "مثال: 150 جنيه في الشهر • مجموعة أو برايفت أو أونلاين",
+        areaLbl: "المنطقة اللي بتدي فيها:",
+        areaPh: "مثال: ببا - شارع المحطة / أونلاين",
+        gpsBtn: "📍 تحديد موقعي الحالي (GPS)",
+        submitBtn: "✔ تسجيلي كمدرس الآن"
+      },
+      other: {
+        icon: "🧰",
+        badgeText: "🧰 مهنة / خدمة",
+        title: "تسجيل مهنة / خدمة أخرى",
+        nameLbl: "الاسم / اسم المكتب:",
+        namePh: "مثال: أ. أحمد محمود (محامي) أو مكتب النور للمحاسبة",
+        showCat: false,
+        fixedCat: "🧰 مهن وخدمات أخرى",
+        specLbl: "مهنتك وخدمتك بالظبط:",
+        specPh: "مثال: محامي أحوال شخصية / ممرض منزلي / سواق نقل",
+        showExtra: true,
+        extraLbl: "معلومة إضافية (أسعار، مواعيد، متاح إمتى):",
+        extraPh: "مثال: استشارة أولى مجانية • متاح يومياً",
+        areaLbl: "المنطقة اللي بتشتغل فيها:",
+        areaPh: "مثال: ببا وجميع القرى المجاورة",
+        gpsBtn: "📍 تحديد موقعي الحالي (GPS)",
+        submitBtn: "✔ تسجيل مهنتي الآن"
       }
     };
 
@@ -2866,7 +2918,7 @@
       const cfg = ROLE_CONFIGS[role];
       if (!cfg) return;
 
-      ["shop", "doctor", "craftsman", "worker"].forEach(r => {
+      ["shop", "doctor", "craftsman", "worker", "teacher", "other"].forEach(r => {
         const btn = document.getElementById(`roleBtn_${r}`);
         if (!btn) return;
         const isAct = (r === role);
@@ -2940,7 +2992,7 @@
       const lat = newBizCoords ? newBizCoords.lat : userCurrentGps.lat;
       const lng = newBizCoords ? newBizCoords.lng : userCurrentGps.lng;
 
-      const docRef = await addDoc(collection(db, "pending_places"), {
+      const baseData = {
         providerRole: selectedProviderRole,
         roleBadge: cfg.badgeText,
         avatar: cfg.icon,
@@ -2957,14 +3009,41 @@
         ownerName: userProfile.name,
         lat,
         lng,
-        status: "pending",
+        openHour: document.getElementById("newBizOpenHour")?.value || "",
+        closeHour: document.getElementById("newBizCloseHour")?.value || "",
         createdAtMs: Date.now(),
         lastSeen: Date.now()
-      }).catch(e => { alert("❌ الطلب ما اتبعتش: " + (e.code || e.message)); throw e; });
-
+      };
+      // القبول التلقائي للكل ما عدا الدكتور (لازم موافقة المالك)
+      if (selectedProviderRole !== "doctor") {
+        try {
+          await addDoc(collection(db, "places"), {
+            ...baseData,
+            address: area,
+            isOpen: true,
+            isVip: false,
+            isBanned: false,
+            dailyOffer: "",
+            ratingScore: 5.0,
+            ratingCount: 1,
+            items: [{ name: extraInfo || "تواصل لمعرفة التفاصيل والأسعار", price: "متاح" }],
+            chats: [{ sender: name, text: `أهلاً بك مع ${name}!` }]
+          });
+          alert("🎉 تم نشر نشاطك على طول! هتلاقي لوحة إدارة بياناتك وعروضك تحت.");
+          window.renderSellerDashboard();
+          return;
+        } catch (e) {
+          if (e.code !== "permission-denied") { alert("❌ التسجيل ما تمش: " + (e.code || e.message)); return; }
+          // لو قواعد Firebase لسه مانعة النشر المباشر، يروح طلب موافقة بدل ما يضيع
+        }
+      }
+      const docRef = await addDoc(collection(db, "pending_places"), { ...baseData, status: "pending" })
+        .catch(e => { alert("❌ الطلب ما اتبعتش: " + (e.code || e.message)); throw e; });
       userProfile.pendingPlaceId = docRef.id;
       localStorage.setItem("hayatak_profile", JSON.stringify(userProfile));
-      alert("✅ تم إرسال طلب تسجيلك للإدارة! ستظهر لوحة إدارة بياناتك وعروضك فور الاعتماد.");
+      alert(selectedProviderRole === "doctor"
+        ? "✅ تم إرسال طلبك للإدارة! حسابات الدكاترة بتتراجع الأول وبعدين تتنشر."
+        : "✅ تم إرسال طلب تسجيلك للإدارة! ستظهر لوحة إدارة بياناتك وعروضك فور الاعتماد.");
       window.renderSellerDashboard();
     };
 
@@ -3133,13 +3212,13 @@
         }
       });
       snapshot.forEach((docSnap) => { if (!window.deletedPlaceIds.has(docSnap.id)) updatedPlaces.push({ id: docSnap.id, ...docSnap.data() }); });
-      window.places = updatedPlaces;
+      window.places = updatedPlaces.map(p => p.category === "👷 عمال وصنايعية" ? { ...p, category: "🔧 صنايعية وفنيين" } : p);
       isInitialLoad = false;
       sendPresenceHeartbeat();
       window.renderPlaces();
       if (document.getElementById("sellerView").style.display === "block") window.renderSellerDashboard();
       if (document.getElementById("adminView").style.display === "block") window.renderAdminPanel();
-      if (document.getElementById("managerView").style.display === "block") window.renderManagerPanel();
+      
       if (document.getElementById("chatModal").style.display === "flex" && activeChatPlaceId) window.renderChatMessages();
     });
 
@@ -3153,7 +3232,7 @@
     window.startPendingListener = () => {
       if (pendingUnsub) { pendingUnsub(); pendingUnsub = null; }
       if (!window.currentUser) { window.pendingPlaces = []; return; }
-      const ref = (window.myRole === "owner" || window.myRole === "manager")
+      const ref = (window.myRole === "owner")
         ? collection(db, "pending_places")
         : fbQ(collection(db, "pending_places"), fbW("ownerUid", "==", window.currentUser.uid));
       pendingUnsub = onSnapshot(ref, (snapshot) => {
@@ -3162,7 +3241,7 @@
       window.pendingPlaces = list.sort((a,b)=>(b.createdAtMs||0)-(a.createdAtMs||0));
       if (document.getElementById("sellerView").style.display === "block") window.renderSellerDashboard();
       if (document.getElementById("adminView").style.display === "block") window.renderAdminPanel();
-      if (document.getElementById("managerView").style.display === "block") window.renderManagerPanel();
+      
       });
     };
     window.startPendingListener();
@@ -3197,7 +3276,7 @@
       window.marketItems = items;
       document.getElementById("mktCountAll").textContent = items.length;
       if (isMarketOpen) window.renderMarketListings();
-      if (document.getElementById("managerView").style.display === "block") window.renderManagerPanel();
+      
       });
     };
 
@@ -3257,8 +3336,8 @@
     };
 
     window.openFacebookMarketplaceSmart = () => {
-      const buyQ = (document.getElementById("marketBuySearchInput")?.value || "").trim();
-      const topQ = (document.getElementById("searchInput")?.value || "").trim();
+      const buyQ = (document.getElementById("marketBuySearchInput" )?.value || "").trim();
+      const topQ = (document.getElementById("searchInput" )?.value || "").trim();
       const catQ = marketCategoryFilter !== "all" ? marketCategoryFilter : "";
       const keyword = buyQ || topQ || catQ;
       const city = detectedCityOrGov || (userProfile?.area ? userProfile.area.split(" - ")[0] : "");
@@ -3368,7 +3447,7 @@
 
     window.renderMarketListings = () => {
       const topQuery = document.getElementById("searchInput").value.trim();
-      const buyQuery = (document.getElementById("marketBuySearchInput")?.value || "").trim();
+      const buyQuery = (document.getElementById("marketBuySearchInput" )?.value || "").trim();
       const rawQuery = buyQuery || topQuery;
 
       let list = window.marketItems.map(item => ({
@@ -3466,7 +3545,20 @@
     let adminVipOnly=false;
     window.adminShowPending=()=>document.getElementById("pendingRequestsList").scrollIntoView({behavior:"smooth"});
     window.adminShowPlaces=(v)=>{adminVipOnly=v;window.renderAdminPanel();document.getElementById("adminActivePlacesList").scrollIntoView({behavior:"smooth"});};
+    let reportsListenerStarted = false;
+    window.startReportsListener = () => {
+      if (reportsListenerStarted) return; reportsListenerStarted = true;
+      onSnapshot(collection(db, "reports"), (snap) => {
+        const list = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        const el = document.getElementById("reportsList"); if (!el) return;
+        el.innerHTML = list.length === 0
+          ? `<p style="font-size:0.85rem; color:var(--muted);">✅ لا توجد بلاغات.</p>`
+          : list.map(r => `<div class="pending-item"><strong>🚩 ${r.placeName || ""}</strong><div style="font-size:0.82rem;">${r.reason || ""}</div><div style="font-size:0.74rem; color:var(--muted);">${r.reporterEmail || ""}</div><button class="btn btn-reject" style="padding:5px 10px; margin-top:6px;" onclick="deleteReport('${r.id}')">تم التعامل ✔ حذف البلاغ</button></div>`).join("");
+      }, () => { const el = document.getElementById("reportsList"); if (el) el.innerHTML = `<p style="font-size:0.85rem; color:#dc2626;">البلاغات مش متاحة، راجع قواعد Firebase لمجموعة reports.</p>`; });
+    };
+    window.deleteReport = async (id) => { await deleteDoc(doc(db, "reports", id)); };
     window.renderAdminPanel = () => {
+      window.startReportsListener();
       document.getElementById("statActivePlaces").textContent = window.places.length;
       document.getElementById("statPendingCount").textContent = window.pendingPlaces.length;
       document.getElementById("statVipCount").textContent = window.places.filter(p => p.isVip).length;
@@ -3476,11 +3568,11 @@
         ? `<p style="font-size:0.85rem; color:var(--muted); margin-top:8px;">✅ لا توجد طلبات جديدة معلقة حالياً.</p>`
         : window.pendingPlaces.map((req) => `<div class="pending-item"><strong>${req.avatar || "🏪"} ${req.name}</strong> (${req.category})<div style="font-size:0.82rem; color:var(--muted);">${req.specialty} • 📍 ${req.area} • 📞 ${req.phone}</div><div style="font-size:0.75rem; color:#0369a1;">صاحب الطلب: ${req.ownerName || "مستخدم"} (${req.ownerPhone || ""})</div>${req.lat ? `<a href="https://maps.google.com/?q=${req.lat},${req.lng}" target="_blank" style="font-size:0.75rem; color:#0369a1;">🗺️ مراجعة الموقع على الخريطة</a>` : ''}<div class="admin-actions"><button class="btn-approve" onclick="approvePendingPlace('${req.id}')">✔ موافقة ونشر</button><button class="btn-reject" onclick="rejectPendingPlace('${req.id}')">✕ رفض</button></div></div>`).join("");
 
-      document.getElementById("adminActivePlacesList").innerHTML = (adminVipOnly?window.places.filter(p=>p.isVip):window.places).map((p) => `
+      document.getElementById("adminActivePlacesList").innerHTML = (adminVipOnly?window.places.filter(p=>p.isVip):[...window.places].sort((a,b)=>(b.createdAtMs||0)-(a.createdAtMs||0))).map((p) => `
         <div class="pending-item" style="${p.isBanned ? 'border-color:#dc2626; background:#fef2f2;' : ''}">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <strong>${p.name}</strong> ${p.isVip ? '👑' : ''} ${p.isBanned ? '<span style="color:#dc2626; font-size:0.75rem;">(🚫 محظور)</span>' : ''}
+              <strong>${p.name}</strong> ${p.createdAtMs && Date.now()-p.createdAtMs < 7*864e5 ? '<span style="background:#dcfce7;color:#166534;font-size:0.7rem;padding:2px 7px;border-radius:8px;">جديد</span>' : ''} ${p.isVip ? '👑' : ''} ${p.isBanned ? '<span style="color:#dc2626; font-size:0.75rem;">(🚫 محظور)</span>' : ''}
               <div style="font-size:0.75rem; color:var(--muted);">${p.category} • ${p.area} • ${p.phone}</div>
             </div>
           </div>
@@ -3497,44 +3589,7 @@
     // ==========================================
     // MANAGER PANEL (صلاحية المدير)
     // ==========================================
-    window.renderManagerPanel = () => {
-      document.getElementById("mgrStatActivePlaces").textContent = window.places.length;
-      document.getElementById("mgrStatPendingCount").textContent = window.pendingPlaces.length;
-      document.getElementById("mgrStatMarketCount").textContent = window.marketItems.length;
-
-      document.getElementById("mgrPendingRequestsList").innerHTML = window.pendingPlaces.length === 0
-        ? `<p style="font-size:0.85rem; color:var(--muted); margin-top:8px;">✅ لا توجد طلبات جديدة معلقة حالياً.</p>`
-        : window.pendingPlaces.map((req) => `<div class="pending-item"><strong>${req.avatar || "🏪"} ${req.name}</strong> (${req.category})<div style="font-size:0.82rem; color:var(--muted);">${req.specialty} • 📍 ${req.area} • 📞 ${req.phone}</div><div style="font-size:0.75rem; color:#0369a1;">صاحب الطلب: ${req.ownerName || "مستخدم"} (${req.ownerPhone || ""})</div>${req.lat ? `<a href="https://maps.google.com/?q=${req.lat},${req.lng}" target="_blank" style="font-size:0.75rem; color:#0369a1;">🗺️ مراجعة الموقع على الخريطة</a>` : ''}<div class="admin-actions"><button class="btn-approve" onclick="approvePendingPlace('${req.id}')">✔ موافقة ونشر</button><button class="btn-reject" onclick="rejectPendingPlace('${req.id}')">✕ رفض</button></div></div>`).join("");
-
-      document.getElementById("mgrActivePlacesList").innerHTML = window.places.map((p) => `
-        <div class="pending-item" style="${p.isBanned ? 'border-color:#dc2626; background:#fef2f2;' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <strong>${p.name}</strong> ${p.isVip ? '👑' : ''} ${p.isBanned ? '<span style="color:#dc2626; font-size:0.75rem;">(🚫 موقوف)</span>' : ''}
-              <div style="font-size:0.75rem; color:var(--muted);">${p.category} • ${p.area} • ${p.phone}</div>
-            </div>
-          </div>
-          <div class="admin-actions">
-            <button class="btn btn-profile" style="padding:6px 8px; font-size:0.74rem;" onclick="openAdminInspectPlace('${p.id}')">📦 السلع والعروض (${(p.items || []).length})</button>
-            <button style="background:${p.isBanned ? '#16a34a' : '#f97316'}; color:white; border:none; border-radius:10px; padding:6px 9px; font-size:0.74rem; font-weight:700; cursor:pointer;" onclick="togglePlaceBan('${p.id}', ${!p.isBanned})">${p.isBanned ? 'تفعيل النشاط' : '🚫 إيقاف مؤقت'}</button>
-          </div>
-        </div>
-      `).join("");
-
-      document.getElementById("mgrMarketItemsList").innerHTML = window.marketItems.length === 0
-        ? `<p style="font-size:0.85rem; color:var(--muted);">لا توجد إعلانات في السوق الشامل حالياً.</p>`
-        : window.marketItems.map((item) => `
-          <div class="pending-item">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <div>
-                <strong>${item.title}</strong> — <span style="color:#0f766e; font-weight:800;">${item.price}</span>
-                <div style="font-size:0.75rem; color:var(--muted);">البائع: ${item.sellerName} • ${item.area} • ${item.phone}</div>
-              </div>
-              <button style="background:#dc2626; color:white; border:none; border-radius:10px; padding:6px 10px; font-size:0.74rem; font-weight:700; cursor:pointer;" onclick="deleteMarketListing('${item.id}')">🗑️ حذف</button>
-            </div>
-          </div>
-        `).join("");
-    };
+    window.renderManagerPanel = () => {};
 
     window.openAdminInspectPlace = (placeId) => {
       const p = window.places.find(x => x.id === placeId);
@@ -3597,6 +3652,8 @@
         ownerName: req.ownerName || "",
         lat: req.lat ?? null,
         lng: req.lng ?? null,
+        openHour: req.openHour || "",
+        closeHour: req.closeHour || "",
         lastSeen: Date.now(),
         isOpen: true,
         isVip: false,
@@ -3610,7 +3667,7 @@
       await deleteDoc(doc(db, "pending_places", reqId));
       approvingIds.delete(reqId); alert(`🎉 تم نشر (${req.name}) على الخريطة والتطبيق!`);
     };
-    window.rejectPendingPlace = async (reqId) => { if(!isOwnerDeviceVerified && !isManagerDeviceVerified) return alert("⛔ دي صلاحية المالك أو المدير."); await deleteDoc(doc(db, "pending_places", reqId)); };
+    window.rejectPendingPlace = async (reqId) => { if(!isOwnerDeviceVerified && !isManagerDeviceVerified) return alert("⛔ دي صلاحية المالك."); await deleteDoc(doc(db, "pending_places", reqId)); };
     window.togglePlaceVip = async (placeId, newVipState) => { await updateDoc(doc(db, "places", placeId), { isVip: newVipState }); };
     window.deleteActivePlace = async (placeId) => { if(!isOwnerDeviceVerified) return alert("⛔ حذف النشاط بايد المالك أو صاحب النشاط بس."); const p=window.places.find(x=>x.id===placeId); if(!p)return; if(!confirm(`متأكد تمسح نشاط (${p.name}) نهائياً؟`))return; try{ await deletePlaceEverywhere(p); window.renderAdminPanel(); window.renderPlaces(); alert("🗑️ اتمسح نهائياً ومش هيظهر تاني."); }catch(e){ alert("❌ ما اتمسحش: "+(e.message||e)); } };
 
@@ -3779,7 +3836,8 @@
         .map(p => ({
           ...p,
           distKm: userCurrentGps ? calcDistanceKm(userCurrentGps.lat, userCurrentGps.lng, p.lat, p.lng) : null,
-          isOnline: isProviderOnline(p)
+          isOnline: isProviderOnline(p),
+          isOpen: (() => { if (!p.openHour || !p.closeHour) return p.isOpen; const n = new Date(); const cur = n.getHours() * 60 + n.getMinutes(); const [oh, om] = p.openHour.split(":").map(Number); const [ch, cm] = p.closeHour.split(":").map(Number); const o = oh * 60 + om, c = ch * 60 + cm; return o <= c ? (cur >= o && cur < c) : (cur >= o || cur < c); })()
         }));
 
       const effectiveCategory = selectedCategory !== "الكل" ? selectedCategory : (autoDetectedSubcat ? autoDetectedSubcat.id : "الكل");
@@ -3848,7 +3906,7 @@
           document.getElementById("placesContainer").innerHTML = `
             <div style="background:white; border-radius:16px; padding:22px; text-align:center; border:1.5px solid #cbd5e1;">
               <div style="font-size:2.2rem; margin-bottom:6px;">🔍</div>
-              <p style="color:var(--text); font-weight:800; font-size:0.95rem;">لا توجد نتائج مطابقة لـ (${queryText}) في منطقتك حالياً</p>
+              <p style="color:var(--text); font-weight:800; font-size:0.95rem;">${window.lastFetchFailed ? "الخريطة مش بترد دلوقتي، دوس إعادة البحث" : `لا توجد نتائج مطابقة لـ (${queryText}) في منطقتك حالياً`}</p>
               <p style="color:var(--muted); font-size:0.8rem; margin:6px 0 14px;">تم البحث بدقة في قاعدة بيانات التطبيق والخريطة الحية داخل التطبيق دون عرض أقسام أخرى.</p>
               ${googleMapsSearchCard(queryText)}
               <button onclick="retryDeepInAppSearch()" class="directions-cta-btn" style="margin-bottom:8px;">🔄 إعادة البحث العميق وتحديث الموقع داخل التطبيق</button>
@@ -3893,7 +3951,7 @@
               <div class="status ${p.isOpen ? 'open' : 'closed'}">${p.isOpen ? '🟢 مفتوح' : '🔴 مغلق'}</div>
             </div>
             <div class="card-details">
-              <span>📍 ${p.address || p.area}</span>
+              <span>📍 ${p.address || p.area}</span>${p.openHour && p.closeHour ? `<span>🕐 ${p.openHour} - ${p.closeHour}</span>` : ""}
               <a href="${directionsUrl}" target="_blank" class="map-link-pill">🗺️ فتح في خرائط جوجل</a>
             </div>
             <a href="${directionsUrl}" target="_blank" class="directions-cta-btn">🧭 الاتجاهات عبر خرائط جوجل (Google Maps) ↗</a>
@@ -3903,7 +3961,7 @@
               <button class="btn btn-chat" onclick="openChatById('${p.id}')">💬 شات</button>
               <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn btn-wa">واتساب</a>
               <a href="tel:${p.phone}" class="btn btn-call">📞 اتصال</a>
-              <button class="btn btn-share" onclick="sharePlace('${p.id}')">📤</button>
+              <button class="btn btn-share" onclick="sharePlace('${p.id}')">📤</button><button class="btn btn-share" title="بلّغ عن المكان" onclick="reportPlace('${p.id}')">🚩</button>
             </div>
           </div>`;
       }).join("");
@@ -4153,14 +4211,14 @@
       if (logoTapCount >= 5) {
         logoTapCount = 0;
         if (isOwnerDeviceVerified) window.switchMode("admin");
-        else if (isManagerDeviceVerified) window.switchMode("manager");
+        
         else { document.getElementById("ownerPinInput").value = ""; document.getElementById("pinModal").style.display = "flex"; }
       } else { logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500); }
     };
 
     window.verifyOwnerPin = async () => {
       if (window.myRole === "owner") { window.closeModal("pinModal"); return window.switchMode("admin"); }
-      if (window.myRole === "manager") { window.closeModal("pinModal"); return window.switchMode("manager"); }
+      
       const entered = document.getElementById("ownerPinInput").value.trim();
       if (!window.currentUser) return alert("سجل دخول بحساب جوجل الأول، وبعدين اكتب الرقم السري.");
       if (entered === activeOwnerPin) {
@@ -4175,7 +4233,6 @@
           alert("👑 حساب جوجل بتاعك بقى هو حساب المالك رسمياً.");
           window.switchMode("admin");
         } catch(e) { alert("حساب المالك مربوط بحساب جوجل تاني خلاص، أو القواعد مقفولة. (" + (e.code || e.message) + ")"); }
-      } else if (entered === activeManagerPin) {
         alert("صلاحية المدير بقت بتتاخد من المالك: خليه يضيف إيميل جوجل بتاعك من لوحة المالك.");
       } else alert("❌ الرقم السري غير صحيح!");
     };
@@ -4184,27 +4241,13 @@
       alert("الرقم السري ما بقاش هو الحماية، حساب جوجل بتاعك هو المفتاح. ما تشاركش حسابك مع حد.");
     };
 
-    window.changeManagerPinCloud = async () => {
-      const email = document.getElementById("newManagerPinInput").value.trim().toLowerCase();
-      if (!email.includes("@")) return alert("اكتب إيميل جوجل بتاع المدير.");
-      try {
-        await setDoc(doc(db, "roles", email), { role: "manager", grantedBy: window.currentUser ? window.currentUser.email : "", grantedAt: Date.now() });
-        document.getElementById("newManagerPinInput").value = "";
-        alert("✅ " + email + " بقى مدير. يخليه يسجل دخول بجوجل ويضغط 5 مرات على اسم التطبيق.");
-      } catch(e) { alert("❌ ما اتحفظش: " + (e.code || e.message)); }
-    };
-
     window.lockOwnerSession = () => { isOwnerDeviceVerified = false; localStorage.removeItem("hayatak_owner_verified"); document.getElementById("ownerQuickCrown").classList.remove("unlocked"); window.switchMode("buyer"); alert("🔒 تم قفل جلسة المالك."); };
-
-    window.lockManagerSession = () => { isManagerDeviceVerified = false; localStorage.removeItem("hayatak_manager_verified"); document.getElementById("managerQuickBadge").classList.remove("unlocked"); window.switchMode("buyer"); alert("🔒 تم قفل جلسة المدير."); };
 
     window.switchMode = (mode) => {
       if (mode === "admin" && !isOwnerDeviceVerified) { document.getElementById("ownerPinInput").value = ""; document.getElementById("pinModal").style.display = "flex"; return; }
-      if (mode === "manager" && !isManagerDeviceVerified && !isOwnerDeviceVerified) { document.getElementById("ownerPinInput").value = ""; document.getElementById("pinModal").style.display = "flex"; return; }
       document.getElementById("buyerView").style.display = mode === "buyer" ? "block" : "none";
       document.getElementById("sellerView").style.display = mode === "seller" ? "block" : "none";
       document.getElementById("adminView").style.display = mode === "admin" ? "block" : "none";
-      document.getElementById("managerView").style.display = mode === "manager" ? "block" : "none";
       document.getElementById("btnBuyerMode").classList.toggle("active", mode === "buyer");
       document.getElementById("btnSellerMode").classList.toggle("active", mode === "seller");
       if (mode === "buyer") {
@@ -4212,9 +4255,19 @@
       }
       if (mode === "seller") { sendPresenceHeartbeat(); window.renderSellerDashboard(); }
       if (mode === "admin") window.renderAdminPanel();
-      if (mode === "manager") window.renderManagerPanel();
     };
 
+    window.reportPlace = async (id) => {
+      const p = window.places.find(x => x.id === id); if (!p) return;
+      if (!window.currentUser) return alert("سجل دخول بحساب جوجل عشان تبلّغ.");
+      const reason = prompt(`بلّغ عن (${p.name})\nاكتب السبب: رقم غلط / مكان وهمي / محتوى مخالف`);
+      if (!reason || !reason.trim()) return;
+      try {
+        await addDoc(collection(db, "reports"), { placeId: id, placeName: p.name, reason: reason.trim(),
+          reporterUid: window.currentUser.uid, reporterEmail: window.currentUser.email || "", createdAtMs: Date.now() });
+        alert("✅ وصل بلاغك للإدارة، شكراً ليك.");
+      } catch (e) { alert("❌ البلاغ ما اتبعتش: " + (e.code || e.message)); }
+    };
     window.sharePlace = (id) => {
       const p = window.places.find(x => x.id === id);
       if (!p) return;
