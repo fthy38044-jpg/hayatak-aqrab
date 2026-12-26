@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حياتك أقرب" />
-  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.1</title>
+  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.2</title>
   <meta name="description" content="حياتك أقرب (Hayatak Aqrab) - دليلك الذكي العالمي للوصول لأقرب البقالات والمستشفيات ومعامل التحاليل والأطباء والصنايعية والخدمات الحكومية والبنوك والمواصلات والكليات والمدارس والمولات حولك لحظياً." />
   <meta name="keywords" content="حياتك اقرب, حياتك أقرب, hayatak-aqrab, hayatak aqrab, دليل خدمات, بقالة, مستشفيات, معامل تحاليل, صيدليات, كليات, مدارس, مولات, كافيهات, سجل مدني, شهر عقاري, بنوك, مصر, عالمي" />
   <meta name="robots" content="index, follow" />
@@ -960,7 +960,7 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.1 🌍</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.2 🌍</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="تحديث موقعي الجغرافي وجلب الأماكن القريبة حول العالم">
           🌍 <span id="currentRegionLabel">تحديد موقعي</span>
@@ -1549,7 +1549,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection as fbCollection, doc as fbDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, onSnapshot as fbOnSnapshot, arrayUnion as fbArrayUnion, serverTimestamp as fbServerTimestamp, getDoc as fbGetDoc, query as fbQuery, where as fbWhere } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection as fbCollection, doc as fbDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, onSnapshot as fbOnSnapshot, arrayUnion as fbArrayUnion, serverTimestamp as fbServerTimestamp, getDoc as fbGetDoc, query as fbQuery, where as fbWhere } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCZhbcFRC_JqdxAfU4SZkECXH12WUT7ZHk",
@@ -1563,7 +1563,9 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    const fbDb = getFirestore(app);
+    let fbDb;
+    try { fbDb = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+    catch(e) { fbDb = getFirestore(app); }
     const googleProvider = new GoogleAuthProvider();
 
     // Real Firestore sync: pending_places written on any phone reaches the owner live.
@@ -2465,7 +2467,7 @@
     // ==========================================
     // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.1 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.2 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
@@ -2486,16 +2488,17 @@
 
     function isProviderOnline(place) {
       if (!place || !place.lastSeen) return false;
-      return (Date.now() - Number(place.lastSeen)) < 120000;
+      return (Date.now() - Number(place.lastSeen)) < 360000;
     }
 
     async function sendPresenceHeartbeat() {
+      if (document.hidden || !window.currentUser) return;
       const myMatchedPlace = getMyOwnedPlace();
-      if (myMatchedPlace) {
+      if (myMatchedPlace && Date.now() - Number(myMatchedPlace.lastSeen || 0) > 240000) {
         try { await updateDoc(doc(db, "places", myMatchedPlace.id), { lastSeen: Date.now() }); } catch (e) {}
       }
     }
-    setInterval(sendPresenceHeartbeat, 30000);
+    setInterval(sendPresenceHeartbeat, 300000);
 
     // ==========================================
     // 9. BUYER REGISTRATION & PROFILE PHOTO EDITING
@@ -2627,6 +2630,7 @@
         isOwnerDeviceVerified = false; isManagerDeviceVerified = false;
       }
       if (window.startPendingListener) window.startPendingListener();
+      if (window.startSosListener) window.startSosListener();
     });
 
     function applyUserProfileToUI() {
@@ -3094,7 +3098,10 @@
     let uploadedMarketPhotoBase64 = "";
     let isMarketOpen = false;
 
-    onSnapshot(collection(db, "market_items"), (snapshot) => {
+    let marketListenerStarted = false;
+    window.startMarketListener = () => {
+      if (marketListenerStarted) return; marketListenerStarted = true;
+      onSnapshot(collection(db, "market_items"), (snapshot) => {
       const items = [];
       snapshot.forEach(d => items.push({ id: d.id, ...d.data() }));
       items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
@@ -3102,7 +3109,8 @@
       document.getElementById("mktCountAll").textContent = items.length;
       if (isMarketOpen) window.renderMarketListings();
       if (document.getElementById("managerView").style.display === "block") window.renderManagerPanel();
-    });
+      });
+    };
 
     window.switchMarketTab = (tab) => {
       const sellSec = document.getElementById("marketSellSection");
@@ -3133,6 +3141,7 @@
     };
 
     window.openComprehensiveMarketPage = () => {
+      window.startMarketListener();
       currentMainSection = null;
       showBuyerStep("market");
       window.switchMarketTab("buy");
@@ -3347,8 +3356,10 @@
       }).join("");
     };
 
-    let firstSosLoad = true;
-    onSnapshot(collection(db, "sos_alerts"), (snapshot) => {
+    let firstSosLoad = true, sosListenerStarted = false;
+    window.startSosListener = () => {
+      if (sosListenerStarted || !window.currentUser) return; sosListenerStarted = true;
+      onSnapshot(collection(db, "sos_alerts"), (snapshot) => {
       if (firstSosLoad) { firstSosLoad = false; return; }
       snapshot.docChanges().forEach((change) => {
         if (change.type === "added") {
@@ -3356,7 +3367,8 @@
           triggerNotification("🚨 نداء طوارئ عاجل الآن!", `${alertData.sender}: ${alertData.text}`, "🚨", window.places[0]?.id || "");
         }
       });
-    });
+      });
+    };
 
     // ==========================================
     // 12. OWNER ADMIN CONTROLS
