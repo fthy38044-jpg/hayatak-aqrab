@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حياتك أقرب" />
-  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.3</title>
+  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.4</title>
   <meta name="description" content="حياتك أقرب (Hayatak Aqrab) - دليلك الذكي العالمي للوصول لأقرب البقالات والمستشفيات ومعامل التحاليل والأطباء والصنايعية والخدمات الحكومية والبنوك والمواصلات والكليات والمدارس والمولات حولك لحظياً." />
   <meta name="keywords" content="حياتك اقرب, حياتك أقرب, hayatak-aqrab, hayatak aqrab, دليل خدمات, بقالة, مستشفيات, معامل تحاليل, صيدليات, كليات, مدارس, مولات, كافيهات, سجل مدني, شهر عقاري, بنوك, مصر, عالمي" />
   <meta name="robots" content="index, follow" />
@@ -960,7 +960,7 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.3 🌍</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.4 🌍</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="تحديث موقعي الجغرافي وجلب الأماكن القريبة حول العالم">
           🌍 <span id="currentRegionLabel">تحديد موقعي</span>
@@ -1061,7 +1061,7 @@
       </div>
 
       <div class="filter-row">
-        <button class="open-toggle near-active" id="nearestBtn" onclick="toggleNearestSort()">📏 الأقرب لموقعي (35 كم)</button>
+        <button class="open-toggle near-active" id="nearestBtn" onclick="toggleNearestSort()">📏 الأقرب لموقعي</button>
         <button class="open-toggle map-active" id="toggleMapBtn" onclick="toggleInAppMap()">🗺️ الخريطة الحية</button>
         <button class="open-toggle" id="onlineOnlyBtn" onclick="toggleOnlineOnly()">⚡ أونلاين الآن</button>
         <button class="open-toggle" id="openOnlyBtn" onclick="toggleOpenOnly()">🟢 المفتوح الآن</button>
@@ -1076,7 +1076,7 @@
       <!-- In-App Interactive Map -->
       <div class="inapp-map-card" id="inAppMapCard">
         <div class="map-status-strip">
-          <span id="mapStatusText">📍 خريطة الأماكن القريبة في محيط 35 كم</span>
+          <span id="mapStatusText">📍 خريطة الأماكن حولك من الأقرب للأبعد</span>
           <button onclick="detectAndLoadNearbyWorld()" style="background:#e0f2fe; color:#0369a1; border:none; padding:4px 9px; border-radius:8px; font-family:inherit; font-size:0.72rem; font-weight:800; cursor:pointer;">🔄 تحديث موقعي</button>
         </div>
         <div id="inAppLeafletMap"></div>
@@ -1684,7 +1684,7 @@
         osmTagFilter: '["craft"]',
         searchTermsAr: ["ورشة", "صيانة", "فني"],
         searchTermsEn: ["repair workshop", "craftsman"],
-        keywords: ["صنايعي", "سباك", "كهربائي", "نجار", "نقاش", "تكييف", "تصليح", "صيانه", "فني"]
+        keywords: ["صنايعي", "صنيعي", "عامل", "عمال", "يومية", "سباك", "كهربائي", "نجار", "نقاش", "تكييف", "تصليح", "صيانه", "فني", "حرفي"]
       },
       {
         id: "🏗️ مهندسين ومقاولات",
@@ -2217,11 +2217,10 @@
           queryWorldwideNominatim(lat, lng, searchTerms, catObj.id, catObj.icon, radiusKm),
           queryPhoton(lat, lng, searchTerms, catObj.id, catObj.icon, radiusKm)
         ]);
-        mapped = [];
-        if (elements && elements.length) mapped = elements.map(el => mapOsmElementToSubcat(el, catObj)).filter(Boolean);
+        if (elements && elements.length) mapped = [...mapped, ...elements.map(el => mapOsmElementToSubcat(el, catObj)).filter(Boolean)];
         if (nomResults && nomResults.length) mapped = [...mapped, ...nomResults];
         if (photonResults && photonResults.length) mapped = [...mapped, ...photonResults];
-        if (mapped.length) break;
+        if (mapped.length >= 5) break;
       }
       const seen = new Set();
       window.osmUnregisteredPlaces = mapped.filter(item => !seen.has(item.id) && seen.add(item.id));
@@ -2272,7 +2271,7 @@
         (arr || []).forEach(item => { if (!seen.has(item.id)) { seen.add(item.id); window.osmUnregisteredPlaces.push(item); } });
         window.renderPlaces();
       }).catch(() => {})));
-      if (!window.osmUnregisteredPlaces.length && radiusKm < 150) {
+      if (window.osmUnregisteredPlaces.length < 5 && radiusKm < 150) {
         return fetchFreeTextWorldwide(lat, lng, rawQuery, radiusKm === 35 ? 80 : 150);
       }
       isFetchingCategory = false;
@@ -2445,13 +2444,13 @@
       return `📏 يبعد ${km.toFixed(1)} كم`;
     }
 
-    function getPhoneLocation(callback, fallbackToDefault) {
+    function getPhoneLocation(callback) {
       if (!navigator.geolocation) {
         return fetch("https://ipapi.co/json/").then(r => r.json()).then(d => callback({ lat: d.latitude, lng: d.longitude })).catch(() => alert("متصفحك لا يدعم تحديد الموقع"));
       }
       navigator.geolocation.getCurrentPosition(
         (pos) => callback({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-        () => { if (fallbackToDefault) callback({ lat: 28.9225, lng: 30.9869 }); else alert("📍 فعّل الموقع واسمح للمتصفح، من غيره البحث هيجيب أماكن بعيدة."); },
+        () => { alert("📍 فعّل الموقع واسمح للمتصفح، من غيره البحث مش هيعرف يجيب الأقرب ليك."); },
         { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
       );
     }
@@ -2534,7 +2533,7 @@
     // ==========================================
     // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.3 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.4 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
@@ -2641,8 +2640,8 @@
         area,
         phone,
         photo: uploadedPhotoBase64 || "",
-        lat: persCoords ? persCoords.lat : (userCurrentGps?.lat || 28.9225),
-        lng: persCoords ? persCoords.lng : (userCurrentGps?.lng || 30.9869)
+        lat: persCoords ? persCoords.lat : (userCurrentGps?.lat ?? null),
+        lng: persCoords ? persCoords.lng : (userCurrentGps?.lng ?? null)
       };
       localStorage.setItem("hayatak_profile", JSON.stringify(userProfile));
       applyUserProfileToUI();
@@ -3363,6 +3362,7 @@
         return true;
       });
 
+      list.sort((a, b) => (a.distKm ?? 99999) - (b.distKm ?? 99999));
       const container = document.getElementById("marketListingsContainer");
       if (list.length === 0) {
         container.innerHTML = `
@@ -3572,8 +3572,8 @@
         ownerUid: req.ownerUid || "",
         ownerEmail: req.ownerEmail || "",
         ownerName: req.ownerName || "",
-        lat: req.lat || 28.9225,
-        lng: req.lng || 30.9869,
+        lat: req.lat ?? null,
+        lng: req.lng ?? null,
         lastSeen: Date.now(),
         isOpen: true,
         isVip: false,
@@ -3762,7 +3762,8 @@
       const effectiveCategory = selectedCategory !== "الكل" ? selectedCategory : (autoDetectedSubcat ? autoDetectedSubcat.id : "الكل");
 
       let filteredRegistered = registeredWithDist.filter(p => {
-        if (effectiveCategory !== "الكل" && p.category !== effectiveCategory) return false;
+        const catMismatch = effectiveCategory !== "الكل" && p.category !== effectiveCategory;
+        if (catMismatch && !rawQuery) return false;
         const matchOpen = !showOpenOnly || p.isOpen;
         const matchOnline = !showOnlineOnly || p.isOnline;
         const matchFav = !showFavOnly || favoriteIds.includes(p.id);
@@ -3775,14 +3776,11 @@
           fuzzyMatches(rawQuery, p.area || "") ||
           matchItems ||
           matchAutoSubcat;
+        if (catMismatch && !(fuzzyMatches(rawQuery, p.name) || fuzzyMatches(rawQuery, p.specialty) || matchItems)) return false;
         return matchOpen && matchOnline && matchFav && matchQuery;
       });
 
-      if (userCurrentGps && (rawQuery || effectiveCategory !== "الكل")) {
-        const near = filteredRegistered.filter(p => p.distKm !== null && p.distKm <= 35);
-        if (near.length) filteredRegistered = near;
-      }
-      if (sortByNearest && userCurrentGps) {
+      if (userCurrentGps && (sortByNearest || rawQuery || effectiveCategory !== "الكل")) {
         filteredRegistered.sort((a, b) => (a.distKm ?? 9999) - (b.distKm ?? 9999));
       } else {
         filteredRegistered.sort((a, b) => (b.isVip === true) - (a.isVip === true) || (b.isOnline === true) - (a.isOnline === true));
@@ -3805,8 +3803,6 @@
             return matchQuery;
           })
           .sort((a, b) => (a.distKm ?? 9999) - (b.distKm ?? 9999));
-        const nearOsm = filteredOsm.filter(o => o.distKm !== null && o.distKm <= 45);
-        if (nearOsm.length) filteredOsm = nearOsm;
       }
 
       updateInAppMapMarkers(filteredRegistered, filteredOsm);
@@ -3836,7 +3832,7 @@
       const registeredHtml = filteredRegistered.map(p => {
         const avatarContent = p.photo ? `<img src="${p.photo}" alt="${p.name}">` : (p.avatar || "🏪");
         const ratingVal = p.ratingScore ? Number(p.ratingScore).toFixed(1) : "5.0";
-        const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat || 28.9225},${p.lng || 30.9869}&travelmode=driving`;
+        const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${(p.lat != null && p.lng != null) ? p.lat + "," + p.lng : encodeURIComponent(p.name + " " + (p.address || ""))}&travelmode=driving`;
         const waPhone = formatGlobalWhatsapp(p.phone);
         const waMsg = encodeURIComponent(`السلام عليكم ${p.name}، أنا أتواصل معك من خلال تطبيق *حياتك أقرب* 🌍
 رابط التطبيق: https://fthy38044-jpg.github.io/hayatak-aqrab/
@@ -3883,7 +3879,7 @@
           </div>`;
       }).join("");
 
-      const osmHtml = filteredOsm.slice(0, 45).map(o => {
+      const osmHtml = filteredOsm.map(o => {
         const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}&travelmode=driving`;
         const distBadge = o.distKm !== null ? `<span class="distance-badge">${formatDistanceText(o.distKm)}</span>` : "";
         const statusBadge = o.openState === "open"
@@ -4193,7 +4189,7 @@
     window.sharePlace = (id) => {
       const p = window.places.find(x => x.id === id);
       if (!p) return;
-      const mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat || 28.9225},${p.lng || 30.9869}`;
+      const mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${(p.lat != null && p.lng != null) ? p.lat + "," + p.lng : encodeURIComponent(p.name + " " + (p.address || ""))}`;
       const shareText = `🌍 أنصحك بـ *${p.name}* (${p.specialty}) على تطبيق *حياتك أقرب*:
 📞 الهاتف: ${p.phone}
 🧭 الاتجاهات: ${mapUrl}
@@ -4217,7 +4213,7 @@
     window.openProfile = (id) => {
       const p = window.places.find(x => x.id === id);
       if (!p) return;
-      const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${p.lat || 28.9225},${p.lng || 30.9869}&travelmode=driving`;
+      const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${(p.lat != null && p.lng != null) ? p.lat + "," + p.lng : encodeURIComponent(p.name + " " + (p.address || ""))}&travelmode=driving`;
       const waPhone = formatGlobalWhatsapp(p.phone);
       const imgBanner = p.photo ? `<img src="${p.photo}" style="width:100%; max-height:170px; object-fit:cover; border-radius:14px; margin-bottom:10px;">` : "";
       const offerHtml = p.dailyOffer ? `<div class="offer-banner-card">🔥 عرض اليوم: ${p.dailyOffer}</div>` : "";
