@@ -978,10 +978,10 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب</span>
+          <span>📍 حياتك أقرب <small style="font-size:0.62rem; background:rgba(255,255,255,0.25); padding:1px 7px; border-radius:8px; font-weight:800; vertical-align:middle;">v15.1</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="ارجع لموقعي الحقيقي">
-          🌍 <span id="currentRegionLabel">تحديد موقعي</span>
+          🌍 <span id="currentRegionLabel">جاري تحديد موقعك...</span>
         </button>
         <button class="area-pill-btn" onclick="browseAnotherCity()" title="تصفح مدينة تانية كأنك فيها" style="flex:none;">🧭 مدينة تانية</button>
       </div>
@@ -2883,7 +2883,7 @@
     function applyUserProfileToUI() {
       if (!userProfile) return;
       document.getElementById("loggedUserBadge").textContent = userProfile.name;
-      if (userProfile.area) document.getElementById("currentRegionLabel").textContent = userProfile.area.split(" - ")[0];
+      /* الموقع بيتحدد من الـ GPS بس، مش من بيانات الملف القديمة */
       const headerImg = document.getElementById("headerUserAvatar");
       if (userProfile.photo) { headerImg.src = userProfile.photo; headerImg.style.display = "inline-block"; }
       else headerImg.style.display = "none";
