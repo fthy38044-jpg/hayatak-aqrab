@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حياتك أقرب" />
-  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v14.2</title>
+  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v14.7</title>
   <meta name="description" content="حياتك أقرب (Hayatak Aqrab) - دليلك الذكي العالمي للوصول لأقرب البقالات والمستشفيات ومعامل التحاليل والأطباء والصنايعية والخدمات الحكومية والبنوك والمواصلات والكليات والمدارس والمولات حولك لحظياً." />
   <meta name="keywords" content="حياتك اقرب, حياتك أقرب, hayatak-aqrab, hayatak aqrab, دليل خدمات, بقالة, مستشفيات, معامل تحاليل, صيدليات, كليات, مدارس, مولات, كافيهات, سجل مدني, شهر عقاري, بنوك, مصر, عالمي" />
   <meta name="robots" content="index, follow" />
@@ -646,7 +646,7 @@
     .card {
       background: var(--card);
       border-radius: 18px;
-      padding: 15px;
+      padding: 11px 13px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.04);
       border: 1px solid #e2e8f0;
       position: relative;
@@ -782,10 +782,10 @@
     }
     .ai-earth-fab {
       position: fixed;
-      bottom: 66px;
-      left: 16px;
-      width: 60px;
-      height: 60px;
+      bottom: 78px;
+      left: 12px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7 45%, #0f766e 85%, #0f172a);
       border: 2.5px solid #bae6fd;
@@ -874,6 +874,22 @@
       margin-top: 6px;
       font-size: 0.78rem;
     }
+
+    /* v14.7 clean home */
+    header { padding: 10px 14px 14px; }
+    .app-title { font-size: 1.05rem; }
+    .mode-bar { padding: 6px 10px; }
+    .lang-select { max-width: 76px; }
+    .quick-row { display:flex; gap:7px; overflow-x:auto; padding:12px 16px 2px; scrollbar-width:none; }
+    .quick-row::-webkit-scrollbar { display:none; }
+    .quick-chip { flex:none; background:white; border:1.5px solid #99f6e4; color:#065f46; border-radius:999px; padding:8px 13px; font-family:inherit; font-size:0.82rem; font-weight:800; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.04); }
+    .main-sections-wrap { padding-top: 10px; }
+    .main-sec-btn { padding: 11px 14px; border-radius: 16px; }
+    .sos-btn { background:white; color:#b91c1c; border:1.5px solid #fecaca; padding:9px; font-size:0.85rem; box-shadow:none; }
+    .install-banner { padding: 8px 12px; border-radius: 13px; }
+    .open-toggle.active, .open-toggle.near-active, .open-toggle.map-active, .open-toggle.online-active { background:#0f766e; color:white; border-color:#0f766e; }
+    .open-toggle.fav-active { background:#be123c; color:white; border-color:#be123c; }
+    .form-step-head { font-weight:800; color:var(--primary-dark); background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:7px 10px; margin:12px 0 8px; font-size:0.85rem; }
   </style>
 </head>
 <body>
@@ -917,7 +933,7 @@
         <input type="tel" id="persPhone" placeholder="+2010xxxxxxxx أو 010xxxxxxxx" dir="ltr">
       </div>
       <div style="font-size:0.75rem; color:var(--muted); margin-bottom:10px;">
-        💡 لو كنت صاحب محل أو دكتور أو صنايعي، تقدر تضيف نشاطك بسهولة من جوه التطبيق في قسم <strong>«👷‍♂️ سجّل مهنتك / محلك»</strong> (للصنايعية، الأطباء، العمال، وأصحاب المحلات).
+        💡 لو كنت صاحب محل أو دكتور أو صنايعي، تقدر تضيف نشاطك بسهولة من جوه التطبيق في قسم <strong>«👷 اعرض خدمتك»</strong> (للصنايعية، الأطباء، العمال، وأصحاب المحلات).
       </div>
       <button class="auth-btn btn-phone-toggle" onclick="completeRegistration()">✔ دخول للتطبيق</button>
       <button class="auth-btn btn-google" onclick="loginWithGoogleFirebase()"><span style="font-size:1.1rem;">🇬</span> أو الدخول السريع بحساب Google</button>
@@ -927,8 +943,8 @@
   <!-- Top Mode Bar -->
   <div class="mode-bar">
     <div class="mode-switch">
-      <button class="mode-btn active" id="btnBuyerMode" onclick="switchMode('buyer')">🛒 وضع الشاري</button>
-      <button class="mode-btn" id="btnSellerMode" onclick="switchMode('seller')">👷‍♂️ سجّل مهنتك / محلك</button>
+      <button class="mode-btn active" id="btnBuyerMode" onclick="switchMode('buyer')">🔍 بدوّر على خدمة</button>
+      <button class="mode-btn" id="btnSellerMode" onclick="switchMode('seller')">👷 اعرض خدمتك</button>
     </div>
     <div style="display:flex; align-items:center; gap:6px;">
       <button class="bell-btn" onclick="openNotificationsModal()" title="الإشعارات">🔔 <span class="bell-badge" id="notifCountBadge">1</span></button>
@@ -948,10 +964,10 @@
         <div class="user-chip" onclick="openMyProfileModal()" style="cursor:pointer;">
           <img id="headerUserAvatar" style="display:none;" />
           <span id="loggedUserBadge">👤 ملفي الشخصي</span>
-          <span style="color:#fde68a; font-size:0.7rem;">(تعديل)</span>
+          
         </div>
         <div style="display:flex; gap:5px; align-items:center;">
-          <button class="share-app-pill" onclick="openShareAppModal()">📲 مشاركة التطبيق</button>
+          <button class="share-app-pill" onclick="openShareAppModal()">📲 مشاركة</button>
           <button class="owner-crown-badge" id="ownerQuickCrown" onclick="switchMode('admin')">👑 المالك</button>
           <button class="notif-perm-btn" id="enablePushBtn" onclick="requestSystemNotifications()">🔔</button>
         </div>
@@ -959,7 +975,7 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v14.2 🌍</small></span>
+          <span>📍 حياتك أقرب</span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="ارجع لموقعي الحقيقي">
           🌍 <span id="currentRegionLabel">تحديد موقعي</span>
@@ -968,7 +984,7 @@
       </div>
       <div class="search-box">
         <span>🔍</span>
-        <input type="search" enterkeyhint="search" id="searchInput" placeholder="ابحث فوراً: عامل، مسجد، مدرسة، صيدلية، مستشفى..." oninput="onSearchInputChanged()" onkeydown="if(event.key==='Enter'){event.preventDefault();runSearchNow();}">
+        <input type="search" enterkeyhint="search" id="searchInput" placeholder="ابحث: صيدلية، صنايعي، عامل، مدرس..." oninput="onSearchInputChanged()" onkeydown="if(event.key==='Enter'){event.preventDefault();runSearchNow();}">
         <button type="button" onclick="runSearchNow()" style="background:#f59e0b;color:#0f172a;border:none;border-radius:12px;padding:8px 14px;font-family:inherit;font-weight:800;cursor:pointer;flex:none;">🔍 بحث</button>
         <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()">✕</button>
       </div>
@@ -984,21 +1000,24 @@
 
     <!-- STEP 1: HOME SCREEN (Main Categories Only - Hidden automatically when searching) -->
     <div id="homeStepView">
-      <div class="deals-bar" id="dealsBarContainer">
-        <span>🔥</span>
-        <span id="dealText">عرض اليوم: أهلاً بك في حياتك أقرب العالمي — اختر أي قسم أو ابحث مباشرة!</span>
+      <div class="quick-row">
+        <button class="quick-chip" onclick="selectCategory('💊 صيدليات')">💊 صيدلية</button>
+        <button class="quick-chip" onclick="selectCategory('🔧 صنايعية وفنيين')">🔧 صنايعي وعامل</button>
+        <button class="quick-chip" onclick="selectCategory('👨‍🏫 مدرسين ودروس خصوصية')">👨‍🏫 مدرس</button>
+        <button class="quick-chip" onclick="selectCategory('🏥 مستشفيات وعيادات')">🏥 دكتور وعيادة</button>
+        <button class="quick-chip" onclick="selectCategory('🛒 بقالة وسوبر ماركت')">🛒 بقالة</button>
+        <button class="quick-chip" onclick="openComprehensiveMarketPage()">🏷️ بيع وشراء</button>
       </div>
 
-      <button class="sos-btn" onclick="openSosModal()">🚨 نداء طوارئ سريع (أحتاج خدمة حالاً)</button>
-
+      <div class="quick-row" id="recentRow" style="padding-top:8px;"></div>
       <div class="main-sections-wrap">
         <!-- Section 1: Commercial & Daily Services -->
         <button class="main-sec-btn" id="btnMainCommercial" onclick="openMainSectionPage('commercial')">
           <div class="main-sec-left">
             <div class="main-sec-icon" style="background:#ccfbf1;">🛍️</div>
             <div>
-              <div class="main-sec-title">الخدمات التجارية واليومية والطبية</div>
-              <div class="main-sec-sub">صيدليات، مستشفيات، معامل تحاليل، مولات، كافيهات، بقالة، جزارة، مخابز، صنايعية...</div>
+              <div class="main-sec-title">محلات وخدمات وطبية</div>
+              <div class="main-sec-sub">صيدليات، عيادات، بقالة، صنايعية وعمال...</div>
             </div>
           </div>
           <span style="font-size:1.1rem; font-weight:800; color:#0f766e;">◀</span>
@@ -1009,8 +1028,8 @@
           <div class="main-sec-left">
             <div class="main-sec-icon" style="background:#dbeafe;">🏛️</div>
             <div>
-              <div class="main-sec-title">الخدمات الحكومية والتعليمية والمالية والمواصلات</div>
-              <div class="main-sec-sub">كليات وجامعات، مدارس، سجل مدني، شهر عقاري، بنوك وATM، بريد، قطارات، مواقف...</div>
+              <div class="main-sec-title">حكومي وتعليم ومواصلات</div>
+              <div class="main-sec-sub">مدارس، سجل مدني، بنوك، بريد، مواصلات...</div>
             </div>
           </div>
           <span style="font-size:1.1rem; font-weight:800; color:#1d4ed8;">◀</span>
@@ -1021,8 +1040,8 @@
           <div class="main-sec-left">
             <div class="main-sec-icon" style="background:#fef3c7;">🏷️</div>
             <div>
-              <div class="main-sec-title">السوق الشامل (بيع وشراء + فيسبوك ماركت بليس)</div>
-              <div class="main-sec-sub">خانة مستقلة للبيع، وخانة مستقلة للشراء والبحث مع ربط مباشر بـ Facebook Marketplace</div>
+              <div class="main-sec-title">بيع واشتري سلع</div>
+              <div class="main-sec-sub">بيع واشتري من اللي حواليك بالأقرب</div>
             </div>
           </div>
           <span id="arrowMarket" style="font-size:0.85rem; font-weight:800; color:#b45309; background:#fef3c7; padding:4px 9px; border-radius:10px;">افتح السوق ◀</span>
@@ -1033,13 +1052,14 @@
           <div class="main-sec-left">
             <div class="main-sec-icon" style="background:#0f766e; color:white;">👷‍♂️</div>
             <div>
-              <div class="main-sec-title" style="color:#065f46;">أضف نفسك كصنايعي / دكتور / صاحب محل</div>
-              <div class="main-sec-sub" style="color:#047857;">سجّل مهنتك أو عيادتك أو محلك مجاناً ليظهر للعملاء القريبين منك فوراً</div>
+              <div class="main-sec-title" style="color:#065f46;">اعرض خدمتك: صنايعي، دكتور، محل، عامل</div>
+              <div class="main-sec-sub" style="color:#047857;">سجّل مجاناً وخلي اللي حواليك يوصلوا لك</div>
             </div>
           </div>
           <span style="font-size:0.82rem; font-weight:800; color:white; background:#0f766e; padding:5px 10px; border-radius:10px; white-space:nowrap;">سجّل الآن ◀</span>
         </button>
       </div>
+      <button class="sos-btn" onclick="openSosModal()">🚨 محتاج خدمة حالاً؟ نداء طوارئ سريع</button>
     </div>
 
     <!-- STEP 2: SUB-CATEGORIES SCREEN (Only sub-categories for the chosen main card) -->
@@ -1049,6 +1069,7 @@
         <div class="step-back-title" id="subcatsStepTitle">الأقسام الفرعية</div>
       </div>
       <div style="padding: 8px 16px;">
+        <input type="search" id="subcatSearch" placeholder="🔍 دوّر في الأقسام دي..." oninput="filterSubcats(this.value)" style="width:100%; padding:11px 14px; border:1.5px solid #cbd5e1; border-radius:14px; font-family:inherit; font-size:0.9rem; margin-bottom:10px; box-sizing:border-box;">
         <div class="subcats-grid" id="activeSubcatsGrid" style="margin-top:0;"></div>
       </div>
     </div>
@@ -1062,25 +1083,26 @@
 
       <div class="filter-row">
         <button class="open-toggle near-active" id="nearestBtn" onclick="toggleNearestSort()">📏 الأقرب لموقعي</button>
-        <button class="open-toggle map-active" id="toggleMapBtn" onclick="toggleInAppMap()">🗺️ الخريطة الحية</button>
+        <button class="open-toggle" id="toggleMapBtn" onclick="toggleInAppMap()">🗺️ على الخريطة</button>
         <button class="open-toggle" id="onlineOnlyBtn" onclick="toggleOnlineOnly()">⚡ أونلاين الآن</button>
         <button class="open-toggle" id="openOnlyBtn" onclick="toggleOpenOnly()">🟢 المفتوح الآن</button>
         <button class="open-toggle" id="favOnlyBtn" onclick="toggleFavOnly()">❤️ المفضلة (<span id="favCountNum">0</span>)</button>
       </div>
 
-      <!-- Results List (Shows Registered & Unregistered places from Map with clear badges) -->
-      <div class="container" id="placesContainer">
-        <p style="text-align:center; color:var(--muted); padding:20px;">⏳ جاري تحميل أقرب المحلات والخدمات حولك...</p>
-      </div>
-
-      <!-- In-App Interactive Map -->
-      <div class="inapp-map-card" id="inAppMapCard">
+<!-- In-App Interactive Map -->
+      <div class="inapp-map-card" id="inAppMapCard" style="display:none;">
         <div class="map-status-strip">
-          <span id="mapStatusText">📍 خريطة الأماكن حولك من الأقرب للأبعد</span>
+          <span id="mapStatusText">📍 الأماكن اللي في النتائج على الخريطة</span>
           <button onclick="detectAndLoadNearbyWorld()" style="background:#e0f2fe; color:#0369a1; border:none; padding:4px 9px; border-radius:8px; font-family:inherit; font-size:0.72rem; font-weight:800; cursor:pointer;">🔄 تحديث موقعي</button>
         </div>
         <div id="inAppLeafletMap"></div>
       </div>
+
+      <!-- Results List -->
+      <div class="container" id="placesContainer">
+        <p style="text-align:center; color:var(--muted); padding:20px;">⏳ جاري تحميل أقرب المحلات والخدمات حولك...</p>
+      </div>
+
     </div>
 
     <!-- STEP 4: COMPREHENSIVE MARKET SCREEN (SEPARATED SELL & BUY + FACEBOOK MARKETPLACE) -->
@@ -1135,9 +1157,9 @@
           <textarea id="mktItemDesc" rows="3" placeholder="اكتب كل التفاصيل: الموديل، مدة الاستعمال، الملحقات، المعاينة فين..."></textarea>
           <button type="button" class="gps-capture-btn" style="margin-top:6px; background:#f0f9ff; border-color:#38bdf8; color:#0369a1;" onclick="aiEnhanceMarketDesc()">🌍 تحسين وصياغة الوصف بالذكاء الاصطناعي</button>
 
-          <label>صورة السلعة (اختياري):</label>
-          <input type="file" id="mktItemPhotoInput" accept="image/*" onchange="handleMarketPhotoUpload(event)">
-          <img id="mktPhotoPreview" style="display:none; width:100%; max-height:150px; object-fit:cover; border-radius:10px; margin-top:6px;" />
+          <label>صور السلعة (اختياري، لحد 4 صور):</label>
+          <input type="file" id="mktItemPhotoInput" accept="image/*" multiple onchange="handleMarketPhotoUpload(event)">
+          <div id="mktPhotoPreview" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;"></div>
 
           <label>🔗 رابط إعلانك على فيسبوك ماركت بليس (اختياري):</label>
           <input type="url" id="mktItemFbLink" placeholder="https://www.facebook.com/marketplace/item/..." dir="ltr">
@@ -1149,7 +1171,7 @@
           <input type="tel" id="mktItemPhone" placeholder="+2010xxxxxxxx أو 010xxxxxxxx" dir="ltr">
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-call" style="flex:2; padding:12px; font-size:0.9rem;" onclick="publishMarketListing()">✔ نشر الإعلان والانتقال للشراء</button>
+          <button class="btn btn-call" id="mktPublishBtn" style="flex:2; padding:12px; font-size:0.9rem;" onclick="publishMarketListing()">✔ نشر الإعلان والانتقال للشراء</button>
           <button class="btn btn-profile" style="flex:1; padding:12px;" onclick="switchMarketTab('buy')">رجوع للشراء</button>
         </div>
       </div>
@@ -1198,6 +1220,7 @@
 
   <!-- SELLER / PROVIDER VIEW -->
   <div class="dashboard" id="sellerView">
+    <button class="step-back-btn" onclick="switchMode('buyer')" style="margin:4px 0 10px;">→ رجوع للبحث عن خدمة</button>
     <!-- Case A: User has NO business yet (Smart 4-Role Separation) -->
     <div id="noBusinessYetCard" style="display:none;">
       <div class="dash-card" style="text-align:center; padding:20px 14px;">
@@ -1244,6 +1267,7 @@
         </div>
 
         <div class="form-box" style="text-align:right;">
+          <div class="form-step-head">١) بياناتك الأساسية</div>
           <label id="lblBizName">اسم المحل / النشاط التجاري:</label>
           <input type="text" id="newBizName" placeholder="مثال: سوبر ماركت البركة أو صيدلية الشفاء">
 
@@ -1252,6 +1276,7 @@
             <select id="newBizCategory"></select>
           </div>
 
+          <div class="form-step-head">٢) تفاصيل شغلك ومكانك</div>
           <label id="lblBizSpec">وصف السلع / الخدمات المتاحة:</label>
           <select id="specSelect" style="display:none; width:100%; padding:10px; border:1.5px solid #0f766e; border-radius:12px; margin-bottom:8px; font-family:inherit; font-weight:700;" onchange="if(this.value){document.getElementById('newBizSpec').value=this.value;}"></select>
           <input type="text" id="newBizSpec" placeholder="مثال: مواد غذائية وخضار وتوصيل للمنازل">
@@ -1500,7 +1525,7 @@
     <button class="nav-item active" onclick="switchMode('buyer'); goBackToHome();">🏠 الرئيسية</button>
     <button class="nav-item" onclick="toggleFavOnly()">❤️ المفضلة</button>
     <button class="nav-item" onclick="openAiAssistantModal()">🌍 المساعد</button>
-    <button class="nav-item" onclick="switchMode('seller')">👷‍♂️ سجّل مهنتك</button>
+    <button class="nav-item" onclick="switchMode('seller')">👷 اعرض خدمتك</button>
     <button class="nav-item" onclick="openMyProfileModal()">👤 ملفي</button>
   </div>
 
@@ -1947,6 +1972,7 @@
     window.pendingPlaces = [];
     let userProfile = JSON.parse(localStorage.getItem("hayatak_profile") || "null");
     let favoriteIds = JSON.parse(localStorage.getItem("hayatak_favs") || "[]");
+    let favPlaces = {}; try { favPlaces = JSON.parse(localStorage.getItem("hayatak_fav_places") || "{}"); } catch (e) {}
     let userCurrentGps = null;
     let manualBrowseCity = "";
     let userGpsAt = 0;
@@ -1956,7 +1982,7 @@
     let sortByNearest = true;
     let showFavOnly = false;
     let showOnlineOnly = false;
-    let showInAppMap = true;
+    let showInAppMap = false;
     let uploadedPhotoBase64 = "";
     let persCoords = null;
     let newBizCoords = null;
@@ -2002,8 +2028,14 @@
       }
     }
 
+    const POPULAR_SUBCATS = ["💊 صيدليات","🔧 صنايعية وفنيين","🛒 بقالة وسوبر ماركت","🏥 مستشفيات وعيادات","👨‍🏫 مدرسين ودروس خصوصية","📮 مكاتب البريد"];
+    window.filterSubcats = (q) => {
+      const t = (q || "").trim();
+      document.querySelectorAll("#activeSubcatsGrid .subcat-item").forEach(b => { b.style.display = (!t || b.textContent.includes(t)) ? "" : "none"; });
+    };
     function renderSubcategoryGrids() {
-      const list = currentMainSection === "gov" ? GOV_TRANSIT_SUBCATS : COMMERCIAL_SUBCATS;
+      const raw = currentMainSection === "gov" ? GOV_TRANSIT_SUBCATS : COMMERCIAL_SUBCATS;
+      const list = [...raw].sort((a,b) => (POPULAR_SUBCATS.indexOf(a.id) === -1 ? 99 : POPULAR_SUBCATS.indexOf(a.id)) - (POPULAR_SUBCATS.indexOf(b.id) === -1 ? 99 : POPULAR_SUBCATS.indexOf(b.id)));
       const gridEl = document.getElementById("activeSubcatsGrid");
       if (gridEl) {
         gridEl.innerHTML = list.map(c =>
@@ -2017,7 +2049,8 @@
       currentMainSection = section;
       selectedCategory = "الكل";
       document.getElementById("subcatsStepTitle").textContent =
-        section === "commercial" ? "🛍️ الخدمات التجارية واليومية والطبية" : "🏛️ الخدمات الحكومية والتعليمية والمالية والمواصلات";
+        section === "commercial" ? "🛍️ محلات وخدمات وطبية" : "🏛️ حكومي وتعليم ومواصلات";
+      const ss = document.getElementById("subcatSearch"); if (ss) ss.value = "";
       renderSubcategoryGrids();
       showBuyerStep("subcats");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2107,7 +2140,7 @@
 
       await Promise.all(uniqueTerms.map(async (term) => {
         try {
-          const url = radiusKm >= 9000 ? `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(term)}&limit=10&addressdetails=1&namedetails=1&accept-language=${encodeURIComponent(acceptLang)}` : `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(term)}&viewbox=${viewbox}&bounded=1&limit=25&addressdetails=1&namedetails=1&accept-language=${encodeURIComponent(acceptLang)}`;
+          const url = radiusKm >= 9000 ? `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(term)}&limit=10&addressdetails=1&namedetails=1&extratags=1&accept-language=${encodeURIComponent(acceptLang)}` : `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(term)}&viewbox=${viewbox}&bounded=1&limit=25&addressdetails=1&namedetails=1&extratags=1&accept-language=${encodeURIComponent(acceptLang)}`;
           const res = await fetch(url);
           const items = await res.json();
           if (Array.isArray(items)) {
@@ -2131,8 +2164,8 @@
                 category: categoryId,
                 specialty: `${categoryId.replace(/^[^\s]+\s/, "")} • خريطة عالمية`,
                 address: cleanAddr,
-                phone: "",
-                openState: "unknown",
+                phone: (it.extratags && (it.extratags.phone || it.extratags["contact:phone"] || it.extratags["contact:mobile"])) || "",
+                openState: parseOsmOpeningHours(it.extratags && it.extratags.opening_hours),
                 lat: pLat,
                 lng: pLng
               });
@@ -2195,9 +2228,24 @@
 
     function parseOsmOpeningHours(oh) {
       if (!oh) return "unknown";
-      const s = oh.toLowerCase().trim();
-      if (s === "24/7") return "open";
-      return "unknown";
+      const txt = String(oh).trim();
+      if (txt === "24/7") return "open";
+      const days = { su:0, mo:1, tu:2, we:3, th:4, fr:5, sa:6 };
+      const now = new Date(); const today = now.getDay();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      let matched = false;
+      for (const part of txt.split(";")) {
+        const m = part.trim().match(/^(?:([A-Za-z]{2})(?:\s*-\s*([A-Za-z]{2}))?\s+)?(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+        if (!m) continue;
+        if (m[1]) { const a = days[m[1].toLowerCase()], b = m[2] ? days[m[2].toLowerCase()] : a;
+          if (a === undefined || b === undefined) continue;
+          if (!(a <= b ? (today >= a && today <= b) : (today >= a || today <= b))) continue; }
+        matched = true;
+        const open = (+m[3]) * 60 + (+m[4]); let close = (+m[5]) * 60 + (+m[6]);
+        if (close === 0) close = 1440;
+        if (close > open ? (mins >= open && mins < close) : (mins >= open || mins < close)) return "open";
+      }
+      return matched ? "closed" : "unknown";
     }
 
     function isStreetOrRoadResult(name, tags = {}, osmClass = "", osmType = "") {
@@ -2210,9 +2258,29 @@
       return false;
     }
 
+    // دمج نفس المكان الجاي من أكتر من مصدر، والاحتفاظ بالأغنى بيانات
+    function mergePlaceResults(list, incoming) {
+      (incoming || []).forEach(item => {
+        if (!item || !item.lat || !item.lng) return;
+        const dup = list.find(p => {
+          const d = calcDistanceKm(p.lat, p.lng, item.lat, item.lng);
+          if (d === null) return false;
+          if (d < 0.05) return true;
+          return d < 0.35 && normalizeArabicText(p.name) === normalizeArabicText(item.name);
+        });
+        if (!dup) { list.push(item); return; }
+        if (!dup.phone && item.phone) dup.phone = item.phone;
+        if ((item.name || "").length > (dup.name || "").length) dup.name = item.name;
+        if ((item.address || "").length > (dup.address || "").length) dup.address = item.address;
+        if (dup.openState === "unknown" && item.openState !== "unknown") dup.openState = item.openState;
+      });
+      return list;
+    }
     function mapOsmElementToSubcat(el, forcedCatObj) {
       const tags = el.tags || {};
-      const name = tags["name:ar"] || tags.name || tags["name:en"] || tags["brand:ar"] || tags.brand || (forcedCatObj.label ? forcedCatObj.label.replace(/^[^\s]+\s/,"") : "");
+      const areaName = tags["addr:district"] || tags["addr:city"] || tags["addr:suburb"] || "";
+      const genericName = forcedCatObj.label ? forcedCatObj.label.replace(/^[^\s]+\s/,"") : "";
+      const name = tags["name:ar"] || tags.name || tags["name:en"] || tags["operator:ar"] || tags.operator || tags["brand:ar"] || tags.brand || (genericName && areaName ? `${genericName} - ${areaName}` : genericName);
       if (!name) return null;
       if (isStreetOrRoadResult(name, tags)) return null;
       const elLat = el.lat || (el.center && el.center.lat);
@@ -2255,7 +2323,7 @@
       const nameRegex = [...(catObj.searchTermsAr || []), ...(catObj.searchTermsEn || [])].join("|");
       const searchTerms = [...(catObj.searchTermsAr || []), ...(catObj.searchTermsEn || [])];
       let mapped = [];
-      for (const radiusKm of [10, 35, 80, 150]) {
+      for (const radiusKm of [3, 10, 35, 80, 150]) {
         const r = radiusKm * 1000;
         const wideQuery = `[out:json][timeout:20];(node${catObj.osmTagFilter}(around:${r},${lat},${lng});way${catObj.osmTagFilter}(around:${r},${lat},${lng});relation${catObj.osmTagFilter}(around:${r},${lat},${lng});node["name"~"${nameRegex}",i][!"highway"][!"boundary"](around:${r},${lat},${lng});way["name"~"${nameRegex}",i][!"highway"][!"boundary"][!"landuse"](around:${r},${lat},${lng});node["name:ar"~"${nameRegex}",i](around:${r},${lat},${lng});way["name:ar"~"${nameRegex}",i](around:${r},${lat},${lng}););out center 60;`;
         const [elements, nomResults, photonResults] = await Promise.all([
@@ -2263,13 +2331,12 @@
           queryWorldwideNominatim(lat, lng, searchTerms, catObj.id, catObj.icon, radiusKm),
           queryPhoton(lat, lng, searchTerms, catObj.id, catObj.icon, radiusKm)
         ]);
-        if (elements && elements.length) mapped = [...mapped, ...elements.map(el => mapOsmElementToSubcat(el, catObj)).filter(Boolean)];
-        if (nomResults && nomResults.length) mapped = [...mapped, ...nomResults];
-        if (photonResults && photonResults.length) mapped = [...mapped, ...photonResults];
+        if (elements && elements.length) mergePlaceResults(mapped, elements.map(el => mapOsmElementToSubcat(el, catObj)).filter(Boolean));
+        mergePlaceResults(mapped, nomResults);
+        mergePlaceResults(mapped, photonResults);
         if (mapped.length >= 5) break;
       }
-      const seen = new Set();
-      mapped = mapped.filter(item => !seen.has(item.id) && seen.add(item.id));
+      mapped.sort((a, b) => calcDistanceKm(lat, lng, a.lat, a.lng) - calcDistanceKm(lat, lng, b.lat, b.lng));
       if (mapped.length) {
         window.osmUnregisteredPlaces = mapped;
         try { localStorage.setItem("hayatak_osm_cache", JSON.stringify({ cat: catId, lat, lng, at: Date.now(), items: mapped.slice(0, 60) })); } catch (e) {}
@@ -2281,7 +2348,7 @@
     }
 
     // Live Worldwide Free-Text Search (Google Maps style!)
-    async function fetchFreeTextWorldwide(lat, lng, rawQuery, radiusKm = 35) {
+    async function fetchFreeTextWorldwide(lat, lng, rawQuery, radiusKm = 5) {
       if (!rawQuery || rawQuery.trim().length < 2) return;
       lastSearchCenter = { lat, lng };
       isFetchingCategory = true;
@@ -2293,7 +2360,7 @@
 
       const tasks = [];
       if (matchedSubcat) {
-        const wideQuery = `[out:json][timeout:20];(node${matchedSubcat.osmTagFilter}(around:${radiusKm * 1000},${lat},${lng});way${matchedSubcat.osmTagFilter}(around:${radiusKm * 1000},${lat},${lng}););out center 50;`;
+        const wideQuery = `[out:json][timeout:20];(node${matchedSubcat.osmTagFilter}(around:${radiusKm * 1000},${lat},${lng});way${matchedSubcat.osmTagFilter}(around:${radiusKm * 1000},${lat},${lng}););out center 200;`;
         tasks.push(
           queryOverpassFast(wideQuery).then(els =>
             els ? els.map(el => mapOsmElementToSubcat(el, matchedSubcat)).filter(Boolean) : []
@@ -2303,7 +2370,7 @@
 
       // Also search by name directly in Overpass + Worldwide Nominatim
       const escapedQ = rawQuery.replace(/["\\]/g, "");
-      const nameOverpass = `[out:json][timeout:20];(node["name"~"${escapedQ}",i][!"highway"][!"boundary"](around:${radiusKm * 1000},${lat},${lng});way["name"~"${escapedQ}",i][!"highway"][!"boundary"][!"landuse"](around:${radiusKm * 1000},${lat},${lng}););out center 40;`;
+      const nameOverpass = `[out:json][timeout:20];(node["name"~"${escapedQ}",i][!"highway"][!"boundary"](around:${radiusKm * 1000},${lat},${lng});way["name"~"${escapedQ}",i][!"highway"][!"boundary"][!"landuse"](around:${radiusKm * 1000},${lat},${lng}););out center 200;`;
       tasks.push(
         queryOverpassFast(nameOverpass).then(els =>
           els ? els.map(el => mapOsmElementToSubcat(el, { id: targetCatId, icon: targetIcon, label: rawQuery })).filter(Boolean) : []
@@ -2316,19 +2383,21 @@
       }
       tasks.push(queryWorldwideNominatim(lat, lng, nomTerms, targetCatId, targetIcon, radiusKm));
       tasks.push(queryPhoton(lat, lng, nomTerms, targetCatId, targetIcon, radiusKm));
-      if (radiusKm === 35) {
+      if (radiusKm === 5) {
         tasks.push(queryWorldwideNominatim(lat, lng, [rawQuery], targetCatId, targetIcon, 9999));
         tasks.push(queryPhoton(lat, lng, [rawQuery], targetCatId, targetIcon, 9999));
       }
 
-      const seen = new Set();
-      window.osmUnregisteredPlaces = [];
+      const prevPlaces = radiusKm === 5 ? [] : window.osmUnregisteredPlaces;
+      window.osmUnregisteredPlaces = [...prevPlaces];
       await Promise.all(tasks.map(t => t.then(arr => {
-        (arr || []).forEach(item => { if (!seen.has(item.id)) { seen.add(item.id); window.osmUnregisteredPlaces.push(item); } });
+        mergePlaceResults(window.osmUnregisteredPlaces, arr);
         window.renderPlaces();
       }).catch(() => {})));
-      if (window.osmUnregisteredPlaces.length < 5 && radiusKm < 150) {
-        return fetchFreeTextWorldwide(lat, lng, rawQuery, radiusKm === 35 ? 80 : 150);
+      const nearCount = window.osmUnregisteredPlaces.filter(p => calcDistanceKm(lat, lng, p.lat, p.lng) <= radiusKm).length;
+      if (nearCount < 5 && radiusKm < 150) {
+        const nextR = radiusKm === 5 ? 15 : radiusKm === 15 ? 35 : radiusKm === 35 ? 80 : 150;
+        return fetchFreeTextWorldwide(lat, lng, rawQuery, nextR);
       }
       isFetchingCategory = false;
       window.renderPlaces();
@@ -2428,6 +2497,7 @@
       showInAppMap = !showInAppMap;
       document.getElementById("inAppMapCard").style.display = showInAppMap ? "block" : "none";
       document.getElementById("toggleMapBtn").classList.toggle("map-active", showInAppMap);
+      if (showInAppMap) document.getElementById("inAppMapCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
       if (showInAppMap && leafletMap) {
         setTimeout(() => {
           leafletMap.invalidateSize();
@@ -2531,8 +2601,11 @@
         if (manualBrowseCity) return;
         const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
         const movedKm = lastSearchCenter ? calcDistanceKm(lastSearchCenter.lat, lastSearchCenter.lng, coords.lat, coords.lng) : null;
+        const prevGps = userCurrentGps;
         userCurrentGps = coords; userGpsAt = Date.now();
-        if (movedKm !== null && movedKm > 2) {
+        const stepKm = prevGps ? calcDistanceKm(prevGps.lat, prevGps.lng, coords.lat, coords.lng) : null;
+        if (stepKm !== null && stepKm > 0.3 && window.renderPlaces) { window.renderPlaces(); if (window.renderMarketListings) window.renderMarketListings(); }
+        if (movedKm !== null && movedKm > 1) {
           lastSearchCenter = coords;
           reverseGeocodeGlobal(coords.lat, coords.lng).then(placeName => {
             const lbl = document.getElementById("currentRegionLabel");
@@ -2613,7 +2686,7 @@
       manualBrowseCity = "";
       document.getElementById("currentRegionLabel").textContent = "جاري التحديد...";
       getPhoneLocation(async (coords) => {
-        userCurrentGps = coords;
+        userCurrentGps = coords; userGpsAt = Date.now(); lastSearchCenter = coords;
         initLeafletMap(coords.lat, coords.lng);
         const placeName = await reverseGeocodeGlobal(coords.lat, coords.lng);
         document.getElementById("currentRegionLabel").textContent = placeName.split(" - ")[0] || placeName;
@@ -2623,6 +2696,7 @@
           await fetchFreeTextWorldwide(coords.lat, coords.lng, document.getElementById("searchInput").value.trim());
         }
         window.renderPlaces();
+        if (window.renderMarketListings) window.renderMarketListings();
       });
     };
 
@@ -2637,7 +2711,7 @@
     // ==========================================
     // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v14.2 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v14.7 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
@@ -3354,7 +3428,8 @@
     window.marketItems = [];
     let marketFilterMode = "all";
     let marketCategoryFilter = "all";
-    let uploadedMarketPhotoBase64 = "";
+    let uploadedMarketPhotos = [];
+    let editingMarketId = null;
     let isMarketOpen = false;
 
     let marketListenerStarted = false;
@@ -3450,27 +3525,37 @@
       window.renderMarketListings();
     };
 
+    window.renderMarketPhotoPreviews = () => {
+      const box = document.getElementById("mktPhotoPreview");
+      box.innerHTML = uploadedMarketPhotos.map((src, i) => `
+        <div style="position:relative; width:76px; height:76px;">
+          <img src="${src}" style="width:76px; height:76px; object-fit:cover; border-radius:10px; border:1px solid #e2e8f0;">
+          <button type="button" onclick="removeMarketPhoto(${i})" style="position:absolute; top:-6px; left:-6px; width:22px; height:22px; border-radius:50%; border:none; background:#dc2626; color:white; font-weight:800; cursor:pointer;">✕</button>
+        </div>`).join("");
+    };
+    window.removeMarketPhoto = (i) => { uploadedMarketPhotos.splice(i, 1); window.renderMarketPhotoPreviews(); };
     window.handleMarketPhotoUpload = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxW = 480;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          uploadedMarketPhotoBase64 = canvas.toDataURL("image/jpeg", 0.72);
-          const prev = document.getElementById("mktPhotoPreview");
-          prev.src = uploadedMarketPhotoBase64;
-          prev.style.display = "block";
+      const files = [...e.target.files].slice(0, 4 - uploadedMarketPhotos.length);
+      if (!files.length) { if (uploadedMarketPhotos.length >= 4) alert("أقصى حاجة 4 صور للإعلان."); return; }
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 480;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            uploadedMarketPhotos.push(canvas.toDataURL("image/jpeg", 0.65));
+            window.renderMarketPhotoPreviews();
+          };
+          img.src = ev.target.result;
         };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+      });
+      e.target.value = "";
     };
 
     window.publishMarketListing = async () => {
@@ -3491,34 +3576,56 @@
         return alert("⚠️ عذراً، هذا الإعلان يحتوي على محتوى مخالف لسياسة التطبيق ولا يمكن نشره!");
       }
 
-      await addDoc(collection(db, "market_items"), {
-        title,
-        category,
-        condition,
-        price,
-        desc,
-        fbLink,
-        area,
-        phone,
-        photo: uploadedMarketPhotoBase64 || "",
-        sellerName: userProfile ? userProfile.name : "مستخدم حياتك أقرب",
-        sellerPhone: userProfile ? userProfile.phone : phone,
-        sellerUid: window.currentUser.uid,
-        lat: userCurrentGps?.lat || null,
-        lng: userCurrentGps?.lng || null,
-        createdAtMs: Date.now()
-      });
+      const payload = {
+        title, category, condition, price, desc, fbLink, area, phone,
+        photo: uploadedMarketPhotos[0] || "",
+        photos: uploadedMarketPhotos
+      };
+      if (editingMarketId) {
+        await updateDoc(doc(db, "market_items", editingMarketId), payload);
+        editingMarketId = null;
+        document.getElementById("mktPublishBtn").textContent = "✔ نشر الإعلان والانتقال للشراء";
+        alert("✏️ تم تعديل إعلانك بنجاح!");
+      } else {
+        await addDoc(collection(db, "market_items"), {
+          ...payload,
+          sellerName: userProfile ? userProfile.name : "مستخدم حياتك أقرب",
+          sellerPhone: userProfile ? userProfile.phone : phone,
+          sellerUid: window.currentUser.uid,
+          lat: userCurrentGps?.lat || null,
+          lng: userCurrentGps?.lng || null,
+          createdAtMs: Date.now()
+        });
+        alert("🎉 تم نشر إعلانك في السوق الشامل بنجاح!");
+      }
 
       document.getElementById("mktItemTitle").value = "";
       document.getElementById("mktItemPrice").value = "";
       document.getElementById("mktItemDesc").value = "";
       document.getElementById("mktItemFbLink").value = "";
-      uploadedMarketPhotoBase64 = "";
-      document.getElementById("mktPhotoPreview").style.display = "none";
-      alert("🎉 تم نشر إعلانك في السوق الشامل بنجاح!");
+      uploadedMarketPhotos = [];
+      window.renderMarketPhotoPreviews();
       window.switchMarketTab("buy");
     };
 
+    window.editMarketListing = (itemId) => {
+      const it = (window.marketItems || []).find(i => i.id === itemId);
+      if (!it) return;
+      editingMarketId = itemId;
+      document.getElementById("mktItemTitle").value = it.title || "";
+      document.getElementById("mktItemCategory").value = it.category || "أخرى";
+      document.getElementById("mktItemCondition").value = it.condition || "used";
+      document.getElementById("mktItemPrice").value = it.price || "";
+      document.getElementById("mktItemDesc").value = it.desc || "";
+      document.getElementById("mktItemFbLink").value = it.fbLink || "";
+      document.getElementById("mktItemArea").value = it.area || "";
+      document.getElementById("mktItemPhone").value = it.phone || "";
+      uploadedMarketPhotos = [...(it.photos && it.photos.length ? it.photos : (it.photo ? [it.photo] : []))];
+      window.renderMarketPhotoPreviews();
+      document.getElementById("mktPublishBtn").textContent = "✏️ حفظ التعديل";
+      window.switchMarketTab("sell");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
     window.deleteMarketListing = async (itemId) => {
       const it=(window.marketItems||[]).find(i=>i.id===itemId);
       if(!isOwnerDeviceVerified && !isManagerDeviceVerified && !(window.currentUser && it && it.sellerUid===window.currentUser.uid)) return alert("⛔ حذف الإعلان بايد صاحبه أو الإدارة بس.");
@@ -3527,6 +3634,12 @@
       }
     };
 
+    window.toggleMarketSold = async (itemId) => {
+      const it = (window.marketItems || []).find(i => i.id === itemId);
+      if (!it) return;
+      try { await updateDoc(doc(db, "market_items", itemId), { sold: !it.sold }); }
+      catch (e) { alert("ما قدرناش نحدث الإعلان، جرب تاني."); }
+    };
     window.setMarketFilter = (mode) => {
       marketFilterMode = mode;
       document.getElementById("mktFilterAll").classList.toggle("active", mode === "all");
@@ -3551,6 +3664,7 @@
         if (marketFilterMode === "new" && item.condition !== "new") return false;
         if (marketFilterMode === "used" && item.condition !== "used") return false;
         if (marketFilterMode === "mine" && (!userProfile || item.sellerPhone !== userProfile.phone)) return false;
+        if (item.sold && marketFilterMode !== "mine") return false;
         if (rawQuery && !fuzzyMatches(rawQuery, `${item.title} ${item.category || ""} ${item.desc} ${item.area} ${item.price}`)) return false;
         return true;
       });
@@ -3576,8 +3690,9 @@
           ? `<span style="background:#f1f5f9; color:#334155; font-size:0.7rem; font-weight:800; padding:2px 8px; border-radius:9px;">${item.category}</span>`
           : "";
         const distBadge = item.distKm !== null ? `<span class="distance-badge">${formatDistanceText(item.distKm)}</span>` : "";
-        const imgHtml = item.photo
-          ? `<img src="${item.photo}" alt="${item.title}" style="width:100%; max-height:190px; object-fit:cover; border-radius:12px; margin-bottom:10px; border:1px solid #e2e8f0;">`
+        const itemPhotos = (item.photos && item.photos.length) ? item.photos : (item.photo ? [item.photo] : []);
+        const imgHtml = itemPhotos.length
+          ? `<div style="display:flex; gap:6px; overflow-x:auto; scroll-snap-type:x mandatory; margin-bottom:10px; padding-bottom:2px;">${itemPhotos.map(src => `<img src="${src}" alt="${item.title}" style="flex:0 0 ${itemPhotos.length === 1 ? "100%" : "82%"}; max-height:210px; object-fit:cover; border-radius:12px; border:1px solid #e2e8f0; scroll-snap-align:start;">`).join("")}</div>${itemPhotos.length > 1 ? `<div style="font-size:0.72rem; color:var(--muted); font-weight:700; margin:-6px 0 8px;">📷 ${itemPhotos.length} صور، اسحب عشان تشوف الباقي</div>` : ""}`
           : "";
         const fbBtnHtml = item.fbLink
           ? `<a href="${item.fbLink}" target="_blank" style="display:block; text-align:center; background:#eff6ff; color:#1877f2; border:1px solid #bfdbfe; border-radius:10px; padding:7px; font-size:0.78rem; font-weight:800; text-decoration:none; margin-bottom:8px;">📘 مشاهدة إعلان البائع على Facebook Marketplace ↗</a>`
@@ -3587,7 +3702,10 @@
 السلعة: *${item.title}* (${item.price})
 رابط التطبيق: https://fthy38044-jpg.github.io/hayatak-aqrab/
 كنت حابب أستفسر عن: `);
-        const isOwnerOrMine = isOwnerDeviceVerified || isManagerDeviceVerified || (userProfile && item.sellerPhone === userProfile.phone);
+        const isOwnerOrMine = isOwnerDeviceVerified || isManagerDeviceVerified || (userProfile && item.sellerPhone === userProfile.phone) || (window.currentUser && item.sellerUid === window.currentUser.uid);
+        const ageDays = item.createdAtMs ? Math.floor((Date.now() - item.createdAtMs) / 864e5) : null;
+        const ageText = ageDays === null ? "" : ageDays === 0 ? "🕐 النهاردة" : ageDays === 1 ? "🕐 من يوم" : `🕐 من ${ageDays} يوم`;
+        const soldBadge = item.sold ? `<span style="background:#fee2e2; color:#b91c1c; font-size:0.7rem; font-weight:800; padding:2px 8px; border-radius:9px;">✅ اتباعت</span>` : "";
 
         return `
           <div class="card" style="border:1.5px solid #fcd34d;">
@@ -3596,6 +3714,8 @@
                 ${condBadge}
                 ${catBadge}
                 ${distBadge}
+                ${soldBadge}
+                <span style="font-size:0.7rem; color:var(--muted); font-weight:700;">${ageText}</span>
               </div>
               <span class="market-price-tag">💰 ${item.price}</span>
             </div>
@@ -3607,11 +3727,15 @@
               <span>👤 البائع: <strong>${item.sellerName}</strong></span>
               <span>📍 ${item.area}</span>
             </div>
-            <div style="display:grid; grid-template-columns: ${isOwnerOrMine ? '1fr 1fr 0.6fr' : '1fr 1fr'}; gap:6px;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
               <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn btn-wa" style="padding:10px;">💬 واتساب البائع</a>
               <a href="tel:${item.phone}" class="btn btn-call" style="padding:10px;">📞 اتصال (${item.phone})</a>
-              ${isOwnerOrMine ? `<button class="btn btn-reject" style="padding:10px;" onclick="deleteMarketListing('${item.id}')">🗑️ حذف</button>` : ''}
             </div>
+            ${isOwnerOrMine ? `<div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:6px; margin-top:6px;">
+              <button class="btn btn-profile" style="padding:9px;" onclick="editMarketListing('${item.id}')">✏️ تعديل</button>
+              <button class="btn btn-profile" style="padding:9px;" onclick="toggleMarketSold('${item.id}')">${item.sold ? "↩️ رجّعها للبيع" : "✅ تم البيع"}</button>
+              <button class="btn btn-reject" style="padding:9px;" onclick="deleteMarketListing('${item.id}')">🗑️ حذف</button>
+            </div>` : ''}
           </div>`;
       }).join("");
     };
@@ -3766,10 +3890,18 @@
     // 13. LIVE GOOGLE-MAPS-STYLE SEARCH & WORLDWIDE RENDERING
     // ==========================================
     let searchDebounceTimer = null;
+    window.renderRecentRow = () => {
+      const row = document.getElementById("recentRow"); if (!row) return;
+      let rec = []; try { rec = JSON.parse(localStorage.getItem("hayatak_recent") || "[]"); } catch (e) {}
+      const favChip = favoriteIds.length ? `<button class="quick-chip" style="border-color:#fecdd3; color:#be123c;" onclick="toggleFavOnly()">❤️ مفضلتي (${favoriteIds.length})</button>` : "";
+      row.innerHTML = favChip + rec.map(r => `<button class="quick-chip" style="border-color:#e2e8f0; color:#475569;" onclick="document.getElementById('searchInput').value='${r.replace(/'/g,"")}'; runSearchNow();">🕐 ${r}</button>`).join("");
+      row.style.display = row.innerHTML ? "flex" : "none";
+    };
     window.runSearchNow = () => {
       clearTimeout(searchDebounceTimer);
       const val = document.getElementById("searchInput").value.trim();
       if (!val) return;
+      try { let rec = JSON.parse(localStorage.getItem("hayatak_recent") || "[]"); rec = [val, ...rec.filter(x => x !== val)].slice(0,5); localStorage.setItem("hayatak_recent", JSON.stringify(rec)); renderRecentRow(); } catch (e) {}
       window.onSearchInputChanged();
       clearTimeout(searchDebounceTimer);
       refreshLocationIfStale(async (c) => { await fetchFreeTextWorldwide(c.lat, c.lng, val); });
@@ -3828,18 +3960,26 @@
     window.toggleOnlineOnly = () => { showOnlineOnly = !showOnlineOnly; document.getElementById("onlineOnlyBtn").classList.toggle("online-active", showOnlineOnly); window.renderPlaces(); };
     window.toggleOpenOnly = () => { showOpenOnly = !showOpenOnly; document.getElementById("openOnlyBtn").classList.toggle("active", showOpenOnly); window.renderPlaces(); };
     window.toggleNearestSort = () => {
-      if (!sortByNearest) {
-        getPhoneLocation((coords) => { userCurrentGps = coords; sortByNearest = true; document.getElementById("nearestBtn").classList.add("near-active"); window.renderPlaces(); });
-      } else { sortByNearest = false; document.getElementById("nearestBtn").classList.remove("near-active"); window.renderPlaces(); }
+      const btn = document.getElementById("nearestBtn");
+      if (!sortByNearest) getPhoneLocation((coords) => { userCurrentGps = coords; sortByNearest = true; btn.classList.add("near-active"); btn.textContent = "📏 الأقرب لموقعي"; window.renderPlaces(); });
+      else { sortByNearest = false; btn.classList.remove("near-active"); btn.textContent = "⚡ الأنشط أولاً"; window.renderPlaces(); }
     };
 
     function updateFavBadge() { document.getElementById("favCountNum").textContent = favoriteIds.length; }
     updateFavBadge();
+    setTimeout(() => { if (window.renderRecentRow) renderRecentRow(); }, 300);
 
     window.toggleFavorite = (id) => {
-      favoriteIds = favoriteIds.includes(id) ? favoriteIds.filter(x => x !== id) : [...favoriteIds, id];
+      const adding = !favoriteIds.includes(id);
+      favoriteIds = adding ? [...favoriteIds, id] : favoriteIds.filter(x => x !== id);
+      if (adding) {
+        const src = (window.places || []).find(p => p.id === id) || (window.osmUnregisteredPlaces || []).find(p => p.id === id);
+        if (src) favPlaces[id] = { id: src.id, name: src.name, category: src.category, address: src.address || "", phone: src.phone || "", lat: src.lat, lng: src.lng, avatar: src.avatar || "🏪", photo: src.photo || "", isOpen: src.isOpen, openState: src.openState, isRegistered: !(src.isUnregisteredOsm) };
+      } else delete favPlaces[id];
+      localStorage.setItem("hayatak_fav_places", JSON.stringify(favPlaces));
       localStorage.setItem("hayatak_favs", JSON.stringify(favoriteIds));
       updateFavBadge();
+      if (window.renderRecentRow) renderRecentRow();
       window.renderPlaces();
     };
 
@@ -3916,7 +4056,34 @@
     function googleMapsSearchCard(queryText) {
       const q = encodeURIComponent(queryText + (detectedCityOrGov ? " " + detectedCityOrGov : ""));
       const near = userCurrentGps ? `/@${userCurrentGps.lat},${userCurrentGps.lng},13z` : "";
-      return `<a href="https://www.google.com/maps/search/${q}${near}" target="_blank" style="display:block;background:#1a73e8;color:white;border-radius:14px;padding:13px;text-align:center;font-weight:800;text-decoration:none;margin-bottom:10px;">🌍 شوف كل نتائج «${queryText}» على خرائط جوجل ↗</a>`;
+      return `<a id="googleMapsCard" href="https://www.google.com/maps/search/${q}${near}" target="_blank" style="display:block;background:#eff6ff;color:#1d4ed8;border:1.5px solid #bfdbfe;border-radius:12px;padding:9px;text-align:center;font-weight:800;font-size:0.85rem;text-decoration:none;margin-top:4px;">🌍 شوف نتائج «${queryText}» على خرائط جوجل ↗</a>`;
+    }
+    // درجة مطابقة صارمة: التخصص المطابق بالظبط أولاً، واللي مالوش علاقة ما يظهرش
+    function searchRelevance(query, place, detectedCat) {
+      const stem = (t) => normalizeArabicText(t)
+        .replace(/عمال/g, "عامل").replace(/صنايعيه/g, "صنايعي").replace(/مدرسين/g, "مدرس")
+        .replace(/دكاتره/g, "دكتور").replace(/مهندسين/g, "مهندس").replace(/صيدليات/g, "صيدليه")
+        .replace(/محلات/g, "محل").replace(/شركات/g, "شركه").replace(/مصانع/g, "مصنع");
+      const q = stem(query);
+      if (!q) return 1;
+      const name = stem(place.name || "");
+      const spec = stem(place.specialty || "");
+      const items = normalizeArabicText((place.items || []).map(i => i.name).join(" "));
+      const qWords = q.split(" ").filter(w => w.length >= 2);
+      const wordIn = (text, w) => text.split(" ").some(t => t === w || (w.length >= 4 && t.startsWith(w)) || (t.length >= 4 && w.startsWith(t)));
+      if (spec.includes(q) || name.includes(q)) return 100;
+      if (qWords.length > 1 && qWords.every(w => wordIn(spec, w) || wordIn(name, w))) return 90;
+      if (items.includes(q)) return 80;
+      if (detectedCat && place.category === detectedCat.id) {
+        // نفس القسم: لازم كلمة من البحث تكون في تخصصه أو اسمه، أو البحث نفسه اسم القسم
+        const catWords = (detectedCat.keywords || []).map(k => stem(k));
+        if (catWords.includes(q)) return 70;
+        if (qWords.some(w => wordIn(spec, w) || wordIn(name, w))) return 60;
+        if (qWords.length === 1 && catWords.some(k => k.split(" ").includes(qWords[0]))) return 50;
+        return 0;
+      }
+      if (qWords.length === 1 && (wordIn(spec, qWords[0]) || wordIn(name, qWords[0]))) return 40;
+      return 0;
     }
     window.renderPlaces = () => {
       const rawQuery = document.getElementById("searchInput").value.trim();
@@ -3934,45 +4101,35 @@
       const effectiveCategory = selectedCategory !== "الكل" ? selectedCategory : (autoDetectedSubcat ? autoDetectedSubcat.id : "الكل");
 
       let filteredRegistered = registeredWithDist.filter(p => {
-        const catMismatch = effectiveCategory !== "الكل" && p.category !== effectiveCategory;
-        if (catMismatch && !rawQuery) return false;
         const matchOpen = !showOpenOnly || p.isOpen;
         const matchOnline = !showOnlineOnly || p.isOnline;
         const matchFav = !showFavOnly || favoriteIds.includes(p.id);
-        const matchItems = (p.items || []).some(i => fuzzyMatches(rawQuery, i.name));
-        const matchAutoSubcat = autoDetectedSubcat && p.category === autoDetectedSubcat.id;
-        const matchQuery = !rawQuery ||
-          fuzzyMatches(rawQuery, p.name) ||
-          fuzzyMatches(rawQuery, p.specialty) ||
-          fuzzyMatches(rawQuery, p.category) ||
-          fuzzyMatches(rawQuery, p.area || "") ||
-          matchItems ||
-          matchAutoSubcat;
-        if (catMismatch && !(fuzzyMatches(rawQuery, p.name) || fuzzyMatches(rawQuery, p.specialty) || matchItems)) return false;
-        return matchOpen && matchOnline && matchFav && matchQuery;
+        if (!(matchOpen && matchOnline && matchFav)) return false;
+        if (showFavOnly) return true;
+        if (!rawQuery) return effectiveCategory === "الكل" || p.category === effectiveCategory;
+        p._score = searchRelevance(rawQuery, p, autoDetectedSubcat);
+        return p._score > 0;
       });
 
-      if (userCurrentGps && (sortByNearest || rawQuery || effectiveCategory !== "الكل")) {
+      if (userCurrentGps && sortByNearest) {
         filteredRegistered.sort((a, b) => (a.distKm ?? 9999) - (b.distKm ?? 9999));
       } else {
         filteredRegistered.sort((a, b) => (b.isVip === true) - (a.isVip === true) || (b.isOnline === true) - (a.isOnline === true));
       }
 
       let filteredOsm = [];
-      if (!showOpenOnly && !showOnlineOnly && !showFavOnly) {
+      {
         filteredOsm = window.osmUnregisteredPlaces
           .filter(o => !isMapPlaceRegisteredInApp(o, window.places))
           .map(o => ({ ...o, distKm: userCurrentGps ? calcDistanceKm(userCurrentGps.lat, userCurrentGps.lng, o.lat, o.lng) : null }))
           .filter(o => {
+            if (showOnlineOnly) return false;
+            if (showOpenOnly && o.openState !== "open") return false;
+            if (showFavOnly) return favoriteIds.includes(o.id);
             if (effectiveCategory !== "الكل" && o.category !== effectiveCategory) return false;
-            const matchAutoSubcat = autoDetectedSubcat && o.category === autoDetectedSubcat.id;
-            const matchQuery = !rawQuery ||
-              fuzzyMatches(rawQuery, o.name) ||
-              fuzzyMatches(rawQuery, o.specialty) ||
-              fuzzyMatches(rawQuery, o.category) ||
-              fuzzyMatches(rawQuery, o.address || "") ||
-              matchAutoSubcat;
-            return matchQuery;
+            if (!rawQuery) return true;
+            o._score = searchRelevance(rawQuery, o, autoDetectedSubcat);
+            return o._score > 0;
           })
           .map(o => {
             const hay = normalizeArabicText(o.name + " " + (o.address || ""));
@@ -3980,9 +4137,14 @@
             o._rel = toks.filter(t => hay.includes(t)).length;
             return o;
           })
-          .sort((a, b) => (b._rel - a._rel) || ((a.distKm ?? 9999) - (b.distKm ?? 9999)));
+          .sort((a, b) => ((b._score || 0) - (a._score || 0)) || ((a.distKm ?? 9999) - (b.distKm ?? 9999)));
       }
 
+      if (showFavOnly) Object.values(favPlaces).forEach(fp => {
+        const distKm = (userCurrentGps && fp.lat != null) ? calcDistanceKm(userCurrentGps.lat, userCurrentGps.lng, fp.lat, fp.lng) : null;
+        if (fp.isRegistered) { if (!filteredRegistered.some(p => p.id === fp.id)) filteredRegistered.push({ ...fp, distKm }); }
+        else if (!filteredOsm.some(o => o.id === fp.id)) filteredOsm.push({ ...fp, distKm });
+      });
       updateInAppMapMarkers(filteredRegistered, filteredOsm);
 
       const loadingStrip = isFetchingCategory
@@ -3997,11 +4159,11 @@
           document.getElementById("placesContainer").innerHTML = `
             <div style="background:white; border-radius:16px; padding:22px; text-align:center; border:1.5px solid #cbd5e1;">
               <div style="font-size:2.2rem; margin-bottom:6px;">🔍</div>
-              <p style="color:var(--text); font-weight:800; font-size:0.95rem;">${window.lastFetchFailed ? "الخريطة مش بترد دلوقتي، دوس إعادة البحث" : `لا توجد نتائج مطابقة لـ (${queryText}) في منطقتك حالياً`}</p>
-              <p style="color:var(--muted); font-size:0.8rem; margin:6px 0 14px;">تم البحث بدقة في قاعدة بيانات التطبيق والخريطة الحية داخل التطبيق دون عرض أقسام أخرى.</p>
+              <p style="color:var(--text); font-weight:800; font-size:0.95rem;">${window.lastFetchFailed ? "الخريطة مش بترد دلوقتي، دوس إعادة البحث" : showFavOnly ? "لسه معملتش قلب لأي مكان، دوس 🤍 على أي كارت وهيتحفظ هنا" : (showOpenOnly ? "مفيش أماكن مواعيدها بتقول إنها مفتوحة دلوقتي حوالينك، شيل فلتر مفتوح الآن وشوف الكل" : `لا توجد نتائج مطابقة لـ (${queryText}) في منطقتك حالياً`)}</p>
+              <p style="color:var(--muted); font-size:0.8rem; margin:6px 0 14px;">تم البحث بدقة في قاعدة بيانات التطبيق والخريطة داخل التطبيق دون عرض أقسام أخرى.</p>
               ${googleMapsSearchCard(queryText)}
               <button onclick="retryDeepInAppSearch()" class="directions-cta-btn" style="margin-bottom:8px;">🔄 إعادة البحث العميق وتحديث الموقع داخل التطبيق</button>
-              <p style="color:var(--muted); font-size:0.76rem;">أو سجّل مهنتك / محلك مجاناً من «👷‍♂️ سجّل مهنتك / محلك» ليظهر هنا فوراً بشارة "مسجل"!</p>
+              <p style="color:var(--muted); font-size:0.76rem;">أو سجّل مهنتك / محلك مجاناً من «👷 اعرض خدمتك» ليظهر هنا فوراً بشارة "مسجل"!</p>
             </div>`;
         }
         return;
@@ -4021,7 +4183,7 @@
         const offerHtml = p.dailyOffer ? `<div class="offer-banner-card">🔥 ${p.dailyOffer}</div>` : "";
         const safeName = p.name.replace(/'/g, "");
         return `
-          <div class="card ${p.isVip ? 'vip' : ''}" data-dist="${p.distKm ?? 9999}" data-reg="1">
+          <div class="card ${p.isVip ? 'vip' : ''}" data-dist="${p.distKm ?? 9999}" data-reg="1" data-score="${p._score || 0}">
             <div class="card-top-badges">
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <span class="reg-status-badge is-registered">${p.roleBadge || '✅ مسجل'}</span>
@@ -4061,22 +4223,22 @@
         const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}&travelmode=driving`;
         const distBadge = o.distKm !== null ? `<span class="distance-badge">${formatDistanceText(o.distKm)}</span>` : "";
         const statusBadge = o.openState === "open"
-          ? `<div class="status open">🟢 مفتوح 24 ساعة</div>`
-          : `<div class="status unknown">📍 متاح على الخريطة</div>`;
+          ? `<div class="status open">🟢 مفتوح الآن</div>`
+          : (o.openState === "closed" ? `<div class="status closed">🔴 مغلق الآن</div>` : ``);
+        const isSavedOsm = favoriteIds.includes(o.id);
         const phoneHtml = o.phone
           ? `<div style="margin-top:4px;"><a href="tel:${o.phone}" style="color:var(--primary); font-weight:800; font-size:0.84rem; text-decoration:none; direction:ltr; display:inline-block;">📞 ${o.phone} (اضغط للاتصال)</a></div>`
-          : `<div style="font-size:0.74rem; color:var(--muted); margin-top:2px;">متاح على الخريطة العالمية</div>`;
+          : ``;
         const safeName = o.name.replace(/'/g, "");
 
         return `
-          <div class="card unregistered-osm" data-dist="${o.distKm ?? 9999}" data-reg="0">
+          <div class="card unregistered-osm" data-dist="${o.distKm ?? 9999}" data-reg="0" data-score="${o._score || 0}">
             <div class="card-top-badges">
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <span class="reg-status-badge is-unregistered">⚪ غير مسجل</span>
                 ${distBadge}
-                <span class="osm-tag">🌍 خريطة حية</span>
               </div>
-              ${statusBadge}
+              <div style="display:flex; gap:6px; align-items:center;">${statusBadge}<button class="fav-heart-btn ${isSavedOsm ? 'saved' : ''}" onclick="toggleFavorite('${o.id}')">${isSavedOsm ? '❤️' : '🤍'}</button></div>
             </div>
             <div class="card-top" style="margin-bottom:8px;">
               <div class="avatar" style="border-color:#0284c7; width:50px; height:50px; font-size:1.45rem;">${o.avatar}</div>
@@ -4088,21 +4250,24 @@
             </div>
             <a href="${directionsUrl}" target="_blank" class="directions-cta-btn">🧭 الاتجاهات عبر خرائط جوجل (Google Maps) ↗</a>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <a href="${directionsUrl}" target="_blank" class="map-link-pill">📌 افتح الموقع في خرائط جوجل</a>
+              <span></span>
               <button class="btn btn-profile" style="padding:5px 10px; font-size:0.72rem;" onclick="claimUnregisteredPlace('${safeName}', '${o.category}', ${o.lat}, ${o.lng})">➕ سجّله كنشاطك</button>
             </div>
           </div>`;
       }).join("");
 
       const pc = document.getElementById("placesContainer");
-      pc.innerHTML = loadingStrip + (rawQuery ? googleMapsSearchCard(rawQuery) : "") + registeredHtml + osmHtml;
+      pc.innerHTML = loadingStrip + registeredHtml + osmHtml + (rawQuery ? googleMapsSearchCard(rawQuery) : "");
       // أولوية المسجلين عندنا داخل 5 كم، وبعدها الترتيب العادي بالأقرب
-      if (userCurrentGps) [...pc.querySelectorAll(".card[data-dist]")].sort((a, b) => {
+      if (userCurrentGps && sortByNearest) [...pc.querySelectorAll(".card[data-dist]")].sort((a, b) => {
         const da = parseFloat(a.dataset.dist), db = parseFloat(b.dataset.dist);
+        const sa = parseFloat(a.dataset.score || 0), sb = parseFloat(b.dataset.score || 0);
+        if (rawQuery && sa !== sb) return sb - sa;
         const pa = (a.dataset.reg === "1" && da <= 5) ? 0 : 1;
         const pb = (b.dataset.reg === "1" && db <= 5) ? 0 : 1;
         return (pa - pb) || (da - db);
       }).forEach(el => pc.appendChild(el));
+      const gCard = document.getElementById("googleMapsCard"); if (gCard) pc.appendChild(gCard);
     };
 
     // ==========================================
