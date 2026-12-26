@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حياتك أقرب" />
-  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.8</title>
+  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.9</title>
   <meta name="description" content="حياتك أقرب (Hayatak Aqrab) - دليلك الذكي العالمي للوصول لأقرب البقالات والمستشفيات ومعامل التحاليل والأطباء والصنايعية والخدمات الحكومية والبنوك والمواصلات والكليات والمدارس والمولات حولك لحظياً." />
   <meta name="keywords" content="حياتك اقرب, حياتك أقرب, hayatak-aqrab, hayatak aqrab, دليل خدمات, بقالة, مستشفيات, معامل تحاليل, صيدليات, كليات, مدارس, مولات, كافيهات, سجل مدني, شهر عقاري, بنوك, مصر, عالمي" />
   <meta name="robots" content="index, follow" />
@@ -959,7 +959,7 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.8 🌍</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.9 🌍</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="تحديث موقعي الجغرافي وجلب الأماكن القريبة حول العالم">
           🌍 <span id="currentRegionLabel">تحديد موقعي</span>
@@ -1228,6 +1228,14 @@
             <div style="font-size:1.5rem;">🧰</div>
             <div style="font-size:0.85rem; font-weight:800; color:#0f172a;">مهنة / خدمة أخرى</div>
           </button>
+          <button type="button" id="roleBtn_engineer" onclick="selectProviderRole('engineer')" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:11px 8px; font-family:inherit; cursor:pointer; text-align:center;">
+            <div style="font-size:1.5rem;">🏗️</div>
+            <div style="font-size:0.85rem; font-weight:800; color:#0f172a;">مهندس / مقاول</div>
+          </button>
+          <button type="button" id="roleBtn_company" onclick="selectProviderRole('company')" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:11px 8px; font-family:inherit; cursor:pointer; text-align:center;">
+            <div style="font-size:1.5rem;">🏭</div>
+            <div style="font-size:0.85rem; font-weight:800; color:#0f172a;">شركة / مصنع</div>
+          </button>
           <button type="button" id="roleBtn_worker" onclick="selectProviderRole('worker')" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:11px 8px; font-family:inherit; cursor:pointer; text-align:center;">
             <div style="font-size:1.5rem;">👷</div>
             <div style="font-size:0.85rem; font-weight:800; color:#0f172a;">عامل / يومية</div>
@@ -1244,6 +1252,7 @@
           </div>
 
           <label id="lblBizSpec">وصف السلع / الخدمات المتاحة:</label>
+          <select id="specSelect" style="display:none; width:100%; padding:10px; border:1.5px solid #0f766e; border-radius:12px; margin-bottom:8px; font-family:inherit; font-weight:700;" onchange="if(this.value){document.getElementById('newBizSpec').value=this.value;}"></select>
           <input type="text" id="newBizSpec" placeholder="مثال: مواد غذائية وخضار وتوصيل للمنازل">
 
           <div id="wrapExtraRoleField" style="display:none;">
@@ -1579,7 +1588,7 @@
         osmTagFilter: '["amenity"~"hospital|clinic|doctors"]',
         searchTermsAr: ["مستشفى", "عيادة", "مركز طبي"],
         searchTermsEn: ["hospital", "clinic", "medical center"],
-        keywords: ["مستشفي", "مستشفيات", "عياده", "عيادات", "دكتور", "طبيب", "طوارئ", "كشف", "hospital", "clinic"]
+        keywords: ["مستشفي","مستشفيات","عياده","عيادات","دكتور","طبيب","طوارئ","كشف","باطنه","اطفال","نساء وتوليد","اسنان","عظام","جلديه","عيون","انف واذن","قلب","مخ واعصاب","جراحه","مسالك","صدر","نفسيه","علاج طبيعي","تخاطب","تغذيه","hospital","clinic"]
       },
       {
         id: "🔬 معامل تحاليل وأشعة",
@@ -1660,7 +1669,7 @@
         osmTagFilter: '["craft"]',
         searchTermsAr: ["ورشة", "صيانة", "فني"],
         searchTermsEn: ["repair workshop", "craftsman"],
-        keywords: ["صنايعي", "صنيعي", "عامل", "عمال", "يومية", "سباك", "كهربائي", "نجار", "نقاش", "تكييف", "تصليح", "صيانه", "فني", "حرفي"]
+        keywords: ["صنايعي","صنيعي","عامل","عمال","يوميه","عامل محاره","محاره","عامل بناء","بناء","عامل تحميل","تحميل وتنزيل","عامل نظافه","عامل زراعه","عامل مخزن","عامل مصنع","خرسانه","حديد تسليح","نجاره مسلح","عامل حفر","نقل عفش","عامل توصيل","سباك","كهربائي","نجار","نقاش","حداد","الوميتال","سيراميك","رخام","جبس بورد","تكييف","تصليح","صيانه","فني","حرفي","دش","كاميرات","خياط","حلاق"]
       },
       {
         id: "🏗️ مهندسين ومقاولات",
@@ -1669,7 +1678,7 @@
         osmTagFilter: '["office"~"architect|engineer|construction"]',
         searchTermsAr: ["مكتب هندسي", "مقاولات"],
         searchTermsEn: ["engineering office", "architect"],
-        keywords: ["مهندس", "مهندسين", "مقاولات", "مكتب هندسي", "معماري", "مدني", "بناء", "تشطيب"]
+        keywords: ["مهندس","مهندسين","مقاولات","مكتب هندسي","معماري","مدني","كهرباء","ميكانيكا","ديكور","مساحه","زراعي","اتصالات","بترول","مقاول","بناء","تشطيب","تراخيص","رسومات"]
       },
       {
         id: "📱 موبايلات وكمبيوتر",
@@ -1717,7 +1726,7 @@
         osmTagFilter: '["office"="tutoring"]',
         searchTermsAr: ["مدرس", "دروس خصوصية"],
         searchTermsEn: ["tutor", "private teacher"],
-        keywords: ["مدرس", "مدرسه", "معلم", "دروس", "خصوصي", "خصوصيه", "سنتر", "رياضيات", "انجليزي", "عربي", "فيزيا", "كيميا", "tutor", "teacher"]
+        keywords: ["مدرس","مدرسه","معلم","دروس","خصوصي","خصوصيه","سنتر","رياضيات","انجليزي","عربي","فيزيا","كيميا","احياء","علوم","دراسات","تاريخ","جغرافيا","فرنساوي","الماني","قران","تجويد","تاسيس","كمبيوتر","tutor","teacher"]
       },
       {
         id: "🧰 مهن وخدمات أخرى",
@@ -1727,6 +1736,12 @@
         searchTermsAr: ["محامي", "مهندس", "ممرض"],
         searchTermsEn: ["lawyer", "engineer", "nurse"],
         keywords: ["محامي", "مهندس", "ممرض", "ممرضه", "سواق", "سائق", "مصور", "محاسب", "مترجم", "مصمم", "مبرمج", "حلاق", "خياط", "lawyer", "engineer", "nurse", "driver"]
+      },
+      {
+        id: "🏭 شركات ومصانع", label: "🏭 شركات ومصانع", icon: "🏭",
+        osmTagFilter: '["industrial"]',
+        searchTermsAr: ["شركة", "مصنع"], searchTermsEn: ["company", "factory"],
+        keywords: ["شركه", "شركات", "مصنع", "مصانع", "صناعه", "انتاج", "جمله", "وظائف", "شغل", "company", "factory"]
       },
       {
         id: "🪪 السجل المدني",
@@ -2572,7 +2587,7 @@
     // ==========================================
     // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.8 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.9 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
@@ -2910,15 +2925,34 @@
         areaPh: "مثال: ببا وجميع القرى المجاورة",
         gpsBtn: "📍 تحديد موقعي الحالي (GPS)",
         submitBtn: "✔ تسجيل مهنتي الآن"
+      },
+      engineer: {
+        icon: "🏗️", badgeText: "🏗️ مهندس / مقاول", title: "تسجيل مهندس / مقاول",
+        nameLbl: "اسم المهندس / المكتب:", namePh: "مثال: م. أحمد محمود أو مكتب البناء الحديث",
+        showCat: false, fixedCat: "🏗️ مهندسين ومقاولات",
+        specLbl: "التخصص الهندسي:", specPh: "مثال: مهندس مدني • تصميم وإشراف وتنفيذ",
+        showExtra: true, extraLbl: "خدماتك ونظام شغلك:", extraPh: "مثال: رسومات وتراخيص • إشراف على التنفيذ",
+        areaLbl: "المنطقة اللي بتشتغل فيها:", areaPh: "مثال: ببا وبني سويف وجميع القرى",
+        gpsBtn: "📍 تحديد موقعي الحالي (GPS)", submitBtn: "✔ تسجيلي كمهندس الآن"
+      },
+      company: {
+        icon: "🏭", badgeText: "🏭 شركة / مصنع", title: "تسجيل شركة / مصنع",
+        nameLbl: "اسم الشركة / المصنع:", namePh: "مثال: مصنع النور للملابس أو شركة الأمل للشحن",
+        showCat: false, fixedCat: "🏭 شركات ومصانع",
+        specLbl: "نشاط الشركة / المصنع:", specPh: "مثال: تصنيع ملابس جاهزة • جملة وقطاعي",
+        showExtra: true, extraLbl: "معلومة إضافية (وظائف خالية، مواعيد، توصيل):", extraPh: "مثال: مطلوب عمال • العمل من 8 صباحاً",
+        areaLbl: "عنوان الشركة / المصنع:", areaPh: "مثال: المنطقة الصناعية - ببا",
+        gpsBtn: "📍 التقاط موقع الشركة من الـ GPS فوراً", submitBtn: "✔ تسجيل الشركة / المصنع الآن"
       }
     };
 
+    const ROLE_SPECIALTIES = {"worker": ["عامل محارة", "عامل بناء", "عامل تحميل وتنزيل", "عامل نظافة", "عامل زراعة", "عامل مخزن", "عامل مصنع", "عامل خرسانة", "عامل حديد تسليح", "عامل نجارة مسلح", "عامل سباكة (مساعد)", "عامل كهرباء (مساعد)", "عامل دهانات (مساعد)", "عامل سيراميك (مساعد)", "عامل حفر", "عامل ردم وتسوية", "عامل نقل عفش", "عامل توصيل", "عامل أمن وحراسة", "عامل بوفيه", "عامل مطبخ", "عامل غسيل سيارات", "عامل حدائق وتنسيق", "عامل صيانة عامة", "عامل يومية (أي شغل)"], "craftsman": ["سباك", "كهربائي", "نجار باب وشباك", "نجار موبيليا", "نقاش ودهانات", "حداد", "ألوميتال", "سيراميك ورخام", "محارة وتشطيبات", "جبس بورد", "فني تكييف", "فني تبريد وثلاجات", "فني غسالات", "فني سخانات", "فني دش وستالايت", "فني كاميرات مراقبة", "ميكانيكي سيارات", "كهربائي سيارات", "سمكري ودوكو", "فني موبايلات", "فني كمبيوتر", "زجاج ومرايات", "ستائر ومفروشات", "تنجيد", "خياط وترزي", "حلاق وكوافير", "فني مصاعد", "فني مولدات"], "teacher": ["مدرس رياضيات ابتدائي", "مدرس رياضيات إعدادي", "مدرس رياضيات ثانوي", "مدرس لغة عربية ابتدائي", "مدرس لغة عربية إعدادي", "مدرس لغة عربية ثانوي", "مدرس إنجليزي ابتدائي", "مدرس إنجليزي إعدادي", "مدرس إنجليزي ثانوي", "مدرس علوم إعدادي", "مدرس فيزياء ثانوي", "مدرس كيمياء ثانوي", "مدرس أحياء ثانوي", "مدرس دراسات اجتماعية", "مدرس تاريخ ثانوي", "مدرس جغرافيا ثانوي", "مدرس فرنساوي", "مدرس ألماني", "مدرس قرآن كريم وتجويد", "مدرس تأسيس أطفال", "مدرس كمبيوتر", "مدرس رسم وفنون", "مدرس موسيقى", "مدرس تربية رياضية"], "doctor": ["دكتور باطنة", "دكتور أطفال", "دكتور نساء وتوليد", "دكتور أسنان", "دكتور عظام", "دكتور جلدية", "دكتور عيون", "دكتور أنف وأذن وحنجرة", "دكتور قلب", "دكتور مخ وأعصاب", "دكتور جراحة عامة", "دكتور مسالك بولية", "دكتور صدر", "دكتور نفسية وعصبية", "دكتور علاج طبيعي", "دكتور تخاطب", "دكتور تغذية وتخسيس", "دكتور أشعة", "معمل تحاليل", "مركز أشعة وسونار"], "engineer": ["مهندس مدني", "مهندس معماري", "مهندس كهرباء", "مهندس ميكانيكا", "مهندس ديكور وتشطيبات", "مهندس مساحة", "مهندس زراعي", "مهندس كمبيوتر وبرمجيات", "مهندس اتصالات", "مهندس بترول", "مقاول عام", "مقاول تشطيبات", "مكتب هندسي واستشارات"], "company": ["شركة مقاولات", "شركة شحن ونقل", "شركة تنظيف", "شركة أمن وحراسة", "شركة تسويق ودعاية", "شركة برمجيات", "مصنع ملابس", "مصنع أغذية", "مصنع بلاستيك", "مصنع أثاث", "مصنع مواد بناء", "ورشة تصنيع", "مخزن جملة", "شركة توزيع", "شركة سياحة وسفر", "شركة عقارات"], "other": ["محامي", "محاسب", "ممرض منزلي", "ممرضة منزلية", "سواق نقل", "سواق ملاكي", "مصور فوتوغرافي", "مصور فيديو", "مترجم", "مصمم جرافيك", "مبرمج", "فني صيانة عامة", "مندوب مبيعات", "كابتن توصيل", "جليسة أطفال", "رعاية مسنين"], "shop": []};
     window.selectProviderRole = (role) => {
       selectedProviderRole = role;
       const cfg = ROLE_CONFIGS[role];
       if (!cfg) return;
 
-      ["shop", "doctor", "craftsman", "worker", "teacher", "other"].forEach(r => {
+      ["shop", "doctor", "craftsman", "worker", "teacher", "other", "engineer", "company"].forEach(r => {
         const btn = document.getElementById(`roleBtn_${r}`);
         if (!btn) return;
         const isAct = (r === role);
@@ -2941,6 +2975,12 @@
         wrapCat.style.display = "none";
       }
 
+      const specSel = document.getElementById("specSelect");
+      const specs = ROLE_SPECIALTIES[role] || [];
+      if (specSel) {
+        specSel.style.display = specs.length ? "block" : "none";
+        specSel.innerHTML = `<option value="">👇 اختر تخصصك من هنا (أو اكتبه بنفسك تحت)</option>` + specs.map(x => `<option value="${x}">${x}</option>`).join("");
+      }
       document.getElementById("lblBizSpec").textContent = cfg.specLbl;
       document.getElementById("newBizSpec").placeholder = cfg.specPh;
 
