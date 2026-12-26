@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حياتك أقرب" />
-  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.2</title>
+  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v13.3</title>
   <meta name="description" content="حياتك أقرب (Hayatak Aqrab) - دليلك الذكي العالمي للوصول لأقرب البقالات والمستشفيات ومعامل التحاليل والأطباء والصنايعية والخدمات الحكومية والبنوك والمواصلات والكليات والمدارس والمولات حولك لحظياً." />
   <meta name="keywords" content="حياتك اقرب, حياتك أقرب, hayatak-aqrab, hayatak aqrab, دليل خدمات, بقالة, مستشفيات, معامل تحاليل, صيدليات, كليات, مدارس, مولات, كافيهات, سجل مدني, شهر عقاري, بنوك, مصر, عالمي" />
   <meta name="robots" content="index, follow" />
@@ -960,7 +960,7 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.2 🌍</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.65rem; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:700;">v13.3 🌍</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="تحديث موقعي الجغرافي وجلب الأماكن القريبة حول العالم">
           🌍 <span id="currentRegionLabel">تحديد موقعي</span>
@@ -1738,8 +1738,8 @@
         id: "🪪 السجل المدني",
         label: "🪪 السجل المدني",
         icon: "🪪",
-        osmTagFilter: '["government"~"register_office|civil_registry"]',
-        searchTermsAr: ["السجل المدني", "الأحوال المدنية"],
+        osmTagFilter: '["office"~"government|register_office|civil_registry"]',
+        searchTermsAr: ["السجل المدني", "الأحوال المدنية", "مصلحة الأحوال المدنية", "مكتب الأحوال المدنية"],
         searchTermsEn: ["civil registry", "register office"],
         keywords: ["سجل مدني", "الاحوال المدنيه", "بطاقه", "شهاده ميلاد", "civil registry"]
       },
@@ -1931,6 +1931,8 @@
     let userProfile = JSON.parse(localStorage.getItem("hayatak_profile") || "null");
     let favoriteIds = JSON.parse(localStorage.getItem("hayatak_favs") || "[]");
     let userCurrentGps = null;
+    let userGpsAt = 0;
+    let lastSearchCenter = null;
     let detectedCityOrGov = "";
     let detectedCountryCode = "";
     let sortByNearest = true;
@@ -2068,10 +2070,10 @@
     }
 
     // Worldwide Nominatim Search (NO country restriction - works in Egypt & every country worldwide!)
-    async function queryWorldwideNominatim(lat, lng, termsArray, categoryId, iconChar) {
+    async function queryWorldwideNominatim(lat, lng, termsArray, categoryId, iconChar, radiusKm = 35) {
       const uiLang = document.getElementById("langSelect")?.value || "ar";
       const acceptLang = uiLang === "ar" ? "ar,en" : `${uiLang},en,ar`;
-      const delta = 0.32;
+      const delta = Math.max(0.32, radiusKm / 85);
       const viewbox = `${lng - delta},${lat + delta},${lng + delta},${lat - delta}`;
       const results = [];
       const seenIds = new Set();
@@ -2094,7 +2096,7 @@
               const pLat = parseFloat(it.lat);
               const pLng = parseFloat(it.lon);
               const dKm = calcDistanceKm(lat, lng, pLat, pLng);
-              if (dKm !== null && dKm > 35) return;
+              if (dKm !== null && dKm > radiusKm) return;
               const uid = `nom_${it.place_id || (term + "_" + idx)}`;
               if (seenIds.has(uid)) return;
               seenIds.add(uid);
@@ -2117,6 +2119,37 @@
               });
             });
           }
+        } catch (e) {}
+      }));
+      return results;
+    }
+
+
+    // Photon (komoot) fuzzy place search - extra source when OSM/Nominatim miss
+    async function queryPhoton(lat, lng, termsArray, categoryId, iconChar, radiusKm = 35) {
+      const results = []; const seen = new Set();
+      const terms = [...new Set(termsArray.filter(Boolean))].slice(0, 4);
+      await Promise.all(terms.map(async (term) => {
+        try {
+          const q = detectedCityOrGov ? `${term} ${detectedCityOrGov}` : term;
+          const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=${lat}&lon=${lng}&limit=20`;
+          const res = await fetch(url);
+          const data = await res.json();
+          (data.features || []).forEach((f, idx) => {
+            const c = f.geometry && f.geometry.coordinates; if (!c) return;
+            const pLng = c[0], pLat = c[1];
+            const dKm = calcDistanceKm(lat, lng, pLat, pLng);
+            if (dKm !== null && dKm > radiusKm) return;
+            const pr = f.properties || {};
+            const name = (pr.name || "").trim(); if (!name) return;
+            if (isStreetOrRoadResult(name, {}, pr.osm_key || "", pr.osm_value || "")) return;
+            const uid = `ph_${pr.osm_type || ""}${pr.osm_id || (term + "_" + idx)}`;
+            if (seen.has(uid)) return; seen.add(uid);
+            const addr = [pr.street, pr.district, pr.city, pr.state].filter(Boolean).join(" - ") || "موقع على الخريطة";
+            results.push({ id: uid, isUnregisteredOsm: true, avatar: iconChar || "📍", name,
+              category: categoryId, specialty: `${categoryId.replace(/^[^\s]+\s/, "")} • خريطة عالمية`,
+              address: addr, phone: "", openState: "unknown", lat: pLat, lng: pLng });
+          });
         } catch (e) {}
       }));
       return results;
@@ -2170,27 +2203,26 @@
     async function fetchPlacesForSubcategoryFast(lat, lng, catId) {
       const catObj = ALL_SUBCATS.find(c => c.id === catId);
       if (!catObj) return;
-
+      lastSearchCenter = { lat, lng };
       isFetchingCategory = true;
       window.renderPlaces();
-
       const nameRegex = [...(catObj.searchTermsAr || []), ...(catObj.searchTermsEn || [])].join("|");
-      const wideQuery = `[out:json][timeout:20];(node${catObj.osmTagFilter}(around:35000,${lat},${lng});way${catObj.osmTagFilter}(around:35000,${lat},${lng});relation${catObj.osmTagFilter}(around:35000,${lat},${lng});node["name"~"${nameRegex}",i][!"highway"][!"boundary"](around:35000,${lat},${lng});way["name"~"${nameRegex}",i][!"highway"][!"boundary"][!"landuse"](around:35000,${lat},${lng}););out center 60;`;
       const searchTerms = [...(catObj.searchTermsAr || []), ...(catObj.searchTermsEn || [])];
-
-      const [elements, nomResults] = await Promise.all([
-        queryOverpassFast(wideQuery),
-        queryWorldwideNominatim(lat, lng, searchTerms, catObj.id, catObj.icon)
-      ]);
-
       let mapped = [];
-      if (elements && elements.length > 0) {
-        mapped = elements.map(el => mapOsmElementToSubcat(el, catObj)).filter(Boolean);
+      for (const radiusKm of [35, 80, 150]) {
+        const r = radiusKm * 1000;
+        const wideQuery = `[out:json][timeout:20];(node${catObj.osmTagFilter}(around:${r},${lat},${lng});way${catObj.osmTagFilter}(around:${r},${lat},${lng});relation${catObj.osmTagFilter}(around:${r},${lat},${lng});node["name"~"${nameRegex}",i][!"highway"][!"boundary"](around:${r},${lat},${lng});way["name"~"${nameRegex}",i][!"highway"][!"boundary"][!"landuse"](around:${r},${lat},${lng});node["name:ar"~"${nameRegex}",i](around:${r},${lat},${lng});way["name:ar"~"${nameRegex}",i](around:${r},${lat},${lng}););out center 60;`;
+        const [elements, nomResults, photonResults] = await Promise.all([
+          queryOverpassFast(wideQuery),
+          queryWorldwideNominatim(lat, lng, searchTerms, catObj.id, catObj.icon, radiusKm),
+          queryPhoton(lat, lng, searchTerms, catObj.id, catObj.icon, radiusKm)
+        ]);
+        mapped = [];
+        if (elements && elements.length) mapped = elements.map(el => mapOsmElementToSubcat(el, catObj)).filter(Boolean);
+        if (nomResults && nomResults.length) mapped = [...mapped, ...nomResults];
+        if (photonResults && photonResults.length) mapped = [...mapped, ...photonResults];
+        if (mapped.length) break;
       }
-      if (nomResults && nomResults.length > 0) {
-        mapped = [...mapped, ...nomResults];
-      }
-
       const seen = new Set();
       window.osmUnregisteredPlaces = mapped.filter(item => !seen.has(item.id) && seen.add(item.id));
       isFetchingCategory = false;
@@ -2198,8 +2230,9 @@
     }
 
     // Live Worldwide Free-Text Search (Google Maps style!)
-    async function fetchFreeTextWorldwide(lat, lng, rawQuery) {
+    async function fetchFreeTextWorldwide(lat, lng, rawQuery, radiusKm = 35) {
       if (!rawQuery || rawQuery.trim().length < 2) return;
+      lastSearchCenter = { lat, lng };
       isFetchingCategory = true;
       window.renderPlaces();
 
@@ -2209,7 +2242,7 @@
 
       const tasks = [];
       if (matchedSubcat) {
-        const wideQuery = `[out:json][timeout:20];(node${matchedSubcat.osmTagFilter}(around:35000,${lat},${lng});way${matchedSubcat.osmTagFilter}(around:35000,${lat},${lng}););out center 50;`;
+        const wideQuery = `[out:json][timeout:20];(node${matchedSubcat.osmTagFilter}(around:${radiusKm * 1000},${lat},${lng});way${matchedSubcat.osmTagFilter}(around:${radiusKm * 1000},${lat},${lng}););out center 50;`;
         tasks.push(
           queryOverpassFast(wideQuery).then(els =>
             els ? els.map(el => mapOsmElementToSubcat(el, matchedSubcat)).filter(Boolean) : []
@@ -2219,7 +2252,7 @@
 
       // Also search by name directly in Overpass + Worldwide Nominatim
       const escapedQ = rawQuery.replace(/["\\]/g, "");
-      const nameOverpass = `[out:json][timeout:20];(node["name"~"${escapedQ}",i][!"highway"][!"boundary"](around:35000,${lat},${lng});way["name"~"${escapedQ}",i][!"highway"][!"boundary"][!"landuse"](around:35000,${lat},${lng}););out center 40;`;
+      const nameOverpass = `[out:json][timeout:20];(node["name"~"${escapedQ}",i][!"highway"][!"boundary"](around:${radiusKm * 1000},${lat},${lng});way["name"~"${escapedQ}",i][!"highway"][!"boundary"][!"landuse"](around:${radiusKm * 1000},${lat},${lng}););out center 40;`;
       tasks.push(
         queryOverpassFast(nameOverpass).then(els =>
           els ? els.map(el => mapOsmElementToSubcat(el, { id: targetCatId, icon: targetIcon, label: rawQuery })).filter(Boolean) : []
@@ -2230,7 +2263,8 @@
       if (matchedSubcat) {
         nomTerms.push(...(matchedSubcat.searchTermsAr || []).slice(0, 1), ...(matchedSubcat.searchTermsEn || []).slice(0, 1));
       }
-      tasks.push(queryWorldwideNominatim(lat, lng, nomTerms, targetCatId, targetIcon));
+      tasks.push(queryWorldwideNominatim(lat, lng, nomTerms, targetCatId, targetIcon, radiusKm));
+      tasks.push(queryPhoton(lat, lng, nomTerms, targetCatId, targetIcon, radiusKm));
 
       const seen = new Set();
       window.osmUnregisteredPlaces = [];
@@ -2238,6 +2272,9 @@
         (arr || []).forEach(item => { if (!seen.has(item.id)) { seen.add(item.id); window.osmUnregisteredPlaces.push(item); } });
         window.renderPlaces();
       }).catch(() => {})));
+      if (!window.osmUnregisteredPlaces.length && radiusKm < 150) {
+        return fetchFreeTextWorldwide(lat, lng, rawQuery, radiusKm === 35 ? 80 : 150);
+      }
       isFetchingCategory = false;
       window.renderPlaces();
     }
@@ -2256,15 +2293,9 @@
       showBuyerStep("details");
       window.scrollTo({ top: 0, behavior: "smooth" });
 
-      if (!userCurrentGps) {
-        getPhoneLocation(async (coords) => {
-          userCurrentGps = coords;
-          initLeafletMap(coords.lat, coords.lng);
-          await fetchPlacesForSubcategoryFast(coords.lat, coords.lng, catId);
-        });
-      } else {
-        await fetchPlacesForSubcategoryFast(userCurrentGps.lat, userCurrentGps.lng, catId);
-      }
+      refreshLocationIfStale(async (coords) => {
+        await fetchPlacesForSubcategoryFast(coords.lat, coords.lng, catId);
+      });
     };
 
     window.resetCategoryFilter = () => {
@@ -2425,9 +2456,45 @@
       );
     }
 
+
+    // Always search around where the user IS NOW (any city/country), never a stale fix
+    function refreshLocationIfStale(callback, maxAgeMs = 120000) {
+      if (userCurrentGps && (Date.now() - userGpsAt) < maxAgeMs) return callback(userCurrentGps);
+      getPhoneLocation(async (coords) => {
+        userCurrentGps = coords; userGpsAt = Date.now();
+        initLeafletMap(coords.lat, coords.lng);
+        const placeName = await reverseGeocodeGlobal(coords.lat, coords.lng);
+        const lbl = document.getElementById("currentRegionLabel");
+        if (lbl) lbl.textContent = placeName.split(" - ")[0] || placeName;
+        callback(coords);
+      });
+    }
+    // Live tracking: if the user moves to another area, results follow automatically
+    if (navigator.geolocation && navigator.geolocation.watchPosition) {
+      navigator.geolocation.watchPosition((pos) => {
+        const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        const movedKm = lastSearchCenter ? calcDistanceKm(lastSearchCenter.lat, lastSearchCenter.lng, coords.lat, coords.lng) : null;
+        userCurrentGps = coords; userGpsAt = Date.now();
+        if (movedKm !== null && movedKm > 2) {
+          lastSearchCenter = coords;
+          reverseGeocodeGlobal(coords.lat, coords.lng).then(placeName => {
+            const lbl = document.getElementById("currentRegionLabel");
+            if (lbl) lbl.textContent = placeName.split(" - ")[0] || placeName;
+          });
+          const q = document.getElementById("searchInput")?.value.trim();
+          if (selectedCategory !== "الكل") fetchPlacesForSubcategoryFast(coords.lat, coords.lng, selectedCategory);
+          else if (q) fetchFreeTextWorldwide(coords.lat, coords.lng, q);
+          else if (window.renderPlaces) window.renderPlaces();
+        }
+      }, () => {}, { enableHighAccuracy: false, maximumAge: 60000 });
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshLocationIfStale(() => { if (window.renderPlaces) window.renderPlaces(); }, 60000);
+    });
+
     async function reverseGeocodeGlobal(lat, lng) {
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=ar`);
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=${encodeURIComponent(document.getElementById("langSelect")?.value || "ar")}`);
         const data = await res.json();
         if (data && data.address) {
           const a = data.address;
@@ -2467,7 +2534,7 @@
     // ==========================================
     // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.2 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v13.3 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
@@ -3534,8 +3601,7 @@
       if (!val) return;
       window.onSearchInputChanged();
       clearTimeout(searchDebounceTimer);
-      if (userCurrentGps) fetchFreeTextWorldwide(userCurrentGps.lat, userCurrentGps.lng, val);
-      else getPhoneLocation(async (c) => { userCurrentGps = c; initLeafletMap(c.lat, c.lng); await fetchFreeTextWorldwide(c.lat, c.lng, val); }, true);
+      refreshLocationIfStale(async (c) => { await fetchFreeTextWorldwide(c.lat, c.lng, val); });
       document.getElementById("searchInput").blur();
     };
     window.onSearchInputChanged = () => {
@@ -3568,15 +3634,9 @@
       clearTimeout(searchDebounceTimer);
       searchDebounceTimer = setTimeout(async () => {
         if (val.trim().length >= 2) {
-          if (userCurrentGps) {
-            await fetchFreeTextWorldwide(userCurrentGps.lat, userCurrentGps.lng, val.trim());
-          } else {
-            getPhoneLocation(async (coords) => {
-              userCurrentGps = coords;
-              initLeafletMap(coords.lat, coords.lng);
-              await fetchFreeTextWorldwide(coords.lat, coords.lng, val.trim());
-            }, true);
-          }
+          refreshLocationIfStale(async (coords) => {
+            await fetchFreeTextWorldwide(coords.lat, coords.lng, val.trim());
+          });
         }
       }, 300);
     };
@@ -3734,7 +3794,6 @@
           .filter(o => !isMapPlaceRegisteredInApp(o, window.places))
           .map(o => ({ ...o, distKm: userCurrentGps ? calcDistanceKm(userCurrentGps.lat, userCurrentGps.lng, o.lat, o.lng) : null }))
           .filter(o => {
-            if (o.distKm !== null && o.distKm > 45) return false;
             if (effectiveCategory !== "الكل" && o.category !== effectiveCategory) return false;
             const matchAutoSubcat = autoDetectedSubcat && o.category === autoDetectedSubcat.id;
             const matchQuery = !rawQuery ||
@@ -3746,6 +3805,8 @@
             return matchQuery;
           })
           .sort((a, b) => (a.distKm ?? 9999) - (b.distKm ?? 9999));
+        const nearOsm = filteredOsm.filter(o => o.distKm !== null && o.distKm <= 45);
+        if (nearOsm.length) filteredOsm = nearOsm;
       }
 
       updateInAppMapMarkers(filteredRegistered, filteredOsm);
