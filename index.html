@@ -890,6 +890,9 @@
     .open-toggle.active, .open-toggle.near-active, .open-toggle.map-active, .open-toggle.online-active { background:#0f766e; color:white; border-color:#0f766e; }
     .open-toggle.fav-active { background:#be123c; color:white; border-color:#be123c; }
     .form-step-head { font-weight:800; color:var(--primary-dark); background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:7px 10px; margin:12px 0 8px; font-size:0.85rem; }
+    .mode-btn { white-space: nowrap; font-size: 0.72rem; padding: 6px 8px; }
+    .mode-switch { flex: 1; justify-content: center; }
+    .search-box input { min-width: 0; }
   </style>
 </head>
 <body>
@@ -2711,7 +2714,7 @@
     // ==========================================
     // 8. NOTIFICATIONS & PRESENCE
     // ==========================================
-    let notificationsLog = [{ id: 1, icon: "🌍", title: "الإصدار العالمي الذكي v14.7 جاهز", msg: "بحث عالمي في مصر وكل دول العالم + مساعد الذكاء الاصطناعي!", time: "الآن", placeId: "" }];
+    let notificationsLog = [{ id: 1, icon: "🌍", title: "أهلاً بيك في حياتك أقرب", msg: "دوّر على أقرب خدمة حواليك، أو اعرض خدمتك وخلي الناس توصلك.", time: "الآن", placeId: "" }];
     let lastToastPlaceId = "";
 
     function getMyOwnedPlace() {
