@@ -978,7 +978,7 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.62rem; background:rgba(255,255,255,0.25); padding:1px 7px; border-radius:8px; font-weight:800; vertical-align:middle;">v15.1</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.62rem; background:rgba(255,255,255,0.25); padding:1px 7px; border-radius:8px; font-weight:800; vertical-align:middle;">v15.2</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="ارجع لموقعي الحقيقي">
           🌍 <span id="currentRegionLabel">جاري تحديد موقعك...</span>
@@ -1995,7 +1995,7 @@
     let logoTapCount = 0;
     let logoTapTimer = null;
     let activeOwnerPin = "45141299";
-    let isOwnerDeviceVerified = localStorage.getItem("hayatak_owner_verified") === "true";
+    let isOwnerDeviceVerified = false; /* بيتحقق من حساب جوجل بس، مش من الجهاز */
     let isManagerDeviceVerified = false;
     let isInitialLoad = true;
     let leafletMap = null;
@@ -2004,7 +2004,7 @@
     let routeLineLayer = null;
     let isFetchingCategory = false;
 
-    if (isOwnerDeviceVerified) document.getElementById("ownerQuickCrown").classList.add("unlocked");
+    
     if (isManagerDeviceVerified) document.getElementById("managerQuickBadge" )?.classList.add("unlocked");
 
     const newBizCatSel = document.getElementById("newBizCategory");
@@ -4477,7 +4477,7 @@
         logoTapCount = 0;
         if (isOwnerDeviceVerified) window.switchMode("admin");
         
-        else { document.getElementById("ownerPinInput").value = ""; document.getElementById("pinModal").style.display = "flex"; }
+        /* غير المالك: ولا حاجة بتحصل */
       } else { logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500); }
     };
 
@@ -4509,7 +4509,7 @@
     window.lockOwnerSession = () => { isOwnerDeviceVerified = false; localStorage.removeItem("hayatak_owner_verified"); document.getElementById("ownerQuickCrown").classList.remove("unlocked"); window.switchMode("buyer"); alert("🔒 تم قفل جلسة المالك."); };
 
     window.switchMode = (mode) => {
-      if (mode === "admin" && !isOwnerDeviceVerified) { document.getElementById("ownerPinInput").value = ""; document.getElementById("pinModal").style.display = "flex"; return; }
+      if (mode === "admin" && !isOwnerDeviceVerified) return;
       document.getElementById("buyerView").style.display = mode === "buyer" ? "block" : "none";
       document.getElementById("sellerView").style.display = mode === "seller" ? "block" : "none";
       document.getElementById("adminView").style.display = mode === "admin" ? "block" : "none";
