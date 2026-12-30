@@ -906,7 +906,7 @@
     .distance-badge{background:#059669;color:#fff;border:none;border-radius:999px;padding:3px 11px}
     .bottom-nav{box-shadow:0 -3px 14px rgba(6,95,70,.10)}
     .nav-item.active{color:#047857}
-</style>
+.dash-card.admin-collapsed>*:not(h4){display:none}.stat-box:active{transform:scale(.97)}</style>
 </head>
 <body>
   <div class="notif-toast" id="notifToast" onclick="handleToastClick()">
@@ -991,7 +991,7 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.62rem; background:rgba(255,255,255,0.25); padding:1px 7px; border-radius:8px; font-weight:800; vertical-align:middle;">v15.4</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.62rem; background:rgba(255,255,255,0.25); padding:1px 7px; border-radius:8px; font-weight:800; vertical-align:middle;">v15.5</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="ارجع لموقعي الحقيقي">
           🌍 <span id="currentRegionLabel">جاري تحديد موقعك...</span>
@@ -1389,7 +1389,7 @@
     </div>
 
     <div class="dash-card">
-      <h4>📢 التحكم المباشر في شريط الإعلانات لكل المستخدمين</h4>
+      <h4 style="cursor:pointer" onclick="this.parentElement.classList.toggle('admin-collapsed')">📢 التحكم المباشر في شريط الإعلانات لكل المستخدمين <span style="font-size:.75rem;color:#059669">▼ دوس للفتح والقفل</span></h4>
       <div class="input-group">
         <input type="text" id="adminAdInput" placeholder="اكتب نص الإعلان الجديد هنا...">
         <button class="btn btn-call" style="padding:10px 16px;" onclick="updateAdBanner()">نشر للجميع ☁️</button>
@@ -1401,17 +1401,17 @@
     </div>
 
     <div class="dash-card">
-      <h4>⏳ طلبات انضمام المحلات والخدمات الجديدة</h4>
+      <h4 style="cursor:pointer" onclick="this.parentElement.classList.toggle('admin-collapsed')">⏳ طلبات انضمام المحلات والخدمات الجديدة <span style="font-size:.75rem;color:#059669">▼ دوس للفتح والقفل</span></h4>
       <div id="pendingRequestsList"></div>
     </div>
 
     <div class="dash-card">
-      <h4>🚩 بلاغات المستخدمين</h4>
+      <h4 style="cursor:pointer" onclick="this.parentElement.classList.toggle('admin-collapsed')">🚩 بلاغات المستخدمين <span style="font-size:.75rem;color:#059669">▼ دوس للفتح والقفل</span></h4>
       <div id="reportsList"><p style="font-size:0.85rem; color:var(--muted);">جاري تحميل البلاغات...</p></div>
     </div>
 
     <div class="dash-card">
-      <h4>🏪 إدارة جميع المحلات والسلع والعروض والحظر</h4>
+      <h4 style="cursor:pointer" onclick="this.parentElement.classList.toggle('admin-collapsed')">🏪 إدارة جميع المحلات والسلع والعروض والحظر <span style="font-size:.75rem;color:#059669">▼ دوس للفتح والقفل</span></h4>
       <div id="adminActivePlacesList" style="margin-top:10px;"></div>
     </div>
 <div class="dash-card">
@@ -3767,8 +3767,8 @@
     // 12. OWNER ADMIN CONTROLS
     // ==========================================
     let adminVipOnly=false;
-    window.adminShowPending=()=>document.getElementById("pendingRequestsList").scrollIntoView({behavior:"smooth"});
-    window.adminShowPlaces=(v)=>{adminVipOnly=v;window.renderAdminPanel();document.getElementById("adminActivePlacesList").scrollIntoView({behavior:"smooth"});};
+    window.adminShowPending=()=>{const e=document.getElementById("pendingRequestsList");e.parentElement.classList.remove("admin-collapsed");e.scrollIntoView({behavior:"smooth"});};
+    window.adminShowPlaces=(v)=>{adminVipOnly=v;window.renderAdminPanel();(()=>{const e=document.getElementById("adminActivePlacesList");e.parentElement.classList.remove("admin-collapsed");e.scrollIntoView({behavior:"smooth"});})();};
     let reportsListenerStarted = false;
     window.startReportsListener = () => {
       if (reportsListenerStarted) return; reportsListenerStarted = true;
@@ -4525,7 +4525,7 @@
         if (currentBuyerStep === "details" && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 150);
       }
       if (mode === "seller") { sendPresenceHeartbeat(); window.renderSellerDashboard(); }
-      if (mode === "admin") window.renderAdminPanel();
+      if (mode === "admin") { window.renderAdminPanel(); if (window.startReportsListener) window.startReportsListener(); }
     };
 
     window.reportPlace = async (id) => {
