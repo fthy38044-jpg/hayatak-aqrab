@@ -893,7 +893,20 @@
     .mode-btn { white-space: nowrap; font-size: 0.72rem; padding: 6px 8px; }
     .mode-switch { flex: 1; justify-content: center; }
     .search-box input { min-width: 0; }
-  </style>
+  
+    /* v15.3: روح الصورة - فاتح، أخضر غامق، أصفر */
+    body{background:linear-gradient(180deg,#ecfdf5 0,#f7fee7 220px,#f8fafc 520px);background-attachment:fixed}
+    header{background:linear-gradient(135deg,#065f46,#047857 60%,#0f766e);border-bottom-left-radius:28px;border-bottom-right-radius:28px}
+    .app-title{font-size:1.45rem}
+    .quick-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 16px 4px}
+    .quick-chip{background:#fff;border:1px solid #d1fae5;border-radius:18px;padding:14px 4px 11px;font-size:.95rem;font-weight:800;color:#134e4a;box-shadow:0 3px 10px rgba(6,95,70,.08);display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;font-family:inherit}
+    .quick-chip:active{transform:scale(.97)}
+    .qc-icon{font-size:1.9rem;line-height:1}
+    .card{border-radius:20px;box-shadow:0 4px 14px rgba(6,95,70,.09);border-color:#d1fae5}
+    .distance-badge{background:#059669;color:#fff;border:none;border-radius:999px;padding:3px 11px}
+    .bottom-nav{box-shadow:0 -3px 14px rgba(6,95,70,.10)}
+    .nav-item.active{color:#047857}
+</style>
 </head>
 <body>
   <div class="notif-toast" id="notifToast" onclick="handleToastClick()">
@@ -978,7 +991,7 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.62rem; background:rgba(255,255,255,0.25); padding:1px 7px; border-radius:8px; font-weight:800; vertical-align:middle;">v15.2</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.62rem; background:rgba(255,255,255,0.25); padding:1px 7px; border-radius:8px; font-weight:800; vertical-align:middle;">v15.3</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="ارجع لموقعي الحقيقي">
           🌍 <span id="currentRegionLabel">جاري تحديد موقعك...</span>
@@ -987,7 +1000,7 @@
       </div>
       <div class="search-box">
         <span>🔍</span>
-        <input type="search" enterkeyhint="search" id="searchInput" placeholder="ابحث: صيدلية، صنايعي، عامل، مدرس..." oninput="onSearchInputChanged()" onkeydown="if(event.key==='Enter'){event.preventDefault();runSearchNow();}">
+        <input type="search" enterkeyhint="search" id="searchInput" placeholder="دوّر على أي خدمة قريبة منك..." oninput="onSearchInputChanged()" onkeydown="if(event.key==='Enter'){event.preventDefault();runSearchNow();}">
         <button type="button" onclick="runSearchNow()" style="background:#f59e0b;color:#0f172a;border:none;border-radius:12px;padding:8px 14px;font-family:inherit;font-weight:800;cursor:pointer;flex:none;">🔍 بحث</button>
         <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()">✕</button>
       </div>
@@ -1003,14 +1016,7 @@
 
     <!-- STEP 1: HOME SCREEN (Main Categories Only - Hidden automatically when searching) -->
     <div id="homeStepView">
-      <div class="quick-row">
-        <button class="quick-chip" onclick="selectCategory('💊 صيدليات')">💊 صيدلية</button>
-        <button class="quick-chip" onclick="selectCategory('🔧 صنايعية وفنيين')">🔧 صنايعي وعامل</button>
-        <button class="quick-chip" onclick="selectCategory('👨‍🏫 مدرسين ودروس خصوصية')">👨‍🏫 مدرس</button>
-        <button class="quick-chip" onclick="selectCategory('🏥 مستشفيات وعيادات')">🏥 دكتور وعيادة</button>
-        <button class="quick-chip" onclick="selectCategory('🛒 بقالة وسوبر ماركت')">🛒 بقالة</button>
-        <button class="quick-chip" onclick="openComprehensiveMarketPage()">🏷️ بيع وشراء</button>
-      </div>
+      <div class="quick-row"><button class="quick-chip" onclick="selectCategory('💊 صيدليات')"><span class="qc-icon">💊</span>صيدلية</button><button class="quick-chip" onclick="selectCategory('🔧 صنايعية وفنيين')"><span class="qc-icon">🛠️</span>صنايعي</button><button class="quick-chip" onclick="selectCategory('👨‍🏫 مدرسين ودروس خصوصية')"><span class="qc-icon">👨‍🏫</span>مدرس</button><button class="quick-chip" onclick="selectCategory('🏥 مستشفيات وعيادات')"><span class="qc-icon">❤️</span>دكتور</button><button class="quick-chip" onclick="selectCategory('🛒 بقالة وسوبر ماركت')"><span class="qc-icon">🏪</span>محل</button><button class="quick-chip" onclick="openComprehensiveMarketPage()"><span class="qc-icon">🛍️</span>بيع وشراء</button></div>
 
       <div class="quick-row" id="recentRow" style="padding-top:8px;"></div>
       <div class="main-sections-wrap">
