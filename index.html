@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حياتك أقرب" />
-  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v14.7</title>
+  <title>حياتك أقرب | Hayatak Aqrab - الإصدار العالمي الذكي v15.7</title>
   <meta name="description" content="حياتك أقرب (Hayatak Aqrab) - دليلك الذكي العالمي للوصول لأقرب البقالات والمستشفيات ومعامل التحاليل والأطباء والصنايعية والخدمات الحكومية والبنوك والمواصلات والكليات والمدارس والمولات حولك لحظياً." />
   <meta name="keywords" content="حياتك اقرب, حياتك أقرب, hayatak-aqrab, hayatak aqrab, دليل خدمات, بقالة, مستشفيات, معامل تحاليل, صيدليات, كليات, مدارس, مولات, كافيهات, سجل مدني, شهر عقاري, بنوك, مصر, عالمي" />
   <meta name="robots" content="index, follow" />
@@ -875,7 +875,7 @@
       font-size: 0.78rem;
     }
 
-    /* v14.7 clean home */
+    /* v15.7 clean home */
     header { padding: 10px 14px 14px; }
     .app-title { font-size: 1.05rem; }
     .mode-bar { padding: 6px 10px; }
@@ -906,7 +906,7 @@
     .distance-badge{background:#059669;color:#fff;border:none;border-radius:999px;padding:3px 11px}
     .bottom-nav{box-shadow:0 -3px 14px rgba(6,95,70,.10)}
     .nav-item.active{color:#047857}
-.dash-card.admin-collapsed>*:not(h4){display:none}.stat-box:active{transform:scale(.97)}</style>
+.dash-card.admin-collapsed>*:not(h4){display:none}.stat-box:active{transform:scale(.97)}.status.open{background:#dcfce7;color:#15803d;border:1px solid #86efac;font-weight:800}.status.closed{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;font-weight:800}</style>
 </head>
 <body>
   <div class="notif-toast" id="notifToast" onclick="handleToastClick()">
@@ -991,7 +991,7 @@
       <div class="header-top">
         <div class="app-title" id="secretLogoTrigger" onclick="handleSecretTap()">
           <span class="live-dot" title="متصل بالسحابة الحية"></span>
-          <span>📍 حياتك أقرب <small style="font-size:0.62rem; background:rgba(255,255,255,0.25); padding:1px 7px; border-radius:8px; font-weight:800; vertical-align:middle;">v15.5</small></span>
+          <span>📍 حياتك أقرب <small style="font-size:0.62rem; background:rgba(255,255,255,0.25); padding:1px 7px; border-radius:8px; font-weight:800; vertical-align:middle;">v15.7</small></span>
         </div>
         <button class="area-pill-btn" id="activeLocationPill" onclick="detectAndLoadNearbyWorld()" title="ارجع لموقعي الحقيقي">
           🌍 <span id="currentRegionLabel">جاري تحديد موقعك...</span>
@@ -1603,10 +1603,10 @@
     const arrayUnion = fbArrayUnion, serverTimestamp = fbServerTimestamp;
     const getDoc = fbGetDoc, fbQ = fbQuery, fbW = fbWhere;
     window.currentUser = null; window.myRole = null;
-    function onSnapshot(ref, callback) {
+    function onSnapshot(ref, callback, errCb) {
       return fbOnSnapshot(ref, callback, (err) => {
         console.error("Firestore listener error:", err);
-        if (!window.__fsErrShown) { window.__fsErrShown = true; alert("⚠️ مشكلة اتصال بقاعدة البيانات: " + (err.code || err.message) + "\nتأكد إن قواعد Firestore منشورة وتسمح بالقراءة والكتابة."); }
+        if (errCb) errCb(err);
       });
     }
     try { localStorage.removeItem("hayatak_cloud_mirror_v12"); } catch(e) {}
@@ -3792,7 +3792,7 @@
         ? `<p style="font-size:0.85rem; color:var(--muted); margin-top:8px;">✅ لا توجد طلبات جديدة معلقة حالياً.</p>`
         : window.pendingPlaces.map((req) => `<div class="pending-item"><strong>${req.avatar || "🏪"} ${req.name}</strong> (${req.category})<div style="font-size:0.82rem; color:var(--muted);">${req.specialty} • 📍 ${req.area} • 📞 ${req.phone}</div><div style="font-size:0.75rem; color:#0369a1;">صاحب الطلب: ${req.ownerName || "مستخدم"} (${req.ownerPhone || ""})</div>${req.lat ? `<a href="https://maps.google.com/?q=${req.lat},${req.lng}" target="_blank" style="font-size:0.75rem; color:#0369a1;">🗺️ مراجعة الموقع على الخريطة</a>` : ''}<div class="admin-actions"><button class="btn-approve" onclick="approvePendingPlace('${req.id}')">✔ موافقة ونشر</button><button class="btn-reject" onclick="rejectPendingPlace('${req.id}')">✕ رفض</button></div></div>`).join("");
 
-      document.getElementById("adminActivePlacesList").innerHTML = (adminVipOnly?window.places.filter(p=>p.isVip):[...window.places].sort((a,b)=>(b.createdAtMs||0)-(a.createdAtMs||0))).map((p) => `
+      const __adminList=(adminVipOnly?window.places.filter(p=>p.isVip):[...window.places].sort((a,b)=>(b.createdAtMs||0)-(a.createdAtMs||0))); document.getElementById("adminActivePlacesList").innerHTML = __adminList.length===0 ? `<p style="font-size:0.85rem;color:var(--muted);margin-top:8px;">لا توجد محلات مسجلة لعرضها هنا.</p>` : __adminList.map((p) => `
         <div class="pending-item" style="${p.isBanned ? 'border-color:#dc2626; background:#fef2f2;' : ''}">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
@@ -4210,7 +4210,7 @@
                 <div class="place-sub">${p.specialty}</div>
                 <div class="phone-inline">📞 ${p.phone}</div>
               </div>
-              <div class="status ${p.isOpen ? 'open' : 'closed'}">${p.isOpen ? '🟢 مفتوح' : '🔴 مغلق'}</div>
+              <div class="status ${p.isOpen ? 'open' : 'closed'}">${p.isOpen ? '🟢 مفتوح الآن' : '🔴 مغلق الآن'}</div>
             </div>
             <div class="card-details">
               <span>📍 ${p.address || p.area}</span>${p.openHour && p.closeHour ? `<span>🕐 ${p.openHour} - ${p.closeHour}</span>` : ""}
@@ -4233,7 +4233,7 @@
         const distBadge = o.distKm !== null ? `<span class="distance-badge">${formatDistanceText(o.distKm)}</span>` : "";
         const statusBadge = o.openState === "open"
           ? `<div class="status open">🟢 مفتوح الآن</div>`
-          : (o.openState === "closed" ? `<div class="status closed">🔴 مغلق الآن</div>` : ``);
+          : (o.openState === "closed" ? `<div class="status closed">🔴 مغلق الآن</div>` : `<div class="status" style="background:#f1f5f9;color:#64748b">⚪ المواعيد غير معروفة</div>`);
         const isSavedOsm = favoriteIds.includes(o.id);
         const phoneHtml = o.phone
           ? `<div style="margin-top:4px;"><a href="tel:${o.phone}" style="color:var(--primary); font-weight:800; font-size:0.84rem; text-decoration:none; direction:ltr; display:inline-block;">📞 ${o.phone} (اضغط للاتصال)</a></div>`
